@@ -33,7 +33,6 @@ public class NekoConfig {
     public static boolean sendUploadProgress;
     public static boolean sendReadStoryPackets;
     public static boolean markReadAfterSend;
-    public static boolean showGhostToggleInDrawer;
     public static final String channelAliasPrefix = "channelAliasPrefix_";
 
     private static boolean configLoaded = false;
@@ -279,42 +278,15 @@ public class NekoConfig {
             sendReadStoryPackets = preferences.getBoolean("sendReadStoryPackets", true);
             sendOfflineAfterOnline = preferences.getBoolean("sendOfflineAfterOnline", false);
             markReadAfterSend = preferences.getBoolean("markReadAfterSend", true);
-            // ~ Ghost other options
-            showGhostToggleInDrawer = preferences.getBoolean("showGhostToggleInDrawer", false);
 
             NkmrConfig.compact();
             configLoaded = true;
         }
     }
 
-    public static void setGhostMode(boolean enabled) {
-        sendReadMessagePackets   = !enabled;
-        sendOnlinePackets        = !enabled;
-        sendUploadProgress       = !enabled;
-        sendReadStoryPackets     = !enabled;
-        sendOfflineAfterOnline   = enabled;
-
-        preferences.edit()
-                .putBoolean("sendReadMessagePackets", sendReadMessagePackets)
-                .putBoolean("sendOnlinePackets", sendOnlinePackets)
-                .putBoolean("sendUploadProgress", sendUploadProgress)
-                .putBoolean("sendReadStoryPackets", sendReadStoryPackets)
-                .putBoolean("sendOfflineAfterOnline", sendOfflineAfterOnline)
-                .apply();
-    }
 
     public static void putBoolean(String key, boolean value) {
         preferences.edit().putBoolean(key, value).apply();
-    }
-    public static void toggleGhostMode() {
-        setGhostMode(!isGhostModeActive());
-    }
-    public static boolean isGhostModeActive() {
-        return !sendReadMessagePackets
-                && !sendOnlinePackets
-                && !sendUploadProgress
-                && !sendReadStoryPackets
-                && sendOfflineAfterOnline;
     }
 
     public static void checkMigrate(boolean force) {
