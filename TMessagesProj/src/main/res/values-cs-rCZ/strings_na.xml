@@ -22,7 +22,7 @@
     <string name="SendReactions">Odeslat reakce</string>
     <string name="ShowReactions">Zobrazit reakce</string>
     <string name="CustomTitle">Vlastní titulek</string>
-    <string name="CustomTitleHint">Nechte prázdné pro použití Nagram</string>
+    <string name="CustomTitleHint">Nechte prázdné pro použití Nerdgram</string>
     <string name="CodeSyntaxHighlight">Zvýraznění syntaxe kódu</string>
     <string name="CreateMono">Vytvořit Monospace</string>
     <string name="CreateMonoLanguage">Jazyk kódu</string>
@@ -362,7 +362,7 @@
     <string name="ForceVideoNewRewindMethod">Vynutit použití nového způsobu hledání videa</string>
     <string name="TabStyleStroke">Obrys záložky</string>
     <string name="AddCommaAfterMention">Přidat komentář po zmínce</string>
-    <string name="NagramMessages">Zprávy</string>
+    <string name="NerdgramMessages">Zprávy</string>
     <string name="MessagePreviewText">protože chci, aby kód byl strašný i já ||vibe-kódování||</string>
     <string name="MessagePreviewPollQuestion">Jak je kód?</string>
     <string name="MessagePreviewPollAnswerTerrible">Terribilní</string>

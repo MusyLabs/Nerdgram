@@ -22,7 +22,7 @@
     <string name="SendReactions">Envoyer des réactions</string>
     <string name="ShowReactions">Afficher les réactions</string>
     <string name="CustomTitle">Titre personnalisé</string>
-    <string name="CustomTitleHint">Laisser vide pour utiliser Nagram</string>
+    <string name="CustomTitleHint">Laisser vide pour utiliser Nerdgram</string>
     <string name="CodeSyntaxHighlight">Surbrillance de la syntaxe du code</string>
     <string name="CreateMono">Créer un Monospace</string>
     <string name="CreateMonoLanguage">Langue du code</string>
@@ -362,7 +362,7 @@
     <string name="ForceVideoNewRewindMethod">Forcer l\'utilisation de la vidéo par une nouvelle méthode de recherche</string>
     <string name="TabStyleStroke">Contour de l\'indicateur d\'onglet</string>
     <string name="AddCommaAfterMention">Ajouter une virgule après mention</string>
-    <string name="NagramMessages">Messages</string>
+    <string name="NerdgramMessages">Messages</string>
     <string name="MessagePreviewText">depuis que je veux que le code soit terrible je suis ||vibe-coding||</string>
     <string name="MessagePreviewPollQuestion">Comment est le code?</string>
     <string name="MessagePreviewPollAnswerTerrible">Terrible</string>

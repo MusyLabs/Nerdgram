@@ -81,6 +81,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
     private int exportSettingsRow;
     private int resetSettingsRow;
     private int settings2Row;
+    private int serverStatusRow;
 
     @Override
     public View createView(Context context) {
@@ -107,6 +108,12 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
             presentFragment(new NekoExperimentalSettingsActivity());
         } else if (position == debugRow) {
             presentFragment(new NekoDebugSettingsActivity());
+        } else if (position == serverStatusRow) {
+            if (ir.pouyatx.nerdgram.status.StatusStorage.hasCredentials(getParentActivity())) {
+                presentFragment(new ir.pouyatx.nerdgram.status.StatusPanelFragment());
+            } else {
+                presentFragment(new ir.pouyatx.nerdgram.status.StatusTokenEntryFragment());
+            }
         } else if (position == channelRow) {
             getMessagesController().openByUserName(channelUsername, this, 1);
         } else if (position == channelTipsRow) {
@@ -169,6 +176,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
         }
         experimentRow = addRow("experiment");
         debugRow = addRow("debug");
+        serverStatusRow = addRow("serverStatus");
         categories2Row = addRow();
 
         aboutRow = addRow("about");
@@ -244,6 +252,8 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
                         textCell.setTextAndIcon(LocaleController.getString(R.string.Experiment), R.drawable.msg_fave, divider);
                     } else if (position == debugRow) {
                         textCell.setTextAndIcon(LocaleController.getString(R.string.DebugMenu), R.drawable.msg_info, divider);
+                    } else if (position == serverStatusRow) {
+                        textCell.setTextAndIcon("وضعیت سرور (Live VPS)", R.drawable.msg_bot, divider);
                     }
                     break;
                 }

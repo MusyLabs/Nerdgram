@@ -22,7 +22,7 @@
     <string name="SendReactions">Gửi phản hồi biểu tượng cảm xúc</string>
     <string name="ShowReactions">Hiển thị trình đơn phản hồi biểu tượng cảm xúc</string>
     <string name="CustomTitle">Tùy chỉnh tiêu đề</string>
-    <string name="CustomTitleHint">Để trống để sử dụng Nagram</string>
+    <string name="CustomTitleHint">Để trống để sử dụng Nerdgram</string>
     <string name="CodeSyntaxHighlight">Làm nổi bật mã cú pháp</string>
     <string name="CreateMono">Tạo phông chữ đơn cách</string>
     <string name="CreateMonoLanguage">Mã ngôn ngữ</string>
@@ -362,7 +362,7 @@
     <string name="ForceVideoNewRewindMethod">Force video use new seek method</string>
     <string name="TabStyleStroke">Tab indicator outline</string>
     <string name="AddCommaAfterMention">Add Comma after Mention</string>
-    <string name="NagramMessages">Messages</string>
+    <string name="NerdgramMessages">Messages</string>
     <string name="MessagePreviewText">since i want the code to be terrible i am ||vibe-coding||</string>
     <string name="MessagePreviewPollQuestion">How is the code?</string>
     <string name="MessagePreviewPollAnswerTerrible">Terrible</string>

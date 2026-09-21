@@ -22,7 +22,7 @@
     <string name="SendReactions">Trimite reactii</string>
     <string name="ShowReactions">Arată reacțiile</string>
     <string name="CustomTitle">Titlu personalizat</string>
-    <string name="CustomTitleHint">Lăsați necompletat pentru a utiliza Nagram</string>
+    <string name="CustomTitleHint">Lăsați necompletat pentru a utiliza Nerdgram</string>
     <string name="CodeSyntaxHighlight">Evidențiere sintaxă cod</string>
     <string name="CreateMono">Creează Monospace</string>
     <string name="CreateMonoLanguage">Limbă cod</string>
@@ -362,7 +362,7 @@
     <string name="ForceVideoNewRewindMethod">Forțează folosirea noii metode de căutare</string>
     <string name="TabStyleStroke">Conturul indicatorului filei</string>
     <string name="AddCommaAfterMention">Adaugă virgulă după mențiune</string>
-    <string name="NagramMessages">Mesaje</string>
+    <string name="NerdgramMessages">Mesaje</string>
     <string name="MessagePreviewText">pentru că i se dorește ca codul să fie teribil de ||bun augur||</string>
     <string name="MessagePreviewPollQuestion">Cum este codul?</string>
     <string name="MessagePreviewPollAnswerTerrible">Terribil</string>

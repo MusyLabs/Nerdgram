@@ -30,7 +30,7 @@ object NaConfig {
         addConfig(
             "ForceCopy",
             ConfigItem.configTypeBool,
-            false
+            true
         )
     val disableSecondAddress =
         addConfig(
@@ -120,13 +120,13 @@ object NaConfig {
         addConfig(
             "TextUndoRedo",
             ConfigItem.configTypeBool,
-            false
+            true
         )
     val noiseSuppressAndVoiceEnhance =
         addConfig(
             "NoiseSuppressAndVoiceEnhance",
             ConfigItem.configTypeBool,
-            false
+            true
         )
     val showNoQuoteForward =
         addConfig(
@@ -156,7 +156,7 @@ object NaConfig {
         addConfig(
             "CopyPhoto",
             ConfigItem.configTypeBool,
-            false
+            true
         )
     val showReactions =
         addConfig(
@@ -206,7 +206,7 @@ object NaConfig {
         addConfig(
             "ShowMessageID",
             ConfigItem.configTypeBool,
-            false
+            true
         )
     val showRPCError =
         addConfig(
@@ -280,7 +280,7 @@ object NaConfig {
         addConfig(
             "AlwaysShowDownloadIcon",
             ConfigItem.configTypeBool,
-            false
+            true
         )
     val quickToggleAnonymous =
         addConfig(
@@ -333,13 +333,13 @@ object NaConfig {
         addConfig(
             "ShowEditedIcon",
             ConfigItem.configTypeBool,
-            false
+            true
         )
     val disableProxyWhenVpnEnabled =
         addConfig(
             "DisableProxyWhenVpnEnabled",
             ConfigItem.configTypeBool,
-            false
+            true
         )
     val fakeHighPerformanceDevice =
         addConfig(
@@ -429,7 +429,7 @@ object NaConfig {
         addConfig(
             "DoNotShareMyPhoneNumber",
             ConfigItem.configTypeBool,
-            false
+            true
         )
     val defaultDeleteMenu =
         addConfig(
@@ -476,7 +476,7 @@ object NaConfig {
         addConfig(
             "DisableSuggestionView",
             ConfigItem.configTypeBool,
-            false
+            true
         )
     val disableStories =
         addConfig(
@@ -599,7 +599,7 @@ object NaConfig {
         addConfig(
             "DisableFlagSecure",
             ConfigItem.configTypeBool,
-            false
+            true
         )
     val centerActionBarTitle =
         addConfig(
@@ -659,7 +659,7 @@ object NaConfig {
         addConfig(
             "SendMp4DocumentAsVideo",
             ConfigItem.configTypeBool,
-            false
+            true
         )
     val disableChannelMuteButton =
         addConfig(
@@ -683,7 +683,7 @@ object NaConfig {
         addConfig(
             "RegexFilters",
             ConfigItem.configTypeBool,
-            false
+            true
         )
     val regexFiltersData =
         addConfig(
@@ -767,7 +767,7 @@ object NaConfig {
         addConfig(
             "EnhancedVideoBitrate",
             ConfigItem.configTypeBool,
-            false
+            true
         )
     private val disableTrendingFlags =
         addConfig(
@@ -780,42 +780,42 @@ object NaConfig {
             "DisableStarsSubscription",
             disableTrendingFlags,
             0,
-            false
+            true
         )
     val disablePremiumExpiring =
         addConfig(
             "DisablePremiumExpiring",
             disableTrendingFlags,
             1,
-            false
+            true
         )
     val disablePremiumUpgrade =
         addConfig(
             "DisablePremiumUpgrade",
             disableTrendingFlags,
             2,
-            false
+            true
         )
     val disablePremiumChristmas =
         addConfig(
             "DisablePremiumChristmas",
             disableTrendingFlags,
             3,
-            false
+            true
         )
     val disableBirthdayContact =
         addConfig(
             "DisableBirthdayContact",
             disableTrendingFlags,
             4,
-            false
+            true
         )
     val disablePremiumRestore =
         addConfig(
             "DisablePremiumRestore",
             disableTrendingFlags,
             5,
-            false
+            true
         )
     val disableFeatuerdEmojis =
         addConfig(

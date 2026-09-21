@@ -22,7 +22,7 @@
     <string name="SendReactions">Verstuur reacties</string>
     <string name="ShowReactions">Toon reacties</string>
     <string name="CustomTitle">Aangepaste titel</string>
-    <string name="CustomTitleHint">Laat leeg om Nagram te gebruiken</string>
+    <string name="CustomTitleHint">Laat leeg om Nerdgram te gebruiken</string>
     <string name="CodeSyntaxHighlight">Syntaxis code benadrukken</string>
     <string name="CreateMono">Maak Monospace</string>
     <string name="CreateMonoLanguage">Taal code</string>
@@ -362,7 +362,7 @@
     <string name="ForceVideoNewRewindMethod">Forceer video gebruik nieuwe zoekmethode</string>
     <string name="TabStyleStroke">Tabblad indicator omlijning</string>
     <string name="AddCommaAfterMention">Comma na vermelding toevoegen</string>
-    <string name="NagramMessages">berichten</string>
+    <string name="NerdgramMessages">berichten</string>
     <string name="MessagePreviewText">omdat ik wil dat de code vreselijk i is ben ||vibe-coding||</string>
     <string name="MessagePreviewPollQuestion">Hoe is de code?</string>
     <string name="MessagePreviewPollAnswerTerrible">Verschrikkelijk</string>
