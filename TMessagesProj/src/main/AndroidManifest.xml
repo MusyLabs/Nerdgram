@@ -154,7 +154,6 @@
     >
         <!-- usesCleartextTraffic for browser supporting opening http:// links -->
 
-        <meta-data android:name="io.sentry.auto-init" android:value="false" />
 
         <activity-alias
             android:enabled="true"
@@ -807,23 +806,9 @@
                 <action android:name="org.unifiedpush.android.connector.PUSH_EVENT"/>
             </intent-filter>
         </service>
-        <service android:name=".GcmPushListenerService"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="com.google.firebase.MESSAGING_EVENT" />
-            </intent-filter>
-        </service>
-
         <!-- NekoX Google Maps API Key -->
         <meta-data android:name="com.google.android.maps.v2.API_KEY" android:value="AIzaSyAjS-41simO1sLTIEX4YYrCjINOyFEHSo4" />
         <uses-library android:name="com.google.android.maps" android:required="false"/>
-
-        <meta-data
-            android:name="firebase_analytics_collection_deactivated"
-            android:value="true" />
-        <meta-data
-            android:name="google_analytics_adid_collection_enabled"
-            android:value="false" />
 
         <receiver android:name="tw.nekomimi.nekogram.SaveToDownloadReceiver" android:exported="false">
             <intent-filter>

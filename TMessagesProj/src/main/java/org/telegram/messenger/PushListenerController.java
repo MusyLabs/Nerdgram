@@ -13,8 +13,6 @@ import androidx.collection.LongSparseArray;
 
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
-import com.google.firebase.FirebaseApp;
-import com.google.firebase.messaging.FirebaseMessaging;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -1742,11 +1740,6 @@ public class PushListenerController {
         if (instance != null)
             return instance;
         switch (NaConfig.INSTANCE.getPushServiceType().Int()) {
-            case 1:
-            case 3: {
-                instance = new GooglePushListenerServiceProvider();
-                break;
-            }
             case 2: {
                 instance = new UnifiedPushListenerServiceProvider();
                 break;

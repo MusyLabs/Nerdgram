@@ -617,7 +617,7 @@ object NaConfig {
         addConfig(
             "PushServiceType",
             ConfigItem.configTypeInt,
-            1
+            0
         )
     val pushServiceTypeInAppDialog =
         addConfig(
@@ -678,12 +678,6 @@ object NaConfig {
             "DisableAutoWebLogin",
             ConfigItem.configTypeBool,
             false
-        )
-    val sentryAnalytics =
-        addConfig(
-            "SentryAnalytics",
-            ConfigItem.configTypeBool,
-            true
         )
     val regexFiltersEnabled =
         addConfig(
