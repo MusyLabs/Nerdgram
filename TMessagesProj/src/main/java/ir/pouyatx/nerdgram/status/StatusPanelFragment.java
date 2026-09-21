@@ -70,7 +70,7 @@ public class StatusPanelFragment extends BaseFragment {
         });
 
         ActionBarMenu menu = actionBar.createMenu();
-        menu.addItem(1, R.drawable.ic_sync);
+        menu.addItem(1, R.drawable.ic_ab_other);
         menu.addItem(2, R.drawable.msg_settings);
 
         FrameLayout fragmentView = new FrameLayout(context);

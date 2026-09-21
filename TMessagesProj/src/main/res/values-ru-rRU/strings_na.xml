@@ -362,7 +362,7 @@
     <string name="ForceVideoNewRewindMethod">Принудительно использовать новый метод поиска видео</string>
     <string name="TabStyleStroke">Сводка индикатора вкладки</string>
     <string name="AddCommaAfterMention">Добавить запятую после упоминания</string>
-    <string name="NerdgramMessages">Сообщения</string>
+    <string name="NagramMessages">Сообщения</string>
     <string name="MessagePreviewText">так как я хочу, чтобы код был ужасным и я буду ||vibe-coding||</string>
     <string name="MessagePreviewPollQuestion">Как этот код?</string>
     <string name="MessagePreviewPollAnswerTerrible">Ужасный</string>

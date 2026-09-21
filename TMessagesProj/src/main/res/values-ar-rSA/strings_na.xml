@@ -362,7 +362,7 @@
     <string name="ForceVideoNewRewindMethod">إجبار الفيديو على استخدام طريقة البحث الجديدة</string>
     <string name="TabStyleStroke">مخطط مؤشر التبويب</string>
     <string name="AddCommaAfterMention">إضافة فاصلة بعد الإشارة</string>
-    <string name="NerdgramMessages">الرسائل</string>
+    <string name="NagramMessages">الرسائل</string>
     <string name="MessagePreviewText">بما أنني تريد أن تكون التعليمات البرمجية رهيبة  ||vibe-coding||</string>
     <string name="MessagePreviewPollQuestion">كيف هي التعليمات البرمجية؟</string>
     <string name="MessagePreviewPollAnswerTerrible">رهيبة</string>

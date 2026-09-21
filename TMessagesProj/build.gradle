@@ -167,6 +167,8 @@ android {
         versionName verName
         versionCode verCode
 
+        resConfigs "en", "fa", "de"
+
         def appId = "11535358"
         def appHash = "33d372962fadb01df47e6ceed4e33cd6"
 

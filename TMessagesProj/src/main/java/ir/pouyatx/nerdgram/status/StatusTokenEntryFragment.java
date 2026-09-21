@@ -42,7 +42,7 @@ public class StatusTokenEntryFragment extends BaseFragment {
 
     @Override
     public View createView(Context context) {
-        actionBar.setBackButtonImage(org.telegram.messenger.R.drawable.msg_back);
+        actionBar.setBackButtonImage(org.telegram.messenger.R.drawable.ic_ab_back);
         actionBar.setTitle("Nerdgram · Server Status");
         actionBar.setAllowOverlayTitle(true);
         actionBar.setBackgroundColor(0xFF12172B);

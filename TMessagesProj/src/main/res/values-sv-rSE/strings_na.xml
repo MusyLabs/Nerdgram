@@ -362,7 +362,7 @@
     <string name="ForceVideoNewRewindMethod">Tvinga användning av video ny sökmetod</string>
     <string name="TabStyleStroke">Fliken indikator kontur</string>
     <string name="AddCommaAfterMention">Lägg till kommatecken efter omnämnande</string>
-    <string name="NerdgramMessages">Meddelanden</string>
+    <string name="NagramMessages">Meddelanden</string>
     <string name="MessagePreviewText">eftersom jag vill att koden ska vara fruktansvärt jag är ||vibe-coding||</string>
     <string name="MessagePreviewPollQuestion">Hur är koden?</string>
     <string name="MessagePreviewPollAnswerTerrible">Förskräcklig</string>
