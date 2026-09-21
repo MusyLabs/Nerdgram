@@ -175,9 +175,8 @@ public class StatusGaugeView extends View {
         float cx = w / 2f;
         float cy = h / 2f;
 
-        float stroke = AndroidUtilities.dp(10f);
-        float glowStroke = stroke * 2.4f;
-        float radius = Math.min(w, h) / 2f - Math.max(stroke, glowStroke) - AndroidUtilities.dp(6f);
+        float stroke = AndroidUtilities.dp(8f);
+        float radius = Math.min(w, h) / 2f - stroke / 2f - AndroidUtilities.dp(2f);
 
         arcRect.set(cx - radius, cy - radius, cx + radius, cy + radius);
 
@@ -192,7 +191,7 @@ public class StatusGaugeView extends View {
         if (glowAlpha > 0f && isHardwareAccelerated()) {
             glowPaint.setColor(color);
             glowPaint.setAlpha((int) (120f * glowAlpha));
-            glowPaint.setStrokeWidth(glowStroke);
+            glowPaint.setStrokeWidth(stroke * 2.2f);
             glowPaint.setMaskFilter(new BlurMaskFilter(AndroidUtilities.dp(6f), BlurMaskFilter.Blur.NORMAL));
             canvas.drawArc(arcRect, START_ANGLE, SWEEP_ANGLE * (animatedPct / 100f), false, glowPaint);
             glowPaint.setMaskFilter(null);
@@ -213,10 +212,11 @@ public class StatusGaugeView extends View {
         // (green <60, yellow 60-85, red >85) to match the 3x-ui panel
         String valueText = String.format(Locale.US, "%.1f%%", animatedPct);
         valuePaint.setColor(colorForValue(animatedPct));
-        valuePaint.setTextSize(AndroidUtilities.dp(26f));
-        float textY = cy + valuePaint.getTextSize() / 3f;
+        valuePaint.setTextSize(AndroidUtilities.dp(22f));
+        android.graphics.Paint.FontMetrics fm = valuePaint.getFontMetrics();
+        float textY = cy - (fm.ascent + fm.descent) / 2f;
         if (subLabel != null && subLabel.length() > 0) {
-            textY = cy - AndroidUtilities.dp(8f);
+            textY -= AndroidUtilities.dp(7f);
         }
         canvas.drawText(valueText, cx, textY, valuePaint);
 

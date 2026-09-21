@@ -250,7 +250,7 @@ public class StatusPanelFragment extends BaseFragment {
         inner.addView(titleView, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         LinearLayout.LayoutParams gaugeParams = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, AndroidUtilities.dp(130));
+                ViewGroup.LayoutParams.MATCH_PARENT, AndroidUtilities.dp(168));
         inner.addView(gauge, gaugeParams);
         return card;
     }
