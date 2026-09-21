@@ -253,7 +253,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
                     } else if (position == debugRow) {
                         textCell.setTextAndIcon(LocaleController.getString(R.string.DebugMenu), R.drawable.msg_info, divider);
                     } else if (position == serverStatusRow) {
-                        textCell.setTextAndIcon("وضعیت سرور (Live VPS)", R.drawable.msg_bot, divider);
+                        textCell.setTextAndIcon("Server Monitoring", R.drawable.msg_bot, divider);
                     }
                     break;
                 }

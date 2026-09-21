@@ -39,7 +39,7 @@ import org.telegram.ui.Components.voip.CellFlickerDrawable;
 import java.util.Locale;
 
 import tw.nekomimi.nekogram.TextViewEffects;
-import tw.nekomimi.nekogram.helpers.remote.UpdateHelper;
+import tw.nekomimi.nekogram.helpers.remote.NerdgramUpdateHelper;
 
 public class BlockingUpdateView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
 
@@ -280,10 +280,14 @@ public class BlockingUpdateView extends FrameLayout implements NotificationCente
         if (getVisibility() != VISIBLE) {
             setVisibility(VISIBLE);
         }
-        SpannableStringBuilder builder = new SpannableStringBuilder(update.text);
-        MessageObject.addEntitiesToText(builder, update.entities, false, false, false, false);
-        MessageObject.replaceAnimatedEmoji(builder, update.entities, textView.getPaint().getFontMetricsInt());
-        textView.setText(builder);
+        if (!android.text.TextUtils.isEmpty(update.text)) {
+            SpannableStringBuilder builder = new SpannableStringBuilder(update.text);
+            MessageObject.addEntitiesToText(builder, update.entities, false, false, false, false);
+            MessageObject.replaceAnimatedEmoji(builder, update.entities, textView.getPaint().getFontMetricsInt());
+            textView.setText(builder);
+        } else {
+            textView.setText("");
+        }
         if (update.document instanceof TLRPC.TL_document) {
             acceptTextView.setText(LocaleController.getString(R.string.Update) + String.format(Locale.US, " (%1$s)", AndroidUtilities.formatFileSize(update.document.size)));
         } else {
@@ -293,7 +297,7 @@ public class BlockingUpdateView extends FrameLayout implements NotificationCente
         NotificationCenter.getInstance(accountNum).addObserver(this, NotificationCenter.fileLoadFailed);
         NotificationCenter.getInstance(accountNum).addObserver(this, NotificationCenter.fileLoadProgressChanged);
         if (check) {
-            UpdateHelper.getInstance().checkNewVersionAvailable((response, error) -> AndroidUtilities.runOnUIThread(() -> {
+            NerdgramUpdateHelper.getInstance().checkNewVersionAvailable((response, error) -> AndroidUtilities.runOnUIThread(() -> {
                 if (response != null) {
                     if (!response.can_not_skip) {
                         setVisibility(GONE);

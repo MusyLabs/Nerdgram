@@ -20,7 +20,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 
-import tw.nekomimi.nekogram.helpers.remote.UpdateHelper;
+import tw.nekomimi.nekogram.helpers.remote.NerdgramUpdateHelper;
 
 public class FileRefController extends BaseController {
 
@@ -660,7 +660,7 @@ public class FileRefController extends BaseController {
 //                    req.source = "";
 //                }
 //                getConnectionsManager().sendRequest(req, (response, error) -> onRequestComplete(locationKey, parentKey, response, error, true, false));
-                UpdateHelper.getInstance().checkNewVersionAvailable((response, error) -> {
+                NerdgramUpdateHelper.getInstance().checkNewVersionAvailable((response, error) -> {
                     if (error != null) {
                         TLRPC.TL_error error1 = new TLRPC.TL_error();
                         error1.text = error;

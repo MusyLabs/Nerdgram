@@ -194,7 +194,7 @@ object NaConfig {
         addConfig(
             "DateOfForwardedMsg",
             ConfigItem.configTypeBool,
-            false
+            true
         )
     val showForwardCount =
         addConfig(
@@ -286,7 +286,7 @@ object NaConfig {
         addConfig(
             "QuickToggleAnonymous",
             ConfigItem.configTypeBool,
-            false
+            true
         )
     val realHideTimeForSticker =
         addConfig(
@@ -369,7 +369,7 @@ object NaConfig {
         addConfig(
             "SetReminder",
             ConfigItem.configTypeBool,
-            false
+            true
         )
     val showOnlineStatus =
         addConfig(
@@ -381,7 +381,7 @@ object NaConfig {
         addConfig(
             "ShowFullAbout",
             ConfigItem.configTypeBool,
-            false
+            true
         )
     val hideMessageSeenTooltip =
         addConfig(
@@ -423,7 +423,7 @@ object NaConfig {
         addConfig(
             "DoNotUnarchiveBySwipe",
             ConfigItem.configTypeBool,
-            false
+            true
         )
     val doNotShareMyPhoneNumber =
         addConfig(
@@ -494,7 +494,7 @@ object NaConfig {
         addConfig(
             "HideFilterMuteAll",
             ConfigItem.configTypeBool,
-            false
+            true
         )
     val useLocalQuoteColor =
         addConfig(
@@ -773,7 +773,7 @@ object NaConfig {
         addConfig(
             "DisableTrendingFlags",
             ConfigItem.configTypeInt,
-            0
+            63 // bits 0-5: stars-subscription, premium expiring/upgrade/christmas/restore, birthday contact (per-flag defaults above are derived from this mask)
         )
     val disableStarsSubscription =
         addConfig(
@@ -1221,7 +1221,7 @@ object NaConfig {
         addConfig(
             "ShowRecentChatsOnTabLongPress",
             ConfigItem.configTypeBool,
-            false
+            true
         )
     val customIpStrategy =
         addConfig(

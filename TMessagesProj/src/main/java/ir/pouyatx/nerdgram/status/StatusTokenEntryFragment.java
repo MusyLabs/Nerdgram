@@ -43,7 +43,7 @@ public class StatusTokenEntryFragment extends BaseFragment {
     @Override
     public View createView(Context context) {
         actionBar.setBackButtonImage(org.telegram.messenger.R.drawable.ic_ab_back);
-        actionBar.setTitle("Nerdgram · Server Status");
+        actionBar.setTitle("Server Monitoring");
         actionBar.setAllowOverlayTitle(true);
         actionBar.setBackgroundColor(0xFF12172B);
         actionBar.setTitleColor(0xFFE8ECF5);
@@ -63,13 +63,13 @@ public class StatusTokenEntryFragment extends BaseFragment {
         title.setTextSize(18f);
         title.setTypeface(AndroidUtilities.getTypeface("fonts/rmedium.ttf"));
         title.setTextColor(0xFFE8ECF5);
-        title.setText("اتصال به سرور");
+        title.setText("Server Monitoring");
         content.addView(title, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 0, 0, 4, 0, 0));
 
         TextView desc = new TextView(context);
         desc.setTextSize(13f);
         desc.setTextColor(0xFF8A93B2);
-        desc.setText("آدرس سرور و توکن Bearer پنل را وارد کنید. توکن روی دستگاه در SharedPreferences ذخیره می‌شود.");
+        desc.setText("Enter server URL and Bearer token. The token is stored on-device.");
         content.addView(desc, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 0, 0, 16, 0, 0));
 
         urlInput = new EditTextBoldCursor(context);
@@ -102,7 +102,7 @@ public class StatusTokenEntryFragment extends BaseFragment {
         connectButton.setTypeface(AndroidUtilities.getTypeface("fonts/rmedium.ttf"));
         connectButton.setTextColor(0xFFFFFFFF);
         connectButton.setGravity(Gravity.CENTER);
-        connectButton.setText("ذخیره و اتصال");
+        connectButton.setText("Save & Connect");
         connectButton.setBackgroundDrawable(rounded(0xFF43A047, 12f));
         content.addView(connectButton, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48, 0, 16, 0, 8, 0, 0));
         connectButton.setOnClickListener(v -> tryConnect());
@@ -128,16 +128,16 @@ public class StatusTokenEntryFragment extends BaseFragment {
         String token = tokenInput.getText() == null ? "" : tokenInput.getText().toString().trim();
         if (TextUtils.isEmpty(url) || url.equals("https://")) {
             statusText.setTextColor(0xFFE57373);
-            statusText.setText("آدرس سرور را وارد کنید");
+            statusText.setText("Enter the server address");
             return;
         }
         if (TextUtils.isEmpty(token)) {
             statusText.setTextColor(0xFFE57373);
-            statusText.setText("توکن را وارد کنید");
+            statusText.setText("Enter the token");
             return;
         }
         statusText.setTextColor(0xFF8A93B2);
-        statusText.setText("در حال بررسی اتصال…");
+        statusText.setText("Checking connection…");
         connectButton.setEnabled(false);
         connectButton.setAlpha(0.6f);
 
@@ -153,7 +153,7 @@ public class StatusTokenEntryFragment extends BaseFragment {
                     } catch (Exception ignore) {
                     }
                     statusText.setTextColor(0xFF66BB6A);
-                    statusText.setText("متصل شد ✓");
+                    statusText.setText("Connected ✓");
                     StatusPanelFragment panel = new StatusPanelFragment();
                     presentFragment(panel);
                 });
@@ -165,7 +165,7 @@ public class StatusTokenEntryFragment extends BaseFragment {
                     connectButton.setEnabled(true);
                     connectButton.setAlpha(1f);
                     statusText.setTextColor(0xFFE57373);
-                    statusText.setText(authError ? "توکن نامعتبر است" : "اتصال ناموفق: " + message);
+                    statusText.setText(authError ? "Invalid token" : "Connection failed: " + message);
                 });
             }
         });

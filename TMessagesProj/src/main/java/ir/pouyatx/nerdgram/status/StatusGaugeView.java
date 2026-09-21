@@ -21,6 +21,8 @@ import android.view.animation.DecelerateInterpolator;
 
 import org.telegram.messenger.AndroidUtilities;
 
+import java.util.Locale;
+
 public class StatusGaugeView extends View {
 
     private static final int START_ANGLE = 135;   // degrees, canvas angles
@@ -43,7 +45,6 @@ public class StatusGaugeView extends View {
 
     private float targetPct;      // 0..100
     private float animatedPct;    // 0..100 (what is drawn)
-    private String label = "";
     private String subLabel = "";
 
     private boolean pulse;
@@ -91,9 +92,8 @@ public class StatusGaugeView extends View {
     }
 
     /** Sets a value without animation (initial fill). */
-    public void setProgress(float pct, String label, String subLabel) {
+    public void setProgress(float pct, String subLabel) {
         this.targetPct = clamp(pct);
-        this.label = label == null ? "" : label;
         this.subLabel = subLabel == null ? "" : subLabel;
         this.animatedPct = this.targetPct;
         updatePulse();
@@ -101,9 +101,8 @@ public class StatusGaugeView extends View {
     }
 
     /** Animates the gauge to a new value. */
-    public void animateTo(float pct, String label, String subLabel) {
+    public void animateTo(float pct, String subLabel) {
         this.targetPct = clamp(pct);
-        this.label = label == null ? "" : label;
         this.subLabel = subLabel == null ? "" : subLabel;
         float from = animatedPct;
         float to = targetPct;
@@ -210,20 +209,26 @@ public class StatusGaugeView extends View {
             drawSegmentedArc(canvas, arcRect, START_ANGLE, sweep, startColor, midColor, endColor, progressPaint);
         }
 
-        // center text
-        valuePaint.setColor(textColor);
+        // center text: big mono value with % sign, color-coded by threshold
+        // (green <60, yellow 60-85, red >85) to match the 3x-ui panel
+        String valueText = String.format(Locale.US, "%.1f%%", animatedPct);
+        valuePaint.setColor(colorForValue(animatedPct));
         valuePaint.setTextSize(AndroidUtilities.dp(26f));
-        String text = label == null ? "" : label;
-        float textY = cy - AndroidUtilities.dp(2f) - (subPaint.getTextSize() == 0 ? 0 : AndroidUtilities.dp(1f));
-        if (subLabel == null || subLabel.length() == 0) {
-            textY = cy + valuePaint.getTextSize() / 3f;
+        float textY = cy + valuePaint.getTextSize() / 3f;
+        if (subLabel != null && subLabel.length() > 0) {
+            textY = cy - AndroidUtilities.dp(8f);
         }
-        canvas.drawText(text, cx, textY, valuePaint);
+        canvas.drawText(valueText, cx, textY, valuePaint);
 
         if (subLabel != null && subLabel.length() > 0) {
             subPaint.setColor(subTextColor);
             subPaint.setTextSize(AndroidUtilities.dp(11f));
-            canvas.drawText(subLabel, cx, cy + AndroidUtilities.dp(16f), subPaint);
+            float maxWidth = w - AndroidUtilities.dp(16f);
+            CharSequence shown = subLabel;
+            if (subPaint.measureText(subLabel) > maxWidth) {
+                shown = android.text.TextUtils.ellipsize(subLabel, new android.text.TextPaint(subPaint), maxWidth, android.text.TextUtils.TruncateAt.END);
+            }
+            canvas.drawText(shown.toString(), cx, cy + AndroidUtilities.dp(20f), subPaint);
         }
     }
 
@@ -248,11 +253,11 @@ public class StatusGaugeView extends View {
     }
 
     private int colorFor(float pct) {
-        if (pct < 50f) {
-            return lerpColor(colorGreen, colorYellow, pct / 50f);
+        if (pct < 60f) {
+            return lerpColor(colorGreen, colorYellow, pct / 60f);
         }
-        if (pct < 80f) {
-            return lerpColor(colorYellow, colorRed, (pct - 50f) / 30f);
+        if (pct < 85f) {
+            return lerpColor(colorYellow, colorRed, (pct - 60f) / 25f);
         }
         return colorRed;
     }
@@ -270,8 +275,8 @@ public class StatusGaugeView extends View {
 
     /** Same semantic thresholds as the CPU sparkline threshold line. */
     public static int colorForValue(float pct) {
-        if (pct < 50f) return 0xFF43A047;
-        if (pct < 80f) return 0xFFFDD835;
+        if (pct < 60f) return 0xFF43A047;
+        if (pct < 85f) return 0xFFFDD835;
         return 0xFFE53935;
     }
 }
