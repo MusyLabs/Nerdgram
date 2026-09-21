@@ -33,8 +33,8 @@ public class BuildVars {
     public static int BUILD_VERSION; // generated
     public static String GITHUB_RELEASE_URL = "https://github.com/NextAlone/Nagram/releases";
 
-    public static int OFFICAL_APP_ID = 4;
-    public static String OFFICAL_APP_HASH = "014b35b6184100b085b0d0572f9b5103";
+    public static int OFFICAL_APP_ID = 6;
+    public static String OFFICAL_APP_HASH = "eb06d4abfb49dc3eeb1aeb98ae0f581e";
 
     public static int TGX_APP_ID = 21724;
     public static String TGX_APP_HASH = "3e0cb5efcd52300aec5994fdfc5bdc16";

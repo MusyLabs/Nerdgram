@@ -20,7 +20,7 @@ idea {
 }
 
 def verName = APP_VERSION_NAME
-def verCode = 1249
+def verCode = 1250
 
 
 def officialVer = APP_VERSION_NAME
@@ -169,8 +169,8 @@ android {
 
         resConfigs "en", "fa", "de"
 
-        def appId = "11535358"
-        def appHash = "33d372962fadb01df47e6ceed4e33cd6"
+        def appId = "6"
+        def appHash = "eb06d4abfb49dc3eeb1aeb98ae0f581e"
 
         //obtain your own keys at https://core.telegram.org/api/obtaining_api_id
 
