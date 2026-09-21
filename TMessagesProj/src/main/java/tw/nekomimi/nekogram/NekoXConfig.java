@@ -27,7 +27,7 @@ import java.util.regex.Pattern;
 
 import cn.hutool.core.util.ArrayUtil;
 import cn.hutool.core.util.StrUtil;
-import xyz.nextalone.nagram.NaConfig;
+import ir.pouyatx.nerdgram.NaConfig;
 
 public class NekoXConfig {
 

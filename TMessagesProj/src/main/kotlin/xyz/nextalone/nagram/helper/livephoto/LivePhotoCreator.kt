@@ -1,4 +1,4 @@
-package xyz.nextalone.nagram.helper.livephoto
+package ir.pouyatx.nerdgram.helper.livephoto
 
 /**
  * Interface for Live Photo creators for different device manufacturers.

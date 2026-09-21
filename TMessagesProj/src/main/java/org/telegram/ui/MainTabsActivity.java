@@ -91,8 +91,8 @@ import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
 import tw.nekomimi.nekogram.BackButtonMenuRecent;
 import tw.nekomimi.nekogram.helpers.PasscodeHelper;
-import xyz.nextalone.nagram.MainTabsStyle;
-import xyz.nextalone.nagram.NaConfig;
+import ir.pouyatx.nerdgram.MainTabsStyle;
+import ir.pouyatx.nerdgram.NaConfig;
 
 public class MainTabsActivity extends ViewPagerActivity implements NotificationCenter.NotificationCenterDelegate, FactorAnimator.Target {
 

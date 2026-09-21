@@ -239,7 +239,7 @@ public class CodeNumberField extends EditTextBoldCursor {
 
 
     public boolean usesSharedInputAnimation() {
-        return xyz.nextalone.nagram.NaConfig.INSTANCE.getInputTextAnimations().Bool()
+        return ir.pouyatx.nerdgram.NaConfig.INSTANCE.getInputTextAnimations().Bool()
                 && (getTransformationMethod() == null
                 || getTransformationMethod() instanceof android.text.method.SingleLineTransformationMethod);
     }

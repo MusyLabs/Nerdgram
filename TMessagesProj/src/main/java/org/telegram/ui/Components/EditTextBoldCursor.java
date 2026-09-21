@@ -78,8 +78,8 @@ import java.util.List;
 
 import org.lsposed.hiddenapibypass.HiddenApiBypass;
 
-import xyz.nextalone.nagram.NaConfig;
-import xyz.nextalone.nagram.helper.SystemAiServiceHelper;
+import ir.pouyatx.nerdgram.NaConfig;
+import ir.pouyatx.nerdgram.helper.SystemAiServiceHelper;
 
 public class EditTextBoldCursor extends EditTextEffects {
 

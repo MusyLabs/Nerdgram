@@ -1,6 +1,6 @@
 package tw.nekomimi.nekogram.transtale.source
 
-import xyz.nextalone.nagram.NaConfig
+import ir.pouyatx.nerdgram.NaConfig
 
 /**
  * Official DeepL Free API translator (https://api-free.deepl.com).

@@ -1,4 +1,4 @@
-package xyz.nextalone.nagram.helper;
+package ir.pouyatx.nerdgram.helper;
 
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.DialogsActivity;

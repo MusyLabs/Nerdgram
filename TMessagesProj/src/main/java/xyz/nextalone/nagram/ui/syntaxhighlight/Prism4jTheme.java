@@ -17,14 +17,14 @@
  * <https://www.gnu.org/licenses/>
  */
 
-package xyz.nextalone.nagram.ui.syntaxhighlight;
+package ir.pouyatx.nerdgram.ui.syntaxhighlight;
 
 import android.text.Spannable;
 
 import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
 
-import xyz.nextalone.nagram.prism4j.Prism4j;
+import ir.pouyatx.nerdgram.prism4j.Prism4j;
 
 public interface Prism4jTheme {
 

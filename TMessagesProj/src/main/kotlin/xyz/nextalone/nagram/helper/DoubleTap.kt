@@ -1,9 +1,9 @@
-package xyz.nextalone.nagram.helper
+package ir.pouyatx.nerdgram.helper
 
 import org.telegram.messenger.LocaleController
 import org.telegram.messenger.MessageObject
 import org.telegram.messenger.R
-import xyz.nextalone.nagram.NaConfig
+import ir.pouyatx.nerdgram.NaConfig
 
 object DoubleTap {
     @JvmField

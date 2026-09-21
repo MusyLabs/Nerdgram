@@ -1,4 +1,4 @@
-package xyz.nextalone.nagram.helper
+package ir.pouyatx.nerdgram.helper
 
 import org.json.JSONObject
 import org.telegram.messenger.FileLoader

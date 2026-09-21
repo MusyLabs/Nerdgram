@@ -27,7 +27,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Stack;
 
-import xyz.nextalone.nagram.ui.Components.InputTextAnimation;
+import ir.pouyatx.nerdgram.ui.Components.InputTextAnimation;
 
 public class EditTextEffects extends EditText {
     private InputTextAnimation inputTextAnimation;

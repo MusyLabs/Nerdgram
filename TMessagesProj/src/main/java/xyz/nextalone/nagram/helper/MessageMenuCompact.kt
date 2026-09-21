@@ -1,8 +1,8 @@
-package xyz.nextalone.nagram.helper
+package ir.pouyatx.nerdgram.helper
 
 import org.telegram.messenger.LocaleController
 import org.telegram.ui.ChatActivity
-import xyz.nextalone.nagram.NaConfig
+import ir.pouyatx.nerdgram.NaConfig
 
 /**
  * Manages the per-option "render as icon-only in a compact bar" preference for

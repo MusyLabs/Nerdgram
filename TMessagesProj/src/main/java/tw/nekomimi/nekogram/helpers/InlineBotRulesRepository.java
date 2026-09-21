@@ -26,7 +26,7 @@ import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
 
 import tw.nekomimi.nekogram.helpers.remote.InlineBotRulesHelper;
-import xyz.nextalone.nagram.NaConfig;
+import ir.pouyatx.nerdgram.NaConfig;
 
 public class InlineBotRulesRepository {
 

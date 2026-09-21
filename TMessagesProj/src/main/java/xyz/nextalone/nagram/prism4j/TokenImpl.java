@@ -1,4 +1,4 @@
-package xyz.nextalone.nagram.prism4j;
+package ir.pouyatx.nerdgram.prism4j;
 
 import androidx.annotation.NonNull;
 

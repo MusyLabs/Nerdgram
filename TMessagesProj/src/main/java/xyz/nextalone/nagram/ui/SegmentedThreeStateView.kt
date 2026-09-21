@@ -1,4 +1,4 @@
-package xyz.nextalone.nagram.ui
+package ir.pouyatx.nerdgram.ui
 
 import android.annotation.SuppressLint
 import android.content.Context

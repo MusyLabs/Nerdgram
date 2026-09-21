@@ -1,4 +1,4 @@
-package xyz.nextalone.nagram.helper.livephoto
+package ir.pouyatx.nerdgram.helper.livephoto
 
 import android.os.Build
 import java.io.File

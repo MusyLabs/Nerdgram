@@ -1,4 +1,4 @@
-package xyz.nextalone.nagram.network
+package ir.pouyatx.nerdgram.network
 
 import io.ktor.client.request.delete
 import io.ktor.client.request.get

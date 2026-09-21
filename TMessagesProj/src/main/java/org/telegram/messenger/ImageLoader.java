@@ -91,7 +91,7 @@ import java.util.zip.GZIPInputStream;
 
 import tw.nekomimi.nekogram.utils.EnvUtil;
 import tw.nekomimi.nekogram.utils.FileUtil;
-import xyz.nextalone.nagram.helper.LyricsHelper;
+import ir.pouyatx.nerdgram.helper.LyricsHelper;
 
 /**
  * image filter types

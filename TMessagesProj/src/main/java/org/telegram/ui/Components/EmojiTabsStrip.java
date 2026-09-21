@@ -49,7 +49,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import tw.nekomimi.nekogram.NekoConfig;
-import xyz.nextalone.nagram.NaConfig;
+import ir.pouyatx.nerdgram.NaConfig;
 
 public class EmojiTabsStrip extends ScrollableHorizontalScrollView {
 

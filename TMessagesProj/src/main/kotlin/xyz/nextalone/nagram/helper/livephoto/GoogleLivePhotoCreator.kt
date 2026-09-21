@@ -1,4 +1,4 @@
-package xyz.nextalone.nagram.helper.livephoto
+package ir.pouyatx.nerdgram.helper.livephoto
 
 import org.telegram.messenger.FileLog
 import java.io.BufferedInputStream

@@ -1,4 +1,4 @@
-package xyz.nextalone.nagram.network;
+package ir.pouyatx.nerdgram.network;
 
 import android.annotation.SuppressLint;
 import android.content.Context;

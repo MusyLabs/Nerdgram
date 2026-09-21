@@ -1,10 +1,10 @@
-package xyz.nextalone.nagram.helper
+package ir.pouyatx.nerdgram.helper
 
 import android.content.Context
 import android.net.Uri
 import android.view.View
 import android.widget.EditText
-import xyz.nextalone.nagram.NaConfig
+import ir.pouyatx.nerdgram.NaConfig
 
 object SystemAiServiceHelper {
     fun isSystemAiAvailable(context: Context): Boolean {

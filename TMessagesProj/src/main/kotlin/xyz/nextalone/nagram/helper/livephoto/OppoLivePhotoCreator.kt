@@ -1,4 +1,4 @@
-package xyz.nextalone.nagram.helper.livephoto
+package ir.pouyatx.nerdgram.helper.livephoto
 
 import androidx.exifinterface.media.ExifInterface
 import org.telegram.messenger.FileLog

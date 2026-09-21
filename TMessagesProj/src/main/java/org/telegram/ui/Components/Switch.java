@@ -42,8 +42,8 @@ import java.util.WeakHashMap;
 
 import me.vkryl.android.animator.BoolAnimator;
 
-import xyz.nextalone.nagram.NaConfig;
-import xyz.nextalone.nagram.SwitchStyle;
+import ir.pouyatx.nerdgram.NaConfig;
+import ir.pouyatx.nerdgram.SwitchStyle;
 
 public class Switch extends View {
     private static final Set<Switch> attachedSwitches = Collections.newSetFromMap(new WeakHashMap<>());

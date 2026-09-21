@@ -31,7 +31,7 @@ import org.telegram.ui.Components.MotionBackgroundDrawable;
 import tw.nekomimi.nekogram.NekoConfig;
 import tw.nekomimi.nekogram.helpers.TimeStringHelper;
 import tw.nekomimi.nekogram.utils.UpdateUtil;
-import xyz.nextalone.nagram.NaConfig;
+import ir.pouyatx.nerdgram.NaConfig;
 
 @SuppressLint("ViewConstructor")
 public class MessagesPreviewCell extends LinearLayout {

@@ -1,10 +1,10 @@
-package xyz.nextalone.nagram.helper
+package ir.pouyatx.nerdgram.helper
 
 import org.telegram.messenger.FileLoader
 import org.telegram.messenger.FileLog
 import org.telegram.messenger.MessageObject
 
-import xyz.nextalone.nagram.helper.livephoto.MotionPhotoWriter
+import ir.pouyatx.nerdgram.helper.livephoto.MotionPhotoWriter
 
 import java.io.File
 

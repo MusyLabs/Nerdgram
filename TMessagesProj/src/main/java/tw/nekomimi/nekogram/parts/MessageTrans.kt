@@ -14,8 +14,8 @@ import tw.nekomimi.nekogram.utils.AlertUtil
 import tw.nekomimi.nekogram.utils.UIUtil
 import tw.nekomimi.nekogram.utils.uDismiss
 import tw.nekomimi.nekogram.utils.uUpdate
-import xyz.nextalone.nagram.NaConfig
-import xyz.nextalone.nagram.helper.MessageHelper
+import ir.pouyatx.nerdgram.NaConfig
+import ir.pouyatx.nerdgram.helper.MessageHelper
 import java.util.*
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger

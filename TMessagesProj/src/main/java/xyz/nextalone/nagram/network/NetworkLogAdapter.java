@@ -1,4 +1,4 @@
-package xyz.nextalone.nagram.network;
+package ir.pouyatx.nerdgram.network;
 
 import android.content.Context;
 import android.view.ViewGroup;

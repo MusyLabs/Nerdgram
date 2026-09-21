@@ -1,4 +1,4 @@
-package xyz.nextalone.nagram.helper
+package ir.pouyatx.nerdgram.helper
 
 import android.content.Context
 import android.content.Intent

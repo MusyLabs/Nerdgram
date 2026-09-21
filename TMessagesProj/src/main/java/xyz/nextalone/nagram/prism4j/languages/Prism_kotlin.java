@@ -1,12 +1,12 @@
-package xyz.nextalone.nagram.prism4j.languages;
+package ir.pouyatx.nerdgram.prism4j.languages;
 
 import androidx.annotation.NonNull;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import xyz.nextalone.nagram.prism4j.GrammarUtils;
-import xyz.nextalone.nagram.prism4j.Prism4j;
+import ir.pouyatx.nerdgram.prism4j.GrammarUtils;
+import ir.pouyatx.nerdgram.prism4j.Prism4j;
 
 import static java.util.regex.Pattern.compile;
 

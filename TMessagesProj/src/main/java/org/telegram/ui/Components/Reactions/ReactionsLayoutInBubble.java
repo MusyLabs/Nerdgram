@@ -67,7 +67,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Objects;
 
-import xyz.nextalone.nagram.NaConfig;
+import ir.pouyatx.nerdgram.NaConfig;
 
 public class ReactionsLayoutInBubble {
 

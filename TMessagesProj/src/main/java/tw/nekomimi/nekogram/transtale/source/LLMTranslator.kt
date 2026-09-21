@@ -11,8 +11,8 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 import tw.nekomimi.nekogram.transtale.Translator
-import xyz.nextalone.nagram.NaConfig
-import xyz.nextalone.nagram.network.NetworkRequestBuilder
+import ir.pouyatx.nerdgram.NaConfig
+import ir.pouyatx.nerdgram.network.NetworkRequestBuilder
 import java.util.Locale
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.math.pow

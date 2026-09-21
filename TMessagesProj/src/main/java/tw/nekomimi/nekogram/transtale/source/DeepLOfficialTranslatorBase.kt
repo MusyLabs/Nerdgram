@@ -4,7 +4,7 @@ import android.text.TextUtils
 import io.ktor.http.ContentType
 import org.json.JSONArray
 import org.json.JSONObject
-import xyz.nextalone.nagram.network.NetworkRequestBuilder
+import ir.pouyatx.nerdgram.network.NetworkRequestBuilder
 
 /**
  * Shared implementation for the two official DeepL endpoints:

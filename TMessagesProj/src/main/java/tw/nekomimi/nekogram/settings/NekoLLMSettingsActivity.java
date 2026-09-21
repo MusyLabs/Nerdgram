@@ -26,7 +26,7 @@ import tw.nekomimi.nekogram.config.cell.ConfigCellSelectBox;
 import tw.nekomimi.nekogram.config.cell.ConfigCellTextCheck;
 import tw.nekomimi.nekogram.config.cell.ConfigCellTextInput;
 import tw.nekomimi.nekogram.transtale.source.LLMTranslator;
-import xyz.nextalone.nagram.NaConfig;
+import ir.pouyatx.nerdgram.NaConfig;
 
 @SuppressLint("RtlHardcoded")
 public class NekoLLMSettingsActivity extends BaseNekoXSettingsActivity {

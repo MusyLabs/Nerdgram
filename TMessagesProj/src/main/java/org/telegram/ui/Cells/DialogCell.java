@@ -152,7 +152,7 @@ import me.vkryl.android.animator.BoolAnimator;
 import tw.nekomimi.nekogram.helpers.AyuFilter;
 import tw.nekomimi.nekogram.ui.MessageHelper;
 import tw.nekomimi.nekogram.NekoConfig;
-import xyz.nextalone.nagram.NaConfig;
+import ir.pouyatx.nerdgram.NaConfig;
 
 public class DialogCell extends BaseCell implements StoriesListPlaceProvider.AvatarOverlaysView, Theme.Colorable {
 
@@ -1146,7 +1146,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
             }
             String title;
             if (currentChat != null) {
-                title = xyz.nextalone.nagram.helper.MessageHelper.INSTANCE.zalgoFilter(currentChat.title.replace('\n', ' '));
+                title = ir.pouyatx.nerdgram.helper.MessageHelper.INSTANCE.zalgoFilter(currentChat.title.replace('\n', ' '));
             } else if (currentUser != null) {
                 if (UserObject.isDeleted(currentUser)) {
                     title = getString(R.string.HiddenName);
@@ -2282,7 +2282,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
         }
 
         if (NaConfig.INSTANCE.getZalgoFilter().Bool() && topicIconInName == null) {
-            nameString = xyz.nextalone.nagram.helper.MessageHelper.INSTANCE.zalgoFilter(nameString);
+            nameString = ir.pouyatx.nerdgram.helper.MessageHelper.INSTANCE.zalgoFilter(nameString);
         }
         int timeWidth;
         if (drawTime) {
@@ -3759,8 +3759,8 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
             isFiltered = isFiltered || (message.messageOwner != null && message.messageOwner.hide);
             isFiltered = isFiltered || (NekoConfig.ignoreBlocked.Bool() && MessagesController.getInstance(currentAccount).blockePeers.indexOfKey(message.getFromChatId()) >= 0);
             if (isFiltered) {
-                xyz.nextalone.nagram.helper.MessageHelper.INSTANCE.blurify(message);
-                if (captionMessage != null) xyz.nextalone.nagram.helper.MessageHelper.INSTANCE.blurify(captionMessage);
+                ir.pouyatx.nerdgram.helper.MessageHelper.INSTANCE.blurify(message);
+                if (captionMessage != null) ir.pouyatx.nerdgram.helper.MessageHelper.INSTANCE.blurify(captionMessage);
             }
         }
 
@@ -6099,7 +6099,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
             }
         } else if (captionMessage != null && captionMessage.caption != null) {
             MessageObject message = captionMessage;
-            CharSequence mess = xyz.nextalone.nagram.helper.MessageHelper.INSTANCE.zalgoFilter(message.caption.toString());
+            CharSequence mess = ir.pouyatx.nerdgram.helper.MessageHelper.INSTANCE.zalgoFilter(message.caption.toString());
             String emoji;
             if (!needEmoji) {
                 emoji = "";

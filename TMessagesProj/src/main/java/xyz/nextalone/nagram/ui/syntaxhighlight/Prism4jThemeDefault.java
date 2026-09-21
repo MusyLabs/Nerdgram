@@ -17,7 +17,7 @@
  * <https://www.gnu.org/licenses/>
  */
 
-package xyz.nextalone.nagram.ui.syntaxhighlight;
+package ir.pouyatx.nerdgram.ui.syntaxhighlight;
 
 import android.text.Spannable;
 import android.text.Spanned;

@@ -1,6 +1,6 @@
 @file:JvmName("ItemOptionsPatch")
 
-package xyz.nextalone.nagram.ui
+package ir.pouyatx.nerdgram.ui
 
 import android.view.ViewGroup
 import android.widget.LinearLayout

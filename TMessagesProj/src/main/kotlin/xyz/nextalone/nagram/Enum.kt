@@ -1,4 +1,4 @@
-package xyz.nextalone.nagram
+package ir.pouyatx.nerdgram
 
 enum class TabStyle(val value: Int) {
     DEFAULT(0),

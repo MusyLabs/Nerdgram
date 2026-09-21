@@ -48,8 +48,8 @@ import tw.nekomimi.nekogram.utils.EnvUtil;
 import tw.nekomimi.nekogram.utils.FileUtil;
 import tw.nekomimi.nekogram.utils.GsonUtil;
 import tw.nekomimi.nekogram.utils.ShareUtil;
-import xyz.nextalone.nagram.NkmrConfig;
-import xyz.nextalone.nagram.network.NetworkLogActivity;
+import ir.pouyatx.nerdgram.NkmrConfig;
+import ir.pouyatx.nerdgram.network.NetworkLogActivity;
 
 public class NekoSettingsActivity extends BaseNekoSettingsActivity {
 

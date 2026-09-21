@@ -1,4 +1,4 @@
-package xyz.nextalone.nagram
+package ir.pouyatx.nerdgram
 
 import android.content.SharedPreferences
 import android.net.Uri
@@ -6,7 +6,7 @@ import android.util.Base64
 import org.telegram.messenger.LocaleController
 import org.telegram.messenger.R
 import tw.nekomimi.nekogram.config.ConfigItem
-import xyz.nextalone.nagram.helper.DoubleTap
+import ir.pouyatx.nerdgram.helper.DoubleTap
 import tw.nekomimi.nekogram.config.ConfigItemKeyLinked
 import java.io.ByteArrayInputStream
 import java.io.ObjectInputStream

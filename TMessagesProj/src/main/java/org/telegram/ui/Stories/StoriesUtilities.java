@@ -68,7 +68,7 @@ import java.io.File;
 import java.util.Collections;
 
 import tw.nekomimi.nekogram.NekoConfig;
-import xyz.nextalone.nagram.NaConfig;
+import ir.pouyatx.nerdgram.NaConfig;
 
 public class StoriesUtilities {
 

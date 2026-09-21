@@ -151,7 +151,7 @@ import org.telegram.ui.Stories.recorder.PreviewView;
 import org.telegram.ui.community.CommunityUtils;
 
 import tw.nekomimi.nekogram.NekoConfig;
-import xyz.nextalone.nagram.NaConfig;
+import ir.pouyatx.nerdgram.NaConfig;
 
 import java.util.ArrayList;
 import java.util.Arrays;

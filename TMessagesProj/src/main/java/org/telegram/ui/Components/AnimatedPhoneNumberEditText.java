@@ -30,7 +30,7 @@ public class AnimatedPhoneNumberEditText extends HintEditText {
 
     @Override
     public void setHintText(String value) {
-        if (!xyz.nextalone.nagram.NaConfig.INSTANCE.getInputTextAnimations().Bool()) {
+        if (!ir.pouyatx.nerdgram.NaConfig.INSTANCE.getInputTextAnimations().Bool()) {
             if (hintAnimationCallback != null) removeCallbacks(hintAnimationCallback);
             for (SpringAnimation animation : hintAnimations) animation.cancel();
             hintAnimations.clear();

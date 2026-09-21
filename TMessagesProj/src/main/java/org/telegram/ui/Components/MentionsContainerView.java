@@ -55,7 +55,7 @@ import org.telegram.ui.PhotoViewer;
 
 import java.util.ArrayList;
 
-import xyz.nextalone.nagram.NaConfig;
+import ir.pouyatx.nerdgram.NaConfig;
 
 public class MentionsContainerView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
 

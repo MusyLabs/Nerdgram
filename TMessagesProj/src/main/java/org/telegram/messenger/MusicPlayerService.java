@@ -49,7 +49,7 @@ import org.telegram.ui.LaunchActivity;
 
 import java.io.File;
 
-import xyz.nextalone.nagram.helper.LyricsHelper;
+import ir.pouyatx.nerdgram.helper.LyricsHelper;
 
 public class MusicPlayerService extends Service implements NotificationCenter.NotificationCenterDelegate {
 

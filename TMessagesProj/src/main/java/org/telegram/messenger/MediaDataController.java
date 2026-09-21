@@ -117,8 +117,8 @@ import java.util.regex.Pattern;
 import tw.nekomimi.nekogram.DialogConfig;
 import tw.nekomimi.nekogram.NekoConfig;
 import tw.nekomimi.nekogram.ui.PinnedStickerHelper;
-import xyz.nextalone.nagram.NaConfig;
-import xyz.nextalone.nagram.helper.ExternalStickerCacheHelper;
+import ir.pouyatx.nerdgram.NaConfig;
+import ir.pouyatx.nerdgram.helper.ExternalStickerCacheHelper;
 
 @SuppressWarnings("unchecked")
 public class MediaDataController extends BaseController {
@@ -7257,7 +7257,7 @@ public class MediaDataController extends BaseController {
         boolean isPre = false;
         final String mono = "`";
         final String pre = "```";
-        while (!(xyz.nextalone.nagram.NaConfig.INSTANCE.getNewMarkdownParser().Bool() || xyz.nextalone.nagram.NaConfig.INSTANCE.getDisableMarkdown().Bool()) && parseMarkdown && (index = TextUtils.indexOf(message[0], !isPre ? mono : pre, lastIndex)) != -1) {
+        while (!(ir.pouyatx.nerdgram.NaConfig.INSTANCE.getNewMarkdownParser().Bool() || ir.pouyatx.nerdgram.NaConfig.INSTANCE.getDisableMarkdown().Bool()) && parseMarkdown && (index = TextUtils.indexOf(message[0], !isPre ? mono : pre, lastIndex)) != -1) {
             if (start == -1) {
                 isPre = message[0].length() - index > 2 && message[0].charAt(index + 1) == '`' && message[0].charAt(index + 2) == '`';
                 start = index;
@@ -7344,8 +7344,8 @@ public class MediaDataController extends BaseController {
         }
 
         // Nagram: call new markdown parser before processing Spanned
-        if (!xyz.nextalone.nagram.NaConfig.INSTANCE.getDisableMarkdown().Bool() && xyz.nextalone.nagram.NaConfig.INSTANCE.getNewMarkdownParser().Bool() && parseMarkdown) {
-            xyz.nextalone.nagram.helper.EntitiesHelper.parseMarkdown(message, allowStrike);
+        if (!ir.pouyatx.nerdgram.NaConfig.INSTANCE.getDisableMarkdown().Bool() && ir.pouyatx.nerdgram.NaConfig.INSTANCE.getNewMarkdownParser().Bool() && parseMarkdown) {
+            ir.pouyatx.nerdgram.helper.EntitiesHelper.parseMarkdown(message, allowStrike);
         }
 
         if (message[0] instanceof Spanned) {
@@ -7540,7 +7540,7 @@ public class MediaDataController extends BaseController {
         if (entities == null) entities = new ArrayList<>();
         if (parseMarkdown) {
             // Nagram: skip old regex parsing when using new parser or markdown disabled
-            if (xyz.nextalone.nagram.NaConfig.INSTANCE.getNewMarkdownParser().Bool() || xyz.nextalone.nagram.NaConfig.INSTANCE.getDisableMarkdown().Bool()) return entities;
+            if (ir.pouyatx.nerdgram.NaConfig.INSTANCE.getNewMarkdownParser().Bool() || ir.pouyatx.nerdgram.NaConfig.INSTANCE.getDisableMarkdown().Bool()) return entities;
             cs = parsePattern(cs, BOLD_PATTERN, entities, obj -> new TLRPC.TL_messageEntityBold());
             cs = parsePattern(cs, ITALIC_PATTERN, entities, obj -> new TLRPC.TL_messageEntityItalic());
             cs = parsePattern(cs, SPOILER_PATTERN, entities, obj -> new TLRPC.TL_messageEntitySpoiler());

@@ -10,7 +10,7 @@
  * - supports touch drag to browse and tap to expand/collapse.
  */
 
-package xyz.nextalone.nagram.ui;
+package ir.pouyatx.nerdgram.ui;
 
 import android.animation.ValueAnimator;
 import android.content.Context;
@@ -28,7 +28,7 @@ import org.telegram.messenger.AndroidUtilities;
 import java.util.ArrayList;
 import java.util.List;
 
-import xyz.nextalone.nagram.helper.LyricsHelper;
+import ir.pouyatx.nerdgram.helper.LyricsHelper;
 
 public class LyricsView extends View {
 

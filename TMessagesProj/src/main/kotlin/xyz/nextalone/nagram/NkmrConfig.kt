@@ -1,4 +1,4 @@
-package xyz.nextalone.nagram
+package ir.pouyatx.nerdgram
 
 import android.content.Context
 import android.content.SharedPreferences

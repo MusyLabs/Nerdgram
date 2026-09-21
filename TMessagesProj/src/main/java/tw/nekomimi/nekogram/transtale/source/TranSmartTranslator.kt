@@ -5,7 +5,7 @@ import org.json.JSONObject
 import org.telegram.messenger.LocaleController
 import org.telegram.messenger.R
 import tw.nekomimi.nekogram.transtale.Translator
-import xyz.nextalone.nagram.network.NetworkRequestBuilder
+import ir.pouyatx.nerdgram.network.NetworkRequestBuilder
 import java.util.Date
 import java.util.UUID
 

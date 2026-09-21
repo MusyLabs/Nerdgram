@@ -1,8 +1,8 @@
-package xyz.nextalone.nagram.helper
+package ir.pouyatx.nerdgram.helper
 
 import com.google.gson.Gson
 import org.telegram.tgnet.TLRPC
-import xyz.nextalone.nagram.NaConfig
+import ir.pouyatx.nerdgram.NaConfig
 
 
 data class LocalQuoteColorData (

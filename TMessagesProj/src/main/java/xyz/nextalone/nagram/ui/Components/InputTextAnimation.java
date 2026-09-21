@@ -1,4 +1,4 @@
-package xyz.nextalone.nagram.ui.Components;
+package ir.pouyatx.nerdgram.ui.Components;
 
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -24,7 +24,7 @@ import org.telegram.ui.Components.EditTextEffects;
 import java.util.ArrayList;
 import java.util.Random;
 
-import xyz.nextalone.nagram.NaConfig;
+import ir.pouyatx.nerdgram.NaConfig;
 
 /** Visual-only effects: keep the editable, shaping, selection and IME owned by TextView. */
 public final class InputTextAnimation implements TextWatcher {

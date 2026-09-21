@@ -395,12 +395,12 @@ import tw.nekomimi.nekogram.utils.EnvUtil;
 import tw.nekomimi.nekogram.utils.PGPUtil;
 import tw.nekomimi.nekogram.utils.ProxyUtil;
 import tw.nekomimi.nekogram.utils.TelegramUtil;
-import xyz.nextalone.nagram.NaConfig;
-import xyz.nextalone.nagram.helper.DoubleTap;
-import xyz.nextalone.nagram.helper.MessageHelper;
-import xyz.nextalone.nagram.helper.MessageMenuCompact;
-import xyz.nextalone.nagram.helper.MotionPhotoHelper;
-import xyz.nextalone.nagram.helper.SystemAiServiceHelper;
+import ir.pouyatx.nerdgram.NaConfig;
+import ir.pouyatx.nerdgram.helper.DoubleTap;
+import ir.pouyatx.nerdgram.helper.MessageHelper;
+import ir.pouyatx.nerdgram.helper.MessageMenuCompact;
+import ir.pouyatx.nerdgram.helper.MotionPhotoHelper;
+import ir.pouyatx.nerdgram.helper.SystemAiServiceHelper;
 
 @SuppressWarnings("unchecked")
 public class ChatActivity extends BaseFragment implements

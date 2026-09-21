@@ -1,4 +1,4 @@
-package xyz.nextalone.nagram.helper
+package ir.pouyatx.nerdgram.helper
 
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -49,7 +49,7 @@ import org.telegram.ui.ChatActivity
 import org.telegram.ui.Components.ColoredImageSpan
 
 import tw.nekomimi.nekogram.utils.UIUtil.runOnIoDispatcher
-import xyz.nextalone.nagram.NaConfig
+import ir.pouyatx.nerdgram.NaConfig
 
 import java.io.File
 import java.io.FileInputStream
