@@ -415,19 +415,26 @@ private final AbstractConfigCell defaultHlsVideoQualityRow = cellGroup.appendCel
 
                     builder.setItems(new String[]{
                             LocaleController.getString(R.string.ProviderGoogleTranslate),
-                            LocaleController.getString(R.string.ProviderGoogleTranslateCN),
                             LocaleController.getString(R.string.ProviderGoogleTranslate) + " 2",
-                            LocaleController.getString(R.string.ProviderLingocloud),
                             LocaleController.getString(R.string.ProviderMicrosoftTranslator),
-                            LocaleController.getString(R.string.ProviderVolcengineTranslate),
                             LocaleController.getString(R.string.ProviderDeepLxTranslate),
                             LocaleController.getString(R.string.ProviderTelegramAPI),
-                            LocaleController.getString(R.string.ProviderTranSmartTranslate),
                             LocaleController.getString(R.string.ProviderLLMTranslate),
                             LocaleController.getString(R.string.ProviderDeepLTranslate),
                             LocaleController.getString(R.string.ProviderDeepLFreeTranslate),
                     }, (i, __) -> {
-                        NekoConfig.translationProvider.setConfigInt(i + 1);
+                        int mapped;
+                        switch (i) {
+                            case 0: mapped = Translator.providerGoogle; break;
+                            case 1: mapped = Translator.providerGoogle2; break;
+                            case 2: mapped = Translator.providerMicrosoft; break;
+                            case 3: mapped = Translator.providerDeepL; break;
+                            case 4: mapped = Translator.providerTelegram; break;
+                            case 5: mapped = Translator.providerLLM; break;
+                            case 6: mapped = Translator.providerDeepLOfficial; break;
+                            default: mapped = Translator.providerDeepLFree; break;
+                        }
+                        NekoConfig.translationProvider.setConfigInt(mapped);
                         updateRows();
                         listAdapter.notifyItemChanged(position);
                         return Unit.INSTANCE;

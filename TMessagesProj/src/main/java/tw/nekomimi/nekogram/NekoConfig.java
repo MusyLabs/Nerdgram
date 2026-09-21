@@ -99,7 +99,7 @@ public class NekoConfig {
     public static ConfigItem hideAllTab = addConfig("HideAllTab", configTypeBool, false);
 //    public static ConfigItem pressTitleToOpenAllChats = addConfig("pressTitleToOpenAllChats", configTypeBool, false);
 
-    public static ConfigItem disableChatAction = addConfig("DisableChatAction", configTypeBool, false);
+    public static ConfigItem disableChatAction = addConfig("DisableChatAction", configTypeBool, true);
     public static ConfigItem sortByUnread = addConfig("sort_by_unread", configTypeBool, false);
     public static ConfigItem sortByUnmuted = addConfig("sort_by_unmuted", configTypeBool, true);
     public static ConfigItem sortByUser = addConfig("sort_by_user", configTypeBool, true);
@@ -392,7 +392,7 @@ public class NekoConfig {
         if (preferences.contains("hideAllTab"))
             hideAllTab.setConfigBool(preferences.getBoolean("hideAllTab", false));
         if (preferences.contains("disable_chat_action"))
-            disableChatAction.setConfigBool(preferences.getBoolean("disable_chat_action", false));
+            disableChatAction.setConfigBool(preferences.getBoolean("disable_chat_action", true));
         if (preferences.contains("sort_by_unread"))
             sortByUnread.setConfigBool(preferences.getBoolean("sort_by_unread", false));
         if (preferences.contains("sort_by_unmuted"))
