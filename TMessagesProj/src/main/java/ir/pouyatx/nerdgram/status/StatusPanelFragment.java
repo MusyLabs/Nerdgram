@@ -19,13 +19,10 @@ import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.ActionBarMenu;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
-import org.telegram.ui.Components.LayoutHelper;
+
+import java.util.Locale;
 
 public class StatusPanelFragment extends BaseFragment {
-
-    private final Handler handler = new Handler(Looper.getMainLooper());
-    private StatusApiClient client;
-    private boolean isRunning = false;
 
     private StatusGaugeView cpuGauge;
     private StatusGaugeView ramGauge;
@@ -33,6 +30,10 @@ public class StatusPanelFragment extends BaseFragment {
     private StatusGaugeView diskGauge;
     private CpuSparklineView sparklineView;
     private TextView infoText;
+
+    private StatusApiClient client;
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private boolean isRunning = false;
 
     private final Runnable pollTask = new Runnable() {
         @Override
@@ -53,7 +54,7 @@ public class StatusPanelFragment extends BaseFragment {
     public View createView(Context context) {
         actionBar.setBackButtonImage(R.drawable.ic_ab_back);
         actionBar.setAllowOverlayTitle(true);
-        actionBar.setTitle("وضعیت زنده سرور");
+        actionBar.setTitle("وضعیت سرور");
         actionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
             @Override
             public void onItemClick(int id) {
@@ -61,68 +62,76 @@ public class StatusPanelFragment extends BaseFragment {
                     finishFragment();
                 } else if (id == 1) {
                     fetchData();
+                } else if (id == 2) {
+                    StatusStorage.save(getParentActivity(), "", "");
+                    presentFragment(new StatusTokenEntryFragment(), true);
                 }
             }
         });
 
         ActionBarMenu menu = actionBar.createMenu();
-        menu.addItem(1, R.drawable.ic_ab_other);
+        menu.addItem(1, R.drawable.ic_sync);
+        menu.addItem(2, R.drawable.msg_settings);
 
         FrameLayout fragmentView = new FrameLayout(context);
-        fragmentView.setBackgroundColor(0xFF0F141C); // dark 3x-ui background
+        fragmentView.setBackgroundColor(0xFF0F1117);
 
         ScrollView scrollView = new ScrollView(context);
+        scrollView.setFillViewport(true);
+
         LinearLayout content = new LinearLayout(context);
         content.setOrientation(LinearLayout.VERTICAL);
-        content.setPadding(AndroidUtilities.dp(16), AndroidUtilities.dp(16), AndroidUtilities.dp(16), AndroidUtilities.dp(32));
+        content.setPadding(AndroidUtilities.dp(16), AndroidUtilities.dp(16), AndroidUtilities.dp(16), AndroidUtilities.dp(24));
 
-        // Top gauges row 1: CPU & RAM
         LinearLayout row1 = new LinearLayout(context);
         row1.setOrientation(LinearLayout.HORIZONTAL);
         cpuGauge = new StatusGaugeView(context);
-        cpuGauge.setLabel("CPU", "بار پردازنده");
         ramGauge = new StatusGaugeView(context);
-        ramGauge.setLabel("RAM", "حافظه رم");
-
-        row1.addView(cpuGauge, new LinearLayout.LayoutParams(0, AndroidUtilities.dp(180), 1f));
-        row1.addView(ramGauge, new LinearLayout.LayoutParams(0, AndroidUtilities.dp(180), 1f));
+        cpuGauge.setProgress(0f, "CPU", "در حال دریافت...");
+        ramGauge.setProgress(0f, "RAM", "در حال دریافت...");
+        LinearLayout.LayoutParams p1 = new LinearLayout.LayoutParams(0, AndroidUtilities.dp(160), 1f);
+        p1.rightMargin = AndroidUtilities.dp(8);
+        LinearLayout.LayoutParams p2 = new LinearLayout.LayoutParams(0, AndroidUtilities.dp(160), 1f);
+        p2.leftMargin = AndroidUtilities.dp(8);
+        row1.addView(cpuGauge, p1);
+        row1.addView(ramGauge, p2);
         content.addView(row1);
 
-        // Gauges row 2: SWAP & Disk
         LinearLayout row2 = new LinearLayout(context);
         row2.setOrientation(LinearLayout.HORIZONTAL);
+        row2.setPadding(0, AndroidUtilities.dp(16), 0, 0);
         swapGauge = new StatusGaugeView(context);
-        swapGauge.setLabel("SWAP", "فضای تعویض");
         diskGauge = new StatusGaugeView(context);
-        diskGauge.setLabel("DISK", "دیسک سرور");
-
-        row2.addView(swapGauge, new LinearLayout.LayoutParams(0, AndroidUtilities.dp(180), 1f));
-        row2.addView(diskGauge, new LinearLayout.LayoutParams(0, AndroidUtilities.dp(180), 1f));
+        swapGauge.setProgress(0f, "SWAP", "در حال دریافت...");
+        diskGauge.setProgress(0f, "DISK", "در حال دریافت...");
+        row2.addView(swapGauge, p1);
+        row2.addView(diskGauge, p2);
         content.addView(row2);
 
-        // Sparkline section
-        TextView sparklineTitle = new TextView(context);
-        sparklineTitle.setText("تاریخچه فعالیت CPU (۶۰ ثانیه اخیر)");
-        sparklineTitle.setTextColor(0xFF90A4AE);
-        sparklineTitle.setTextSize(13);
-        sparklineTitle.setPadding(AndroidUtilities.dp(4), AndroidUtilities.dp(16), 0, AndroidUtilities.dp(8));
-        content.addView(sparklineTitle);
+        TextView sparkTitle = new TextView(context);
+        sparkTitle.setText("تاریخچه فعالیت پردازنده (CPU)");
+        sparkTitle.setTextColor(0xFF8A93B2);
+        sparkTitle.setTextSize(13);
+        sparkTitle.setPadding(0, AndroidUtilities.dp(24), 0, AndroidUtilities.dp(8));
+        content.addView(sparkTitle);
 
         sparklineView = new CpuSparklineView(context);
-        content.addView(sparklineView, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, AndroidUtilities.dp(100)));
+        LinearLayout.LayoutParams sparkParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, AndroidUtilities.dp(90)
+        );
+        content.addView(sparklineView, sparkParams);
 
-        // System details text
         infoText = new TextView(context);
-        infoText.setTextColor(0xFFB0BEC5);
-        infoText.setTextSize(13);
-        infoText.setTypeface(Typeface.MONOSPACE);
-        infoText.setPadding(AndroidUtilities.dp(4), AndroidUtilities.dp(16), 0, 0);
-        infoText.setText("در حال دریافت اطلاعات از سرور…");
+        infoText.setTextColor(0xFF8A93B2);
+        infoText.setTextSize(12);
+        infoText.setGravity(Gravity.CENTER_HORIZONTAL);
+        infoText.setPadding(0, AndroidUtilities.dp(20), 0, 0);
+        infoText.setText("در حال اتصال به سرور…");
         content.addView(infoText);
 
         scrollView.addView(content);
         fragmentView.addView(scrollView);
-
+        this.fragmentView = fragmentView;
         return fragmentView;
     }
 
@@ -166,31 +175,27 @@ public class StatusPanelFragment extends BaseFragment {
     private void updateUI(StatusSnapshot s) {
         if (!s.ok) return;
         if (cpuGauge != null) {
-            cpuGauge.setValue(s.cpuPct);
-            cpuGauge.setSubLabel(s.cores + " Cores @ " + (int) s.cpuMhz + "MHz");
+            cpuGauge.animateTo(s.cpuPct, "CPU", s.cores + " Cores @ " + (int) s.cpuMhz + "MHz");
         }
         if (ramGauge != null) {
-            ramGauge.setValue(s.ramPct);
-            ramGauge.setSubLabel(String.format(java.util.Locale.US, "%.1f / %.1f GB", s.ramUsedGb, s.ramTotalGb));
+            ramGauge.animateTo(s.ramPct, "RAM", String.format(Locale.US, "%.1f / %.1f GB", s.ramUsedGb, s.ramTotalGb));
         }
         if (swapGauge != null) {
-            swapGauge.setValue(s.swapPct);
-            swapGauge.setSubLabel(String.format(java.util.Locale.US, "%.1f / %.1f GB", s.swapUsedGb, s.swapTotalGb));
+            swapGauge.animateTo(s.swapPct, "SWAP", String.format(Locale.US, "%.1f / %.1f GB", s.swapUsedGb, s.swapTotalGb));
         }
         if (diskGauge != null) {
-            diskGauge.setValue(s.diskUsedPct);
-            diskGauge.setSubLabel(String.format(java.util.Locale.US, "Free: %.1f GB", s.diskFreeGb));
+            diskGauge.animateTo(s.diskUsedPct, "DISK", String.format(Locale.US, "Free: %.1f GB", s.diskFreeGb));
         }
         if (sparklineView != null) {
-            sparklineView.addSample(s.cpuPct);
+            sparklineView.pushValue(s.cpuPct);
         }
         if (infoText != null) {
             long hours = s.uptimeS / 3600;
             long mins = (s.uptimeS % 3600) / 60;
-            infoText.setText(String.format(java.util.Locale.US,
+            infoText.setText(String.format(Locale.US,
                     "Uptime: %dh %dm | Load: %.2f\nUpdated: %s",
                     hours, mins, s.load1,
-                    new java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.US).format(new java.util.Date(s.ts * 1000L))
+                    new java.text.SimpleDateFormat("HH:mm:ss", Locale.US).format(new java.util.Date(s.ts * 1000L))
             ));
         }
     }
