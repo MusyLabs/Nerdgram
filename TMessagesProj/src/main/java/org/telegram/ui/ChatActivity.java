@@ -15196,18 +15196,87 @@ public class ChatActivity extends BaseFragment implements
         if (helper == null) {
             return 0;
         }
-        for (int i = 0; i < messages.size(); i++) {
-            MessageObject messageObject = messages.get(i);
-            if (messageObject == null || messageObject.messageOwner == null) {
-                continue;
-            }
+        // Nerdgram: resend media with a freshly fetched file_reference, so sendMedia
+        // never fails on the stale reference cached with the visible message.
+        resendRestrictedBatch(messages, 0, helper, did, notify, scheduleDate, payStars, monoForumPeerId, suggestionParams);
+        return 0;
+    }
+
+    private void resendRestrictedBatch(ArrayList<MessageObject> messages, int index, SendMessagesHelper helper, long did, boolean notify, int scheduleDate, long payStars, long monoForumPeerId, MessageSuggestionParams suggestionParams) {
+        if (index >= messages.size()) {
+            return;
+        }
+        MessageObject messageObject = messages.get(index);
+        Runnable sendNext = () -> resendRestrictedBatch(messages, index + 1, helper, did, notify, scheduleDate, payStars, monoForumPeerId, suggestionParams);
+        if (messageObject == null || messageObject.messageOwner == null) {
+            sendNext.run();
+            return;
+        }
+        if (needsFreshMediaFetch(messageObject)) {
+            fetchFreshRestrictedMessage(messageObject, fresh -> {
+                try {
+                    sendRestrictedMessageAsNew(helper, fresh != null ? fresh : messageObject, did, notify, scheduleDate, payStars, monoForumPeerId, suggestionParams);
+                } catch (Exception e) {
+                    FileLog.e(e);
+                }
+                sendNext.run();
+            });
+        } else {
             try {
                 sendRestrictedMessageAsNew(helper, messageObject, did, notify, scheduleDate, payStars, monoForumPeerId, suggestionParams);
             } catch (Exception e) {
                 FileLog.e(e);
             }
+            sendNext.run();
         }
-        return 0;
+    }
+
+    private boolean needsFreshMediaFetch(MessageObject messageObject) {
+        TLRPC.MessageMedia media = messageObject.messageOwner.media;
+        return media != null
+                && !(media instanceof TLRPC.TL_messageMediaEmpty)
+                && !(media instanceof TLRPC.TL_messageMediaWebPage)
+                && (media.photo instanceof TLRPC.TL_photo || media.document instanceof TLRPC.TL_document);
+    }
+
+    private interface FreshMessageCallback {
+        void onResult(MessageObject fresh);
+    }
+
+    private void fetchFreshRestrictedMessage(MessageObject messageObject, FreshMessageCallback callback) {
+        int msgId = messageObject.messageOwner.id;
+        long channelId = messageObject.getChannelId();
+        if (msgId <= 0) {
+            callback.onResult(null);
+            return;
+        }
+        if (channelId != 0) {
+            TLRPC.TL_channels_getMessages req = new TLRPC.TL_channels_getMessages();
+            req.channel = getMessagesController().getInputChannel(channelId);
+            req.id.add(msgId);
+            getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> callback.onResult(extractFreshMessage(res, msgId))));
+        } else {
+            TLRPC.TL_messages_getMessages req = new TLRPC.TL_messages_getMessages();
+            TLRPC.TL_inputMessageID inputId = new TLRPC.TL_inputMessageID();
+            inputId.id = msgId;
+            req.id.add(inputId);
+            getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> callback.onResult(extractFreshMessage(res, msgId))));
+        }
+    }
+
+    private MessageObject extractFreshMessage(TLObject res, int msgId) {
+        if (res instanceof TLRPC.messages_Messages) {
+            TLRPC.messages_Messages msgs = (TLRPC.messages_Messages) res;
+            getMessagesController().putUsers(msgs.users, false);
+            getMessagesController().putChats(msgs.chats, false);
+            for (int i = 0; i < msgs.messages.size(); i++) {
+                TLRPC.Message m = msgs.messages.get(i);
+                if (m != null && m.id == msgId) {
+                    return new MessageObject(currentAccount, m, false, false);
+                }
+            }
+        }
+        return null;
     }
 
     private void sendRestrictedMessageAsNew(SendMessagesHelper helper, MessageObject messageObject, long did, boolean notify, int scheduleDate, long payStars, long monoForumPeerId, MessageSuggestionParams suggestionParams) {
