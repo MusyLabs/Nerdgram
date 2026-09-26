@@ -1856,53 +1856,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
     }
 
     public void sendScreenshotMessage(TLRPC.User user, int messageId, TLRPC.Message resendMessage) {
-        if (user == null || messageId == 0 || user.id == getUserConfig().getClientUserId()) {
-            return;
-        }
-
-        TLRPC.TL_messages_sendScreenshotNotification req = new TLRPC.TL_messages_sendScreenshotNotification();
-        req.peer = new TLRPC.TL_inputPeerUser();
-        req.peer.access_hash = user.access_hash;
-        req.peer.user_id = user.id;
-        TLRPC.Message message;
-        if (resendMessage != null) {
-            message = resendMessage;
-            req.reply_to = createReplyInput(messageId);
-            req.random_id = resendMessage.random_id;
-        } else {
-            message = new TLRPC.TL_messageService();
-            message.random_id = getNextRandomId();
-            message.dialog_id = user.id;
-            message.unread = true;
-            message.out = true;
-            message.local_id = message.id = getUserConfig().getNewMessageId();
-            message.from_id = new TLRPC.TL_peerUser();
-            message.from_id.user_id = getUserConfig().getClientUserId();
-            message.flags |= 256;
-            message.flags |= 8;
-            message.reply_to = new TLRPC.TL_messageReplyHeader();
-            message.reply_to.flags |= 16;
-            message.reply_to.reply_to_msg_id = messageId;
-            message.peer_id = new TLRPC.TL_peerUser();
-            message.peer_id.user_id = user.id;
-            message.date = getConnectionsManager().getCurrentTime();
-            message.action = new TLRPC.TL_messageActionScreenshotTaken();
-            getUserConfig().saveConfig(false);
-        }
-        req.random_id = message.random_id;
-
-        MessageObject newMsgObj = new MessageObject(currentAccount, message, false, true);
-        newMsgObj.messageOwner.send_state = MessageObject.MESSAGE_SEND_STATE_SENDING;
-        newMsgObj.wasJustSent = true;
-        ArrayList<MessageObject> objArr = new ArrayList<>();
-        objArr.add(newMsgObj);
-        getMessagesController().updateInterfaceWithMessages(message.dialog_id, objArr, 0);
-        getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
-        ArrayList<TLRPC.Message> arr = new ArrayList<>();
-        arr.add(message);
-        getMessagesStorage().putMessages(arr, false, true, false, 0, false, 0, 0);
-
-        performSendMessageRequest(req, newMsgObj, null, null, null, null, false);
+        // Nerdgram: screenshot notifications are always suppressed — the peer is never notified.
     }
 
     public void sendSticker(TLRPC.Document document, String query, long peer, MessageObject replyToMsg, MessageObject replyToTopMsg, TL_stories.StoryItem storyItem, ChatActivity.ReplyQuote quote, MessageObject.SendAnimationData sendAnimationData, boolean notify, int scheduleDate, int scheduleRepeatPeriod, boolean updateStickersOrder, Object parentObject, SendMessageChatArguments sendMessageChatArguments, long stars, long monoForumPeerId, MessageSuggestionParams suggestionParams) {

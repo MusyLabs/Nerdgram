@@ -19,6 +19,7 @@ import java.util.Set;
 import tw.nekomimi.nekogram.config.ConfigItem;
 import tw.nekomimi.nekogram.helpers.CloudSettingsHelper;
 import ir.pouyatx.nerdgram.NkmrConfig;
+import xyz.nextalone.nagram.NaConfig;
 
 import static tw.nekomimi.nekogram.config.ConfigItem.*;
 
@@ -205,6 +206,8 @@ public class NekoConfig {
     public static ConfigItem localPremium = addConfig("localPremium", configTypeBool, true);
     // Nerdgram: one-time restore marker (see checkMigrate below).
     public static ConfigItem localPremiumRestored = addConfig("localPremiumRestored", configTypeBool, false);
+    // Nerdgram: one-time restore marker for DisableFlagSecure (see checkMigrate below).
+    public static ConfigItem disableFlagSecureRestored = addConfig("disableFlagSecureRestored", configTypeBool, false);
 
     public static ConfigItem localeToDBC = addConfig("LocaleToDBC", configTypeBool, false);
 
@@ -303,6 +306,15 @@ public class NekoConfig {
         if (!localPremiumRestored.Bool()) {
             localPremiumRestored.setConfigBool(true);
             localPremium.setConfigBool(true);
+        }
+        // Nerdgram: DisableFlagSecure was force-disabled by
+        // NekoExperimentalSettingsActivity.setCanNotChange() while its toggle was
+        // hidden from settings. Restore the intended default (on) exactly once;
+        // any later user choice is preserved.
+        if (!disableFlagSecureRestored.Bool()) {
+            disableFlagSecureRestored.setConfigBool(true);
+            NaConfig.INSTANCE.getDisableFlagSecure().setConfigBool(true);
+            NekoXConfig.disableFlagSecure = true;
         }
         if (migrate.Bool() || force)
             return;
