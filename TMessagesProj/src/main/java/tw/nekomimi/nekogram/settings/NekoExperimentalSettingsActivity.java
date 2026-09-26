@@ -141,6 +141,7 @@ public class NekoExperimentalSettingsActivity extends BaseNekoXSettingsActivity 
     private final AbstractConfigCell headerStory = cellGroup.appendCell(new ConfigCellHeader(LocaleController.getString("Story")));
     private final AbstractConfigCell disableStoriesRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getDisableStories()));
     private final AbstractConfigCell disableSendReadStoriesRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getDisableSendReadStories()));
+    private final AbstractConfigCell ghostModeRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getGhostMode(), LocaleController.getString("GhostModeDesc")));
     private final AbstractConfigCell dividerStory = cellGroup.appendCell(new ConfigCellDivider());
 
     // Sticker Cache
@@ -544,7 +545,6 @@ public class NekoExperimentalSettingsActivity extends BaseNekoXSettingsActivity 
         super.setCanNotChange();
 
         if (!NaConfig.INSTANCE.getShowHiddenFeature().Bool()) {
-            cellGroup.rows.remove(localPremiumRow);
             cellGroup.rows.remove(localQuoteColorRow);
             cellGroup.rows.remove(enhancedFileLoaderRow);
             cellGroup.rows.remove(disableFilteringRow);
@@ -566,11 +566,10 @@ public class NekoExperimentalSettingsActivity extends BaseNekoXSettingsActivity 
             cellGroup.rows.remove(disableSendReadStoriesRow);
             cellGroup.rows.remove(dividerStory);
 
-            NekoConfig.localPremium.setConfigBool(false);
             NaConfig.INSTANCE.getForceCopy().setConfigBool(false);
             NaConfig.INSTANCE.getDisableFlagSecure().setConfigBool(false);
             NekoXConfig.disableFlagSecure = false;
-            // Nerdgram: do NOT touch hideSponsoredMessage here — ad blocking must stay on.
+            NekoConfig.hideSponsoredMessage.setConfigBool(false);
             NekoConfig.ignoreBlocked.setConfigBool(false);
             NaConfig.INSTANCE.getRegexFiltersEnabled().setConfigBool(false);
             NekoConfig.disableChatAction.setConfigBool(false);

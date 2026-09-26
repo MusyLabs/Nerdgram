@@ -490,6 +490,12 @@ object NaConfig {
             ConfigItem.configTypeBool,
             false
         )
+    val ghostMode =
+        addConfig(
+            "GhostMode",
+            ConfigItem.configTypeBool,
+            true
+        )
     val hideFilterMuteAll =
         addConfig(
             "HideFilterMuteAll",

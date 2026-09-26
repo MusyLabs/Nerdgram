@@ -158,4 +158,8 @@
     <string name="SpyNoEditHistory">نسخه قبلی ذخیره نشده است.</string>
     <string name="ForwardRestrictedAsNewMessage">ارسال پیام‌های محدودشده به‌صورت پیام جدید</string>
     <string name="ApproximateAccountCreationDate">تاریخ ساخت اکانت (حدودی)</string>
+    <string name="localPremium">پرمیوم محلی</string>
+    <string name="DisableSendReadStories">مخفی کردن بازدید استوری</string>
+    <string name="GhostMode">حالت روح</string>
+    <string name="GhostModeDesc">خواندن پیام‌ها و دیدن استوری‌ها بدون اطلاع دیگران</string>
 </resources>
