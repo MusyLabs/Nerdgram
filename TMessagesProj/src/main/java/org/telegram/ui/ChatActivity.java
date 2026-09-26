@@ -15174,6 +15174,18 @@ public class ChatActivity extends BaseFragment implements
         AlertsCreator.showSendMediaAlert(result2, this);
     }
 
+    // Nerdgram: true when the next forwardMessages() call must resend content as brand-new
+    // messages because the source chat/message disallows forwarding.
+    private boolean shouldResendRestrictedAsNew(MessageObject singleMessage) {
+        if (!NekoConfig.forwardRestrictedAsNewMessage.Bool()) {
+            return false;
+        }
+        if (isPeerNoForwards() || hasSelectedNoforwardsMessage() || getDialogId() == UserObject.VERIFY) {
+            return true;
+        }
+        return singleMessage != null && singleMessage.messageOwner != null && singleMessage.messageOwner.noforwards;
+    }
+
     // Nerdgram: resend messages from forwarding-restricted chats as brand new messages (no forward metadata).
     // Used when NekoConfig.forwardRestrictedAsNewMessage is on and the source chat/message has noforwards.
     private int sendRestrictedMessagesAsNew(ArrayList<MessageObject> messages, long did, boolean notify, int scheduleDate, long payStars, long monoForumPeerId, MessageSuggestionParams suggestionParams) {
@@ -45898,6 +45910,8 @@ public class ChatActivity extends BaseFragment implements
             }
         } else if (id == nkbtn_savemessage) {
             ArrayList<MessageObject> messages = getSelectedMessages();
+            // Nerdgram: saving from a forwarding-restricted chat must resend as new, not native-forward
+            restrictedForwardAsNewMessage = shouldResendRestrictedAsNew(null);
             forwardMessages(messages, false, true, 0, UserConfig.getInstance(currentAccount).getClientUserId(), 0, 0, null);
             undoView.showWithAction(getUserConfig().getClientUserId(), UndoView.ACTION_FWD_MESSAGES, messages.size());
         } else if (id == nkbtn_hide) {
@@ -46210,6 +46224,8 @@ public class ChatActivity extends BaseFragment implements
                 } else {
                     messages.add(selectedObject);
                 }
+                // Nerdgram: saving from a forwarding-restricted chat must resend as new, not native-forward
+                restrictedForwardAsNewMessage = shouldResendRestrictedAsNew(selectedObject);
                 forwardMessages(messages, false, true, 0, getUserConfig().getClientUserId(), 0, 0, null);
                 undoView.showWithAction(getUserConfig().getClientUserId(), UndoView.ACTION_FWD_MESSAGES, messages.size());
                 break;
@@ -46424,6 +46440,8 @@ public class ChatActivity extends BaseFragment implements
                     messages.add(selectedObject);
                 }
                 AlertsCreator.createScheduleDatePickerDialog(getParentActivity(), getUserConfig().getClientUserId(), (notify, scheduleDate, scheduleRepeatPeriod) -> {
+                    // Nerdgram: saving from a forwarding-restricted chat must resend as new, not native-forward
+                    restrictedForwardAsNewMessage = shouldResendRestrictedAsNew(selectedObject);
                     forwardMessages(messages, false, notify, scheduleDate, getUserConfig().getClientUserId(), 0, 0, null);
                     undoView.showWithAction(getUserConfig().getClientUserId(), UndoView.ACTION_FWD_MESSAGES, messages.size());
                 }, themeDelegate);
