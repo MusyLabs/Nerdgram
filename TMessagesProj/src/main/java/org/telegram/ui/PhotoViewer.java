@@ -16533,7 +16533,8 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                 captionContainer.addView(captionTextViewSwitcher, LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT);
                 videoPreviewFrame.bringToFront();
             }
-            if (messageObject != null && messageObject.isSponsored() && !NekoConfig.hideSponsoredMessage.Bool()) {
+            // Nerdgram: sponsored content is always suppressed — never render ad UI.
+            if (false) {
                 createAdButtonView();
                 AndroidUtilities.removeFromParent(adButtonView);
                 adButtonTextView.setText(messageObject.sponsoredButtonText);
@@ -16726,7 +16727,8 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
             } else {
                 str = Emoji.replaceEmoji(new SpannableStringBuilder(caption), captionTextView.getPaint().getFontMetricsInt(), false);
             }
-            if (messageObject != null && messageObject.isSponsored() && !NekoConfig.hideSponsoredMessage.Bool()) {
+            // Nerdgram: sponsored content is always suppressed — never render ad UI.
+            if (false) {
                 str = sponsoredCaption(messageObject, str);
             }
             captionTextViewSwitcher.setTag(str);

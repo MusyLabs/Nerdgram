@@ -704,6 +704,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private int infoHeaderRowEmpty;
     private int infoEndRowEmpty;
     private int phoneRow;
+    private int accountAgeRow; // Nerdgram: approximate account creation date
     private int noteRow;
     private int locationRow;
     private int userInfoRow;
@@ -11017,6 +11018,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         infoHeaderRowEmpty = -1;
         infoEndRowEmpty = -1;
         phoneRow = -1;
+        accountAgeRow = -1;
         noteRow = -1;
         userInfoRow = -1;
         locationRow = -1;
@@ -11221,6 +11223,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 }
                 if (user != null && username != null) {
                     usernameRow = rowCount++;
+                }
+                // Nerdgram: approximate account creation date (only when confidence is adequate)
+                if (getApproximateAccountAge(userId) != null) {
+                    accountAgeRow = rowCount++;
                 }
                 if (userInfo != null) {
                     if (userInfo.birthday != null) {
@@ -14111,6 +14117,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
                             containsGift = !myProfile && today && !getMessagesController().premiumPurchaseBlocked();
                         }
+                    } else if (position == accountAgeRow) {
+                        String ageText = getApproximateAccountAge(userId);
+                        detailCell.setTextAndValue(ageText != null ? ageText : "", LocaleController.getString("ApproximateAccountCreationDate"), false);
                     } else if (position == phoneRow) {
                         String text;
                         TLRPC.User user = getMessagesController().getUser(userId);
@@ -14978,7 +14987,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             if (position == infoHeaderRow || position == membersHeaderRow || position == settingsSectionRow2 ||
                     position == numberSectionRow || position == helpHeaderRow || position == debugHeaderRow || position == botPermissionsHeader) {
                 return VIEW_TYPE_HEADER;
-            } else if (position == phoneRow || position == locationRow || position == numberRow || position == birthdayRow || position == restrictionReasonRow) {
+            } else if (position == phoneRow || position == locationRow || position == numberRow || position == birthdayRow || position == restrictionReasonRow || position == accountAgeRow) {
                 return VIEW_TYPE_TEXT_DETAIL;
             } else if (position == usernameRow || position == setUsernameRow) {
                 return VIEW_TYPE_TEXT_DETAIL_MULTILINE;
@@ -15054,6 +15063,23 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 return VIEW_TYPE_HEADER_EMPTY;
             }
             return 4;
+        }
+    }
+
+    // Nerdgram: approximate account creation date from bundled id_date.json anchors.
+    // Returns null when confidence is too low (unknown data or id beyond the last anchor).
+    private String getApproximateAccountAge(long userId) {
+        if (userId == 0) {
+            return null;
+        }
+        try {
+            String t = ProfileDateHelper.getUserTime(userId);
+            if (t == null || t.equals("unknown") || t.startsWith(">")) {
+                return null;
+            }
+            return t;
+        } catch (Exception e) {
+            return null;
         }
     }
 

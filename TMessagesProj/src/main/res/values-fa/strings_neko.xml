@@ -16,6 +16,7 @@
     <string name="FirstLast">اول تا آخر</string>
     <string name="LastFirst">آخر تا اول</string>
     <string name="TypefaceUseDefault">از فونت پیش فرض سیستم استفاده کن</string>
+    <string name="VazirmatnFont">فونت وزیرمتن</string>
     <string name="NoQuoteForward">هدایت بدون نقل قول</string>
     <string name="Repeat">تکرار</string>
     <string name="AddToSavedMessages">ذخیره پیام</string>
@@ -149,4 +150,12 @@
     <string name="enhancedFileLoader">بهبود سرعت دانلود</string>
     <string name="useOSMDroidMap">بکارگیری نقشه OSMDroid</string>
     <string name="mapDriftingFixForGoogleMaps">رفع بگایی نقشه گوگل در چین</string>
+    <string name="spyMode">نگه داشتن پیام‌های حذف‌شده و ویرایش‌شده</string>
+    <string name="SpyModeAbout">پیام‌های حذف‌شده توسط دیگران حفظ می‌شود و نسخه‌های قبلی پیام‌های ویرایش‌شده نگه داشته می‌شود</string>
+    <string name="SpyDeletedMark">حذف شده</string>
+    <string name="SpyEditHistoryMark">سابقه ویرایش</string>
+    <string name="SpyViewEditHistory">مشاهده سابقه ویرایش</string>
+    <string name="SpyNoEditHistory">نسخه قبلی ذخیره نشده است.</string>
+    <string name="ForwardRestrictedAsNewMessage">ارسال پیام‌های محدودشده به‌صورت پیام جدید</string>
+    <string name="ApproximateAccountCreationDate">تاریخ ساخت اکانت (حدودی)</string>
 </resources>

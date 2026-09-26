@@ -2382,6 +2382,13 @@ public class AndroidUtilities {
 
     public static Typeface getTypeface(String assetPath) {
         synchronized (typefaceCache) {
+            // Nerdgram: Vazirmatn font toggle (default ON)
+            if (NekoConfig.vazirmatnFont.Bool()) {
+                Typeface vazirmatn = VazirmatnHelper.getTypeface(assetPath);
+                if (vazirmatn != null) {
+                    return vazirmatn;
+                }
+            }
             if (NekoConfig.typeface.Bool() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
                 if (assetPath.contains("medium") && assetPath.contains("italic")) {
                     return Typeface.create("sans-serif-medium", Typeface.ITALIC);

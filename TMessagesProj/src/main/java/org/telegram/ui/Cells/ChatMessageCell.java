@@ -18633,6 +18633,13 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         if (NaConfig.INSTANCE.getShowMessageID().Bool() && messageObject.messageOwner != null && (isChat || isMegagroup || ChatObject.isChannel(currentChat))) {
             timeString = timeString + " | " + messageObject.messageOwner.id;
         }
+        if (NekoConfig.spyMode.Bool()) {
+            if (messageObject.spyDeleted) {
+                timeString = timeString + " | " + LocaleController.getString("SpyDeletedMark");
+            } else if (messageObject.spyEdited) {
+                timeString = timeString + " | " + LocaleController.getString("SpyEditHistoryMark");
+            }
+        }
         if (messageObject.messageOwner != null && messageObject.messageOwner.translated) {
             timeString = timeString + " | " + LocaleController.getString(R.string.Translate);
         }

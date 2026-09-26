@@ -19,6 +19,7 @@
     <string name="FirstLast">First Last</string>
     <string name="LastFirst">Last First</string>
     <string name="TypefaceUseDefault">Use system default font</string>
+    <string name="VazirmatnFont">Vazirmatn font</string>
     <string name="NoQuoteForward">NoQuote forward</string>
     <string name="Repeat">Repeat</string>
     <string name="AddToSavedMessages">Save message</string>
@@ -224,4 +225,12 @@
     <string name="UpdateInstallingRelaunch">The app will relaunch when the update completes.</string>
     <string name="UpdateInstalledNotification">Update installation finished, tap to launch the app.</string>
     <string name="UpdateFailedToInstall">Failed to install update: %d</string>
+    <string name="spyMode">Keep deleted &amp; edited messages</string>
+    <string name="SpyModeAbout">Keep messages deleted by others and previous versions of edited messages</string>
+    <string name="SpyDeletedMark">deleted</string>
+    <string name="SpyEditHistoryMark">edited · history</string>
+    <string name="SpyViewEditHistory">View edit history</string>
+    <string name="SpyNoEditHistory">No earlier versions were saved.</string>
+    <string name="ForwardRestrictedAsNewMessage">Send restricted forwards as new messages</string>
+    <string name="ApproximateAccountCreationDate">Approximate account creation date</string>
 </resources>

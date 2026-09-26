@@ -380,6 +380,8 @@ import kotlin.Unit;
 import tw.nekomimi.nekogram.BackButtonMenuRecent;
 import tw.nekomimi.nekogram.DialogConfig;
 import tw.nekomimi.nekogram.NekoConfig;
+import tw.nekomimi.nekogram.SpyHelper;
+import tw.nekomimi.nekogram.SpyStore;
 import tw.nekomimi.nekogram.NekoXConfig;
 import tw.nekomimi.nekogram.helpers.AyuFilter;
 import tw.nekomimi.nekogram.helpers.remote.EmojiHelper;
@@ -1117,6 +1119,8 @@ public class ChatActivity extends BaseFragment implements
     };
 
     public static boolean noForwardQuote;
+    // Nerdgram: when true, the next forwardMessages() call resends the messages as new instead of a native forward (noforwards fallback)
+    public boolean restrictedForwardAsNewMessage;
     private TLRPC.ChatParticipant selectedParticipant;
 
     private final BlurredBackgroundSourceBitmap scrimBlur3SourceBitmap = new BlurredBackgroundSourceBitmap();
@@ -1336,6 +1340,7 @@ public class ChatActivity extends BaseFragment implements
     public final static int OPTION_ABOUT_REVENUE_SHARING_ADS = 33;
     public final static int OPTION_REPORT_AD = 34;
     public final static int OPTION_REMOVE_ADS = 35;
+    public final static int OPTION_VIEW_SPY_EDIT_HISTORY = 36;
     public final static int OPTION_SEND_NOW = 100;
     public final static int OPTION_EDIT_SCHEDULE_TIME = 102;
     public final static int OPTION_SPEED_PROMO = 103;
@@ -3169,6 +3174,7 @@ public class ChatActivity extends BaseFragment implements
             .add(NotificationCenter.didLoadSendAsPeers)
             .add(NotificationCenter.closeChatActivity)
             .add(NotificationCenter.messagesDeleted)
+            .add(NotificationCenter.spyMessagesDeleted)
             .add(NotificationCenter.historyCleared)
             .add(NotificationCenter.messageReceivedByServer)
             .add(NotificationCenter.messageReceivedByAck)
@@ -12880,7 +12886,9 @@ public class ChatActivity extends BaseFragment implements
     }
 
     private void openForward(boolean fromActionBar) {
-        if (isPeerNoForwards() || hasSelectedNoforwardsMessage()) {
+        boolean restricted = isPeerNoForwards() || hasSelectedNoforwardsMessage();
+        restrictedForwardAsNewMessage = restricted && NekoConfig.forwardRestrictedAsNewMessage.Bool();
+        if (restricted && !restrictedForwardAsNewMessage) {
             // We should update text if user changed locale without re-opening chat activity
             String str;
             if (isPeerNoForwards()) {
@@ -15130,7 +15138,14 @@ public class ChatActivity extends BaseFragment implements
                 chatAdapter.checkRemoveBotForumRowsStartThreadRow(true);
             }
         }
-        int result = getSendMessagesHelper().sendMessage(arrayList, dialog_id, fromMyName, hideCaption, notify, scheduleDate, 0, getThreadMessage(), -1, payStars, monoForumPeerId, suggestionParams);
+        int result;
+        if (restrictedForwardAsNewMessage) {
+            // Nerdgram: source chat is forwarding-restricted -> resend content as new messages
+            restrictedForwardAsNewMessage = false;
+            result = sendRestrictedMessagesAsNew(arrayList, dialog_id, notify, scheduleDate, payStars, monoForumPeerId, suggestionParams);
+        } else {
+            result = getSendMessagesHelper().sendMessage(arrayList, dialog_id, fromMyName, hideCaption, notify, scheduleDate, 0, getThreadMessage(), -1, payStars, monoForumPeerId, suggestionParams);
+        }
         AlertsCreator.showSendMediaAlert(result, this, themeDelegate);
         if (result != 0) {
             AndroidUtilities.runOnUIThread(() -> {
@@ -15148,7 +15163,109 @@ public class ChatActivity extends BaseFragment implements
         if ((scheduleDate != 0) == (chatMode == MODE_SCHEDULED)) {
             waitingForSendingMessageLoad = true;
         }
-        AlertsCreator.showSendMediaAlert(getSendMessagesHelper().sendMessage(arrayList, did == 0 ? dialog_id : did, fromMyName, false, notify, scheduleDate, 0, getThreadMessage(), -1, payStars, monoForumPeerId, suggestionParams), this);
+        int result2;
+        if (restrictedForwardAsNewMessage) {
+            // Nerdgram: source chat is forwarding-restricted -> resend content as new messages
+            restrictedForwardAsNewMessage = false;
+            result2 = sendRestrictedMessagesAsNew(arrayList, did == 0 ? dialog_id : did, notify, scheduleDate, payStars, monoForumPeerId, suggestionParams);
+        } else {
+            result2 = getSendMessagesHelper().sendMessage(arrayList, did == 0 ? dialog_id : did, fromMyName, false, notify, scheduleDate, 0, getThreadMessage(), -1, payStars, monoForumPeerId, suggestionParams);
+        }
+        AlertsCreator.showSendMediaAlert(result2, this);
+    }
+
+    // Nerdgram: resend messages from forwarding-restricted chats as brand new messages (no forward metadata).
+    // Used when NekoConfig.forwardRestrictedAsNewMessage is on and the source chat/message has noforwards.
+    private int sendRestrictedMessagesAsNew(ArrayList<MessageObject> messages, long did, boolean notify, int scheduleDate, long payStars, long monoForumPeerId, MessageSuggestionParams suggestionParams) {
+        if (messages == null || messages.isEmpty()) {
+            return 0;
+        }
+        SendMessagesHelper helper = getSendMessagesHelper();
+        if (helper == null) {
+            return 0;
+        }
+        for (int i = 0; i < messages.size(); i++) {
+            MessageObject messageObject = messages.get(i);
+            if (messageObject == null || messageObject.messageOwner == null) {
+                continue;
+            }
+            try {
+                sendRestrictedMessageAsNew(helper, messageObject, did, notify, scheduleDate, payStars, monoForumPeerId, suggestionParams);
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+        }
+        return 0;
+    }
+
+    private void sendRestrictedMessageAsNew(SendMessagesHelper helper, MessageObject messageObject, long did, boolean notify, int scheduleDate, long payStars, long monoForumPeerId, MessageSuggestionParams suggestionParams) {
+        TLRPC.Message owner = messageObject.messageOwner;
+        TLRPC.MessageMedia media = owner.media;
+        if (media != null && !(media instanceof TLRPC.TL_messageMediaEmpty) && !(media instanceof TLRPC.TL_messageMediaWebPage)) {
+            if (media.photo instanceof TLRPC.TL_photo) {
+                SendMessagesHelper.SendMessageParams params = SendMessagesHelper.SendMessageParams.of(
+                        (TLRPC.TL_photo) media.photo, null, did, null, getThreadMessage(),
+                        owner.message, owner.entities, null, null, notify, scheduleDate, 0,
+                        media.ttl_seconds, messageObject, false, messageObject.hasMediaSpoilers());
+                params.sendMessageChatArguments = getMessageChatSendParams();
+                params.payStars = payStars;
+                params.monoForumPeer = monoForumPeerId;
+                params.suggestionParams = suggestionParams;
+                helper.sendMessage(params);
+            } else if (media.document instanceof TLRPC.TL_document) {
+                TLRPC.TL_document document = (TLRPC.TL_document) media.document;
+                if (messageObject.isSticker() || messageObject.isAnimatedSticker()) {
+                    helper.sendSticker(document, null, did, null, getThreadMessage(), null, null, null, notify, scheduleDate, 0, false, messageObject, getMessageChatSendParams(), payStars, monoForumPeerId, suggestionParams);
+                } else {
+                    SendMessagesHelper.SendMessageParams params = SendMessagesHelper.SendMessageParams.of(
+                            document, null, owner.attachPath, did, null, getThreadMessage(),
+                            owner.message, owner.entities, null, null, notify, scheduleDate, 0,
+                            media.ttl_seconds, messageObject, null, false, messageObject.hasMediaSpoilers());
+                    params.sendMessageChatArguments = getMessageChatSendParams();
+                    params.payStars = payStars;
+                    params.monoForumPeer = monoForumPeerId;
+                    params.suggestionParams = suggestionParams;
+                    helper.sendMessage(params);
+                }
+            } else if (media instanceof TLRPC.TL_messageMediaGeo || media instanceof TLRPC.TL_messageMediaVenue) {
+                SendMessagesHelper.SendMessageParams params = SendMessagesHelper.SendMessageParams.of(
+                        media, did, null, getThreadMessage(), null, null, notify, scheduleDate, 0);
+                params.sendMessageChatArguments = getMessageChatSendParams();
+                params.payStars = payStars;
+                params.monoForumPeer = monoForumPeerId;
+                params.suggestionParams = suggestionParams;
+                helper.sendMessage(params);
+            } else if (!TextUtils.isEmpty(media.phone_number)) {
+                TLRPC.TL_userContact_old2 user = new TLRPC.TL_userContact_old2();
+                user.phone = media.phone_number;
+                user.first_name = media.first_name;
+                user.last_name = media.last_name;
+                user.id = media.user_id;
+                SendMessagesHelper.SendMessageParams params = SendMessagesHelper.SendMessageParams.of(
+                        user, did, null, getThreadMessage(), null, null, notify, scheduleDate, 0);
+                params.sendMessageChatArguments = getMessageChatSendParams();
+                params.payStars = payStars;
+                params.monoForumPeer = monoForumPeerId;
+                params.suggestionParams = suggestionParams;
+                helper.sendMessage(params);
+            }
+            // exotic media (polls, invoices, games, dice, stories, ...) is skipped: no crash, no send
+        } else if (owner.message != null) {
+            TLRPC.WebPage webPage = null;
+            if (media instanceof TLRPC.TL_messageMediaWebPage) {
+                webPage = media.webpage;
+            }
+            if (TextUtils.isEmpty(owner.message) && webPage == null) {
+                return;
+            }
+            SendMessagesHelper.SendMessageParams params = SendMessagesHelper.SendMessageParams.of(
+                    owner.message, did, null, getThreadMessage(), webPage, true, owner.entities, null, null, notify, scheduleDate, 0, null, false);
+            params.sendMessageChatArguments = getMessageChatSendParams();
+            params.payStars = payStars;
+            params.monoForumPeer = monoForumPeerId;
+            params.suggestionParams = suggestionParams;
+            helper.sendMessage(params);
+        }
     }
 
     public boolean shouldShowImport() {
@@ -21471,6 +21588,7 @@ public class ChatActivity extends BaseFragment implements
             postponedScrollToLastMessageQueryIndex = 0;
         }
         ArrayList<MessageObject> messArr = (ArrayList<MessageObject>) args[2];
+        SpyHelper.applySpyFlags(currentAccount, messArr);
 
         boolean universalNotify = false;
         HashMap<Integer, MessageObject> oldMessages = null;
@@ -23278,6 +23396,27 @@ public class ChatActivity extends BaseFragment implements
                 } else {
                     removeSelfFromStack();
                 }
+            }
+        } else if (id == NotificationCenter.spyMessagesDeleted) {
+            if (!NekoConfig.spyMode.Bool()) {
+                return;
+            }
+            ArrayList<Integer> spyDeletedIds = (ArrayList<Integer>) args[0];
+            long key = (Long) args[1];
+            if (key != 0 && key != dialog_id && key != mergeDialogId) {
+                return;
+            }
+            boolean changed = false;
+            for (int a = 0, size = spyDeletedIds.size(); a < size; a++) {
+                MessageObject obj = messagesDict[0].get(spyDeletedIds.get(a));
+                if (obj != null && !obj.spyDeleted) {
+                    obj.spyDeleted = true;
+                    SpyStore.getInstance(currentAccount).markDeleted(dialog_id, obj.getId());
+                    changed = true;
+                }
+            }
+            if (changed) {
+                updateVisibleRows();
             }
         } else if (id == NotificationCenter.quickRepliesDeleted) {
             if (chatMode != MODE_QUICK_REPLIES) return;
@@ -27621,6 +27760,8 @@ public class ChatActivity extends BaseFragment implements
                 messageObjects.remove(a);
                 a--;
             }
+
+            SpyHelper.checkEditHistory(currentAccount, old, messageObject);
 
             addToPolls(messageObject, old);
             if (old.richCheckboxEcho && messageObject.type == MessageObject.TYPE_ARTICLE && old.richLayout != null && messageObject.messageOwner != null) {
@@ -34340,6 +34481,7 @@ public class ChatActivity extends BaseFragment implements
                 }
                 forwardingMessage = selectedObject;
                 forwardingMessageGroup = selectedObjectGroup;
+                restrictedForwardAsNewMessage = NekoConfig.forwardRestrictedAsNewMessage.Bool() && (isPeerNoForwards() || (selectedObject != null && selectedObject.messageOwner != null && selectedObject.messageOwner.noforwards) || getDialogId() == UserObject.VERIFY);
                 Bundle args = new Bundle();
                 args.putBoolean("onlySelect", true);
                 args.putInt("dialogsType", DialogsActivity.DIALOGS_TYPE_FORWARD);
@@ -35679,8 +35821,12 @@ public class ChatActivity extends BaseFragment implements
                                 chatActivityEnterView.hideTopView(true);
                             }
                         };
+                        // Nerdgram: quote path does not forward, drop any pending restricted-forward state
+                        restrictedForwardAsNewMessage = false;
                         chatActivity.showFieldPanelForReplyQuote(replyingMessageObject, replyingQuote);
                     } else {
+                        chatActivity.restrictedForwardAsNewMessage = restrictedForwardAsNewMessage;
+                        restrictedForwardAsNewMessage = false;
                         chatActivity.showFieldPanelForForward(true, fmessages);
                     }
                     if (chatActivity.getDialogId() == getDialogId() && !AndroidUtilities.isTablet()) {
@@ -45969,6 +46115,7 @@ public class ChatActivity extends BaseFragment implements
                 }
                 forwardingMessage = selectedObject;
                 forwardingMessageGroup = selectedObjectGroup;
+                restrictedForwardAsNewMessage = NekoConfig.forwardRestrictedAsNewMessage.Bool() && (isPeerNoForwards() || (selectedObject != null && selectedObject.messageOwner != null && selectedObject.messageOwner.noforwards) || getDialogId() == UserObject.VERIFY);
                 Bundle args = new Bundle();
                 args.putBoolean("onlySelect", true);
                 args.putInt("dialogsType", 3);
@@ -46127,6 +46274,10 @@ public class ChatActivity extends BaseFragment implements
             }
             case nkbtn_detail: {
                 presentFragment(new MessageDetailsActivity(selectedObject));
+                break;
+            }
+            case OPTION_VIEW_SPY_EDIT_HISTORY: {
+                SpyHelper.showEditHistoryDialog(getParentActivity(), currentAccount, selectedObject);
                 break;
             }
             case nkbtn_view_history: {
@@ -48487,7 +48638,7 @@ public class ChatActivity extends BaseFragment implements
                     && (!selectedObject.needDrawBluredPreview() || selectedObject.hasExtendedMediaPreview())
                     && !selectedObject.isLiveLocation()
                     && selectedObject.type != MessageObject.TYPE_PHONE_CALL
-                    && !noforwards && selectedObject.type != MessageObject.TYPE_SHARING_OFFER
+                    && (!noforwards || NekoConfig.forwardRestrictedAsNewMessage.Bool()) && selectedObject.type != MessageObject.TYPE_SHARING_OFFER
                     && selectedObject.type != MessageObject.TYPE_GIFT_PREMIUM
                     && selectedObject.type != MessageObject.TYPE_GIFT_OFFER
                     && selectedObject.type != MessageObject.TYPE_COMMUNITY_CHANGED
@@ -48678,6 +48829,11 @@ public class ChatActivity extends BaseFragment implements
                         options.add(OPTION_REPORT_CHAT);
                         icons.add(R.drawable.msg_report);
                     }
+                }
+                if (NekoConfig.spyMode.Bool() && (message.spyEdited || SpyStore.getInstance(currentAccount).hasEditHistory(message.getDialogId(), message.getId()))) {
+                    items.add(LocaleController.getString("SpyViewEditHistory"));
+                    options.add(OPTION_VIEW_SPY_EDIT_HISTORY);
+                    icons.add(R.drawable.msg_edit);
                 }
                 if (message.canDeleteMessage(chatMode == MODE_SCHEDULED, currentChat) && (threadMessageObjects == null || !threadMessageObjects.contains(message))) {
                     items.add(LocaleController.getString(chatMode == MODE_SAVED && threadMessageId != getUserConfig().getClientUserId() ? R.string.Remove : R.string.Delete));

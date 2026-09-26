@@ -63,6 +63,7 @@ public class NekoConfig {
     public static ConfigItem smoothKeyboard = addConfig("DebugMenuEnableSmoothKeyboard", configTypeBool, false);// fake
 
     public static ConfigItem typeface = addConfig("TypefaceUseDefault", configTypeBool, false);
+    public static ConfigItem vazirmatnFont = addConfig("VazirmatnFont", configTypeBool, true);
     public static ConfigItem nameOrder = addConfig("NameOrder", configTypeInt, 1);
     public static ConfigItem mapPreviewProvider = addConfig("MapPreviewProvider", configTypeInt, 0);
     public static ConfigItem transparentStatusBar = addConfig("TransparentStatusBar", configTypeBool, true);
@@ -165,6 +166,7 @@ public class NekoConfig {
     public static ConfigItem useChatAttachMediaMenu = addConfig("UseChatAttachEnterMenu", configTypeBool, true);
     public static ConfigItem disableLinkPreviewByDefault = addConfig("DisableLinkPreviewByDefault", configTypeBool, false);
     public static ConfigItem sendCommentAfterForward = addConfig("SendCommentAfterForward", configTypeBool, true);
+    public static ConfigItem forwardRestrictedAsNewMessage = addConfig("ForwardRestrictedAsNewMessage", configTypeBool, true);
 //    public static ConfigItem increaseVoiceMessageQuality = addConfig("IncreaseVoiceMessageQuality", configTypeBool, true);
 //    public static ConfigItem disableTrending = addConfig("DisableTrending", configTypeBool, true);
     public static ConfigItem dontSendGreetingSticker = addConfig("DontSendGreetingSticker", configTypeBool, true);
@@ -177,6 +179,7 @@ public class NekoConfig {
     public static ConfigItem hideGroupSticker = addConfig("hideGroupSticker", configTypeBool, false);
     public static ConfigItem disablePremiumStickerAnimation = addConfig("disablePremiumStickerAnimation", configTypeBool, false);
     public static ConfigItem hideSponsoredMessage = addConfig("hideSponsoredMessage", configTypeBool, true);
+    public static ConfigItem spyMode = addConfig("spyMode", configTypeBool, true);
     public static ConfigItem rememberAllBackMessages = addConfig("rememberAllBackMessages", configTypeBool, false);
     public static ConfigItem hideSendAsChannel = addConfig("hideSendAsChannel", configTypeBool, false);
     public static ConfigItem showSpoilersDirectly = addConfig("showSpoilersDirectly", configTypeBool, false);
@@ -301,6 +304,8 @@ public class NekoConfig {
 
         if (preferences.contains("typeface"))
             typeface.setConfigBool(preferences.getInt("typeface", 0) != 0);
+        if (preferences.contains("vazirmatnFont"))
+            vazirmatnFont.setConfigBool(preferences.getBoolean("vazirmatnFont", true));
         if (preferences.contains("nameOrder"))
             nameOrder.setConfigInt(preferences.getInt("nameOrder", 1));
         if (preferences.contains("mapPreviewProvider"))
@@ -465,6 +470,10 @@ public class NekoConfig {
             disableLinkPreviewByDefault.setConfigBool(preferences.getBoolean("disableLinkPreviewByDefault", false));
         if (preferences.contains("sendCommentAfterForward"))
             sendCommentAfterForward.setConfigBool(preferences.getBoolean("sendCommentAfterForward", true));
+        if (preferences.contains("forwardRestrictedAsNewMessage"))
+            forwardRestrictedAsNewMessage.setConfigBool(preferences.getBoolean("forwardRestrictedAsNewMessage", true));
+        if (preferences.contains("spyMode"))
+            spyMode.setConfigBool(preferences.getBoolean("spyMode", true));
 //        if (preferences.contains("increaseVoiceMessageQuality"))
 //            increaseVoiceMessageQuality.setConfigBool(preferences.getBoolean("increaseVoiceMessageQuality", true));
 //        if (preferences.contains("disableTrending"))

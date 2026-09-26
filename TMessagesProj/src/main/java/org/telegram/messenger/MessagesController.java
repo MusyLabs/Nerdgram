@@ -145,6 +145,8 @@ import java.util.stream.Collectors;
 import cn.hutool.core.thread.ThreadUtil;
 import tw.nekomimi.nekogram.ui.InternalFilters;
 import tw.nekomimi.nekogram.NekoConfig;
+import tw.nekomimi.nekogram.SpyHelper;
+import tw.nekomimi.nekogram.SpyStore;
 import tw.nekomimi.nekogram.NekoXConfig;
 import tw.nekomimi.nekogram.utils.AlertUtil;
 import tw.nekomimi.nekogram.utils.UIUtil;
@@ -18754,6 +18756,7 @@ public class MessagesController extends BaseController implements NotificationCe
         }
         long currentTime = System.currentTimeMillis();
         boolean printChanged = false;
+        final boolean spyModeEnabled = NekoConfig.spyMode.Bool();
 
         ArrayList<Long> guestBotCalledByUser = null;
         LongSparseArray<ArrayList<MessageObject>> messages = null;
@@ -18777,6 +18780,7 @@ public class MessagesController extends BaseController implements NotificationCe
         LongSparseArray<ArrayList<Integer>> markContentAsReadMessages = null;
         SparseIntArray markAsReadEncrypted = null;
         LongSparseArray<ArrayList<Integer>> deletedMessages = null;
+        LongSparseArray<ArrayList<Integer>> spyDeletedMessages = null;
         LongSparseArray<ArrayList<Integer>> deletedQuickReplyMessages = null;
         LongSparseArray<ArrayList<Integer>> scheduledDeletedMessages = null;
         LongSparseArray<ArrayList<Integer>> scheduledDeletedMessagesSent = null;
@@ -19165,15 +19169,27 @@ public class MessagesController extends BaseController implements NotificationCe
                 dialogs_read_outbox_max.put(dialogId, Math.max(value, update.max_id));
             } else if (baseUpdate instanceof TL_update.TL_updateDeleteMessages) {
                 TL_update.TL_updateDeleteMessages update = (TL_update.TL_updateDeleteMessages) baseUpdate;
-                if (deletedMessages == null) {
-                    deletedMessages = new LongSparseArray<>();
+                if (spyModeEnabled) {
+                    if (spyDeletedMessages == null) {
+                        spyDeletedMessages = new LongSparseArray<>();
+                    }
+                    ArrayList<Integer> arrayList = spyDeletedMessages.get(0);
+                    if (arrayList == null) {
+                        arrayList = new ArrayList<>();
+                        spyDeletedMessages.put(0, arrayList);
+                    }
+                    arrayList.addAll(update.messages);
+                } else {
+                    if (deletedMessages == null) {
+                        deletedMessages = new LongSparseArray<>();
+                    }
+                    ArrayList<Integer> arrayList = deletedMessages.get(0);
+                    if (arrayList == null) {
+                        arrayList = new ArrayList<>();
+                        deletedMessages.put(0, arrayList);
+                    }
+                    arrayList.addAll(update.messages);
                 }
-                ArrayList<Integer> arrayList = deletedMessages.get(0);
-                if (arrayList == null) {
-                    arrayList = new ArrayList<>();
-                    deletedMessages.put(0, arrayList);
-                }
-                arrayList.addAll(update.messages);
             } else if (baseUpdate instanceof TL_update.TL_updateDeleteQuickReplyMessages) {
                 TL_update.TL_updateDeleteQuickReplyMessages update = (TL_update.TL_updateDeleteQuickReplyMessages) baseUpdate;
                 if (deletedQuickReplyMessages == null) {
@@ -19690,16 +19706,28 @@ public class MessagesController extends BaseController implements NotificationCe
                 if (BuildVars.LOGS_ENABLED) {
                     FileLog.d(baseUpdate + " channelId = " + update.channel_id);
                 }
-                if (deletedMessages == null) {
-                    deletedMessages = new LongSparseArray<>();
-                }
                 long dialogId = -update.channel_id;
-                ArrayList<Integer> arrayList = deletedMessages.get(dialogId);
-                if (arrayList == null) {
-                    arrayList = new ArrayList<>();
-                    deletedMessages.put(dialogId, arrayList);
+                if (spyModeEnabled) {
+                    if (spyDeletedMessages == null) {
+                        spyDeletedMessages = new LongSparseArray<>();
+                    }
+                    ArrayList<Integer> arrayList = spyDeletedMessages.get(dialogId);
+                    if (arrayList == null) {
+                        arrayList = new ArrayList<>();
+                        spyDeletedMessages.put(dialogId, arrayList);
+                    }
+                    arrayList.addAll(update.messages);
+                } else {
+                    if (deletedMessages == null) {
+                        deletedMessages = new LongSparseArray<>();
+                    }
+                    ArrayList<Integer> arrayList = deletedMessages.get(dialogId);
+                    if (arrayList == null) {
+                        arrayList = new ArrayList<>();
+                        deletedMessages.put(dialogId, arrayList);
+                    }
+                    arrayList.addAll(update.messages);
                 }
-                arrayList.addAll(update.messages);
             } else if (baseUpdate instanceof TL_update.TL_updateChannel) {
                 if (BuildVars.LOGS_ENABLED) {
                     TL_update.TL_updateChannel update = (TL_update.TL_updateChannel) baseUpdate;
@@ -21273,6 +21301,7 @@ public class MessagesController extends BaseController implements NotificationCe
                             for (int a = 0, size2 = arrayList.size(); a < size2; a++) {
                                 MessageObject newMessage = arrayList.get(a);
                                 if (oldObject.getId() == newMessage.getId()) {
+                                    SpyHelper.checkEditHistory(currentAccount, oldObject, newMessage);
                                     oldObjects.set(i, newMessage);
                                     if (newMessage.messageOwner.peer_id != null && newMessage.messageOwner.peer_id.channel_id == 0) {
                                         dialogMessagesByIds.put(newMessage.getId(), newMessage);
@@ -21354,6 +21383,7 @@ public class MessagesController extends BaseController implements NotificationCe
         LongSparseArray<ArrayList<Integer>> markContentAsReadMessagesFinal = markContentAsReadMessages;
         SparseIntArray markAsReadEncryptedFinal = markAsReadEncrypted;
         LongSparseArray<ArrayList<Integer>> deletedMessagesFinal = deletedMessages;
+        LongSparseArray<ArrayList<Integer>> spyDeletedMessagesFinal = spyDeletedMessages;
         LongSparseArray<ArrayList<Integer>> deletedQuickRepliesMessagesFinal = deletedQuickReplyMessages;
         LongSparseArray<ArrayList<Integer>> scheduledDeletedMessagesFinal = scheduledDeletedMessages;
         LongSparseArray<ArrayList<Integer>> scheduledDeletedMessagesSentFinal = scheduledDeletedMessagesSent;
@@ -21438,6 +21468,41 @@ public class MessagesController extends BaseController implements NotificationCe
                     long key = markContentAsReadMessagesFinal.keyAt(a);
                     ArrayList<Integer> value = markContentAsReadMessagesFinal.valueAt(a);
                     getNotificationCenter().postNotificationName(NotificationCenter.messagesReadContent, key, value);
+                }
+            }
+            if (spyDeletedMessagesFinal != null && spyModeEnabled) {
+                for (int a = 0, size = spyDeletedMessagesFinal.size(); a < size; a++) {
+                    long dialogId = spyDeletedMessagesFinal.keyAt(a);
+                    ArrayList<Integer> arrayList = spyDeletedMessagesFinal.valueAt(a);
+                    if (arrayList == null) {
+                        continue;
+                    }
+                    if (dialogId == 0) {
+                        for (int b = 0, size2 = arrayList.size(); b < size2; b++) {
+                            Integer mid = arrayList.get(b);
+                            MessageObject obj = dialogMessagesByIds.get(mid);
+                            if (obj != null) {
+                                obj.spyDeleted = true;
+                                SpyStore.getInstance(currentAccount).markDeleted(obj.getDialogId(), mid);
+                            } else {
+                                SpyStore.getInstance(currentAccount).markDeleted(0, mid);
+                            }
+                        }
+                    } else {
+                        ArrayList<MessageObject> objs = dialogMessage.get(dialogId);
+                        if (objs != null) {
+                            for (int i = 0; i < objs.size(); ++i) {
+                                MessageObject obj = objs.get(i);
+                                if (obj != null && arrayList.contains(obj.getId())) {
+                                    obj.spyDeleted = true;
+                                }
+                            }
+                        }
+                        for (int b = 0, size2 = arrayList.size(); b < size2; b++) {
+                            SpyStore.getInstance(currentAccount).markDeleted(dialogId, arrayList.get(b));
+                        }
+                    }
+                    getNotificationCenter().postNotificationName(NotificationCenter.spyMessagesDeleted, arrayList, dialogId);
                 }
             }
             if (deletedMessagesFinal != null) {
@@ -21967,11 +22032,10 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public SponsoredMessagesInfo getSponsoredMessages(long dialogId) {
-        // Nerdgram: when "hide sponsored messages" is enabled (default), never
-        // request sponsored messages from the server — no ad traffic at all.
-        if (NekoConfig.hideSponsoredMessage.Bool()) {
-            return null;
-        }
+        // Nerdgram: sponsored messages are unconditionally disabled. The app
+        // never requests ads from the server, regardless of any setting —
+        // this must not depend on a toggle that other code can flip.
+        return null;
         SponsoredMessagesInfo info = sponsoredMessages.get(dialogId);
         if (info != null && (info.loading || Math.abs(SystemClock.elapsedRealtime() - info.loadTime) <= 5 * 60 * 1000)) {
             return info;
@@ -22024,8 +22088,6 @@ public class MessagesController extends BaseController implements NotificationCe
                             message.entities = sponsoredMessage.entities;
                             message.flags |= 128;
                         }
-                        if (NekoConfig.hideSponsoredMessage.Bool())
-                            message.hide = true;
                         message.peer_id = getPeer(dialogId);
                         message.flags |= 256;
                         message.date = getConnectionsManager().getCurrentTime();

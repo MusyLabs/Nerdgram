@@ -235,6 +235,8 @@ public class MessageObject {
     public String monthKey;
     public boolean deleted;
     public boolean deletedByThanos;
+    public boolean spyDeleted;
+    public boolean spyEdited;
     public float audioProgress;
     public float forceSeekTo = -1;
     public int audioProgressMs;
