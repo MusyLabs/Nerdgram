@@ -15257,9 +15257,7 @@ public class ChatActivity extends BaseFragment implements
             getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> callback.onResult(extractFreshMessage(res, msgId))));
         } else {
             TLRPC.TL_messages_getMessages req = new TLRPC.TL_messages_getMessages();
-            TLRPC.TL_inputMessageID inputId = new TLRPC.TL_inputMessageID();
-            inputId.id = msgId;
-            req.id.add(inputId);
+            req.id.add(msgId);
             getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> callback.onResult(extractFreshMessage(res, msgId))));
         }
     }
