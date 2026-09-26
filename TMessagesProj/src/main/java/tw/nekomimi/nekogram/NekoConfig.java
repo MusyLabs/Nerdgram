@@ -19,7 +19,7 @@ import java.util.Set;
 import tw.nekomimi.nekogram.config.ConfigItem;
 import tw.nekomimi.nekogram.helpers.CloudSettingsHelper;
 import ir.pouyatx.nerdgram.NkmrConfig;
-import xyz.nextalone.nagram.NaConfig;
+import ir.pouyatx.nerdgram.NaConfig;
 
 import static tw.nekomimi.nekogram.config.ConfigItem.*;
 
