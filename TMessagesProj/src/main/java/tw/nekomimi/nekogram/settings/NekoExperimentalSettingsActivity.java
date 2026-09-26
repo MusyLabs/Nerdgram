@@ -569,7 +569,7 @@ public class NekoExperimentalSettingsActivity extends BaseNekoXSettingsActivity 
             NaConfig.INSTANCE.getForceCopy().setConfigBool(false);
             NaConfig.INSTANCE.getDisableFlagSecure().setConfigBool(false);
             NekoXConfig.disableFlagSecure = false;
-            NekoConfig.hideSponsoredMessage.setConfigBool(false);
+            // Nerdgram: do NOT touch hideSponsoredMessage here — ad blocking must stay on.
             NekoConfig.ignoreBlocked.setConfigBool(false);
             NaConfig.INSTANCE.getRegexFiltersEnabled().setConfigBool(false);
             NekoConfig.disableChatAction.setConfigBool(false);
