@@ -553,7 +553,7 @@ public class NekoExperimentalSettingsActivity extends BaseNekoXSettingsActivity 
             cellGroup.rows.remove(enableStickerPinRow);
 
             cellGroup.rows.remove(forceCopyRow);
-            cellGroup.rows.remove(disableFlagSecureRow);
+            // Nerdgram: keep Disable Flag Secure visible (un-hidden like localPremium).
             cellGroup.rows.remove(hideSponsoredMessageRow);
             cellGroup.rows.remove(ignoreBlockedRow);
             cellGroup.rows.remove(regexFiltersEnabledRow);
@@ -567,8 +567,7 @@ public class NekoExperimentalSettingsActivity extends BaseNekoXSettingsActivity 
             cellGroup.rows.remove(dividerStory);
 
             NaConfig.INSTANCE.getForceCopy().setConfigBool(false);
-            NaConfig.INSTANCE.getDisableFlagSecure().setConfigBool(false);
-            NekoXConfig.disableFlagSecure = false;
+            // Nerdgram: do NOT force DisableFlagSecure off — user controls it.
             // Nerdgram: do NOT touch hideSponsoredMessage here — ad blocking must stay on.
             NekoConfig.ignoreBlocked.setConfigBool(false);
             NaConfig.INSTANCE.getRegexFiltersEnabled().setConfigBool(false);
