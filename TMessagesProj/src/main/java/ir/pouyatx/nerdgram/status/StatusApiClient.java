@@ -90,6 +90,21 @@ public final class StatusApiClient {
         }
     }
 
+    private static boolean sameOrigin(URL a, URL b) {
+        return a.getProtocol().equalsIgnoreCase(b.getProtocol())
+                && a.getHost().equalsIgnoreCase(b.getHost())
+                && portOf(a) == portOf(b);
+    }
+
+    private static int portOf(URL u) {
+        int p = u.getPort();
+        if (p != -1) {
+            return p;
+        }
+        return "https".equalsIgnoreCase(u.getProtocol()) ? 443 : 80;
+    }
+
+
     private static JSONObject httpGetJson(String baseUrl, String path, String token) {
         HttpURLConnection c = null;
         try {
@@ -104,21 +119,47 @@ public final class StatusApiClient {
                 base = "https://" + base;
             }
             URL url = new URL(base + path);
-            c = (HttpURLConnection) url.openConnection();
-            // NOTE: no custom SSLSocketFactory / HostnameVerifier here on purpose.
-            // The platform defaults validate the certificate chain and hostname;
-            // weakening this would expose the Bearer token to MITM.
-            c.setConnectTimeout(CONNECT_TIMEOUT_MS);
-            c.setReadTimeout(READ_TIMEOUT_MS);
-            c.setInstanceFollowRedirects(true);
-            c.setRequestProperty("Accept", "application/json");
-            c.setRequestProperty("Connection", "close");
-            c.setRequestProperty("User-Agent", "NerdgramStatus/1.0");
-            if (!TextUtils.isEmpty(token)) {
-                c.setRequestProperty("Authorization", "Bearer " + token);
-            }
+            // Nerdgram: follow redirects manually, same-origin only.
+            // HttpURLConnection would resend the Authorization header to the
+            // redirect target, leaking the Bearer <redacted> cross-origin.
+            int redirects = 0;
+            int code;
+            while (true) {
+                c = (HttpURLConnection) url.openConnection();
+                // NOTE: no custom SSLSocketFactory / HostnameVerifier here on purpose.
+                // The platform defaults validate the certificate chain and hostname;
+                // weakening this would expose the Bearer <redacted> to MITM.
+                c.setConnectTimeout(CONNECT_TIMEOUT_MS);
+                c.setReadTimeout(READ_TIMEOUT_MS);
+                c.setInstanceFollowRedirects(false);
+                c.setRequestProperty("Accept", "application/json");
+                c.setRequestProperty("Connection", "close");
+                c.setRequestProperty("User-Agent", "NerdgramStatus/1.0");
+                if (!TextUtils.isEmpty(token)) {
+                    c.setRequestProperty("Authorization", "Bearer " + token);
+                }
 
-            int code = c.getResponseCode();
+                code = c.getResponseCode();
+                if ((code == 301 || code == 302 || code == 303 || code == 307 || code == 308) && redirects < 5) {
+                    String loc = c.getHeaderField("Location");
+                    try {
+                        c.disconnect();
+                    } catch (Exception ignore) {
+                    }
+                    c = null;
+                    if (loc == null || loc.isEmpty()) {
+                        throw new StatusApiException("HTTP " + code + " without Location", false);
+                    }
+                    URL next = new URL(url, loc);
+                    if (!sameOrigin(url, next)) {
+                        throw new StatusApiException("cross-origin redirect refused", false);
+                    }
+                    url = next;
+                    redirects++;
+                    continue;
+                }
+                break;
+            }
             if (code == 401 || code == 403) {
                 throw new StatusApiException("HTTP " + code, true);
             }
