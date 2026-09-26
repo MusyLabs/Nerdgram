@@ -232,6 +232,8 @@
     <string name="SpyViewEditHistory">View edit history</string>
     <string name="SpyNoEditHistory">No earlier versions were saved.</string>
     <string name="ForwardRestrictedAsNewMessage">Send restricted forwards as new messages</string>
+    <string name="RestrictedResendAsNewMessage">Send restricted messages as new</string>
+    <string name="RestrictedResendDownloading">Downloading media\u2026</string>
     <string name="ApproximateAccountCreationDate">Approximate account creation date</string>
     <string name="GhostModeDesc">Read messages and view stories without notifying others</string>
 </resources>

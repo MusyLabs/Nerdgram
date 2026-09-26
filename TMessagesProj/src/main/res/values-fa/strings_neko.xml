@@ -157,6 +157,8 @@
     <string name="SpyViewEditHistory">مشاهده سابقه ویرایش</string>
     <string name="SpyNoEditHistory">نسخه قبلی ذخیره نشده است.</string>
     <string name="ForwardRestrictedAsNewMessage">ارسال پیام‌های محدودشده به‌صورت پیام جدید</string>
+    <string name="RestrictedResendAsNewMessage">ارسال پیام‌های محدودشده به‌صورت پیام جدید</string>
+    <string name="RestrictedResendDownloading">در حال دانلود فایل\u2026</string>
     <string name="ApproximateAccountCreationDate">تاریخ ساخت اکانت (حدودی)</string>
     <string name="localPremium">پرمیوم محلی</string>
     <string name="DisableSendReadStories">مخفی کردن بازدید استوری</string>

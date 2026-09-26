@@ -153,6 +153,7 @@ import java.util.Objects;
 import java.util.concurrent.CountDownLatch;
 
 import tw.nekomimi.nekogram.NekoConfig;
+import org.telegram.messenger.VazirmatnHelper;
 import tw.nekomimi.nekogram.helpers.MonetHelper;
 
 public class Theme {
@@ -8149,6 +8150,13 @@ public class Theme {
         synchronized (sync) {
             if (chat_msgTextPaint == null) {
                 chat_msgTextPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+                // Nerdgram: apply Vazirmatn-Regular to plain message text too (bold already maps via getTypeface)
+                if (NekoConfig.vazirmatnFont.Bool()) {
+                    Typeface vazirmatnRegular = VazirmatnHelper.getRegularTypeface();
+                    if (vazirmatnRegular != null) {
+                        chat_msgTextPaint.setTypeface(vazirmatnRegular);
+                    }
+                }
                 chat_msgGameTextPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
                 chat_msgTextPaintEmoji = new TextPaint[6];
                 chat_msgTextPaintOneEmoji = new TextPaint(Paint.ANTI_ALIAS_FLAG);

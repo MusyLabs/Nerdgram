@@ -51,6 +51,14 @@ public class VazirmatnHelper {
         return load(bold ? PATH_BOLD : PATH_REGULAR);
     }
 
+    /**
+     * Returns the cached Vazirmatn-Regular typeface, or {@code null} if the
+     * asset failed to load so the caller keeps the default typeface.
+     */
+    public static Typeface getRegularTypeface() {
+        return load(PATH_REGULAR);
+    }
+
     private static Typeface load(String assetPath) {
         synchronized (cache) {
             if (!cache.containsKey(assetPath)) {

@@ -166,7 +166,7 @@ public class NekoConfig {
     public static ConfigItem useChatAttachMediaMenu = addConfig("UseChatAttachEnterMenu", configTypeBool, true);
     public static ConfigItem disableLinkPreviewByDefault = addConfig("DisableLinkPreviewByDefault", configTypeBool, false);
     public static ConfigItem sendCommentAfterForward = addConfig("SendCommentAfterForward", configTypeBool, true);
-    public static ConfigItem forwardRestrictedAsNewMessage = addConfig("ForwardRestrictedAsNewMessage", configTypeBool, true);
+    public static ConfigItem restrictedResendAsNewMessage = addConfig("RestrictedResendAsNewMessage", configTypeBool, false);
 //    public static ConfigItem increaseVoiceMessageQuality = addConfig("IncreaseVoiceMessageQuality", configTypeBool, true);
 //    public static ConfigItem disableTrending = addConfig("DisableTrending", configTypeBool, true);
     public static ConfigItem dontSendGreetingSticker = addConfig("DontSendGreetingSticker", configTypeBool, true);
@@ -480,8 +480,8 @@ public class NekoConfig {
             disableLinkPreviewByDefault.setConfigBool(preferences.getBoolean("disableLinkPreviewByDefault", false));
         if (preferences.contains("sendCommentAfterForward"))
             sendCommentAfterForward.setConfigBool(preferences.getBoolean("sendCommentAfterForward", true));
-        if (preferences.contains("forwardRestrictedAsNewMessage"))
-            forwardRestrictedAsNewMessage.setConfigBool(preferences.getBoolean("forwardRestrictedAsNewMessage", true));
+        if (preferences.contains("restrictedResendAsNewMessage"))
+            restrictedResendAsNewMessage.setConfigBool(preferences.getBoolean("restrictedResendAsNewMessage", false));
         if (preferences.contains("spyMode"))
             spyMode.setConfigBool(preferences.getBoolean("spyMode", true));
 //        if (preferences.contains("increaseVoiceMessageQuality"))

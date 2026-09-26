@@ -12887,7 +12887,7 @@ public class ChatActivity extends BaseFragment implements
 
     private void openForward(boolean fromActionBar) {
         boolean restricted = isPeerNoForwards() || hasSelectedNoforwardsMessage();
-        restrictedForwardAsNewMessage = restricted && NekoConfig.forwardRestrictedAsNewMessage.Bool();
+        restrictedForwardAsNewMessage = restricted && NekoConfig.restrictedResendAsNewMessage.Bool();
         if (restricted && !restrictedForwardAsNewMessage) {
             // We should update text if user changed locale without re-opening chat activity
             String str;
@@ -15177,7 +15177,7 @@ public class ChatActivity extends BaseFragment implements
     // Nerdgram: true when the next forwardMessages() call must resend content as brand-new
     // messages because the source chat/message disallows forwarding.
     private boolean shouldResendRestrictedAsNew(MessageObject singleMessage) {
-        if (!NekoConfig.forwardRestrictedAsNewMessage.Bool()) {
+        if (!NekoConfig.restrictedResendAsNewMessage.Bool()) {
             return false;
         }
         if (isPeerNoForwards() || hasSelectedNoforwardsMessage() || getDialogId() == UserObject.VERIFY) {
@@ -15187,7 +15187,7 @@ public class ChatActivity extends BaseFragment implements
     }
 
     // Nerdgram: resend messages from forwarding-restricted chats as brand new messages (no forward metadata).
-    // Used when NekoConfig.forwardRestrictedAsNewMessage is on and the source chat/message has noforwards.
+    // Used when NekoConfig.restrictedResendAsNewMessage is on and the source chat/message has noforwards.
     private int sendRestrictedMessagesAsNew(ArrayList<MessageObject> messages, long did, boolean notify, int scheduleDate, long payStars, long monoForumPeerId, MessageSuggestionParams suggestionParams) {
         if (messages == null || messages.isEmpty()) {
             return 0;
@@ -15196,8 +15196,6 @@ public class ChatActivity extends BaseFragment implements
         if (helper == null) {
             return 0;
         }
-        // Nerdgram: resend media with a freshly fetched file_reference, so sendMedia
-        // never fails on the stale reference cached with the visible message.
         resendRestrictedBatch(messages, 0, helper, did, notify, scheduleDate, payStars, monoForumPeerId, suggestionParams);
         return 0;
     }
@@ -15212,15 +15210,17 @@ public class ChatActivity extends BaseFragment implements
             sendNext.run();
             return;
         }
-        if (needsFreshMediaFetch(messageObject)) {
-            fetchFreshRestrictedMessage(messageObject, fresh -> {
-                try {
-                    sendRestrictedMessageAsNew(helper, fresh != null ? fresh : messageObject, did, notify, scheduleDate, payStars, monoForumPeerId, suggestionParams);
-                } catch (Exception e) {
-                    FileLog.e(e);
-                }
-                sendNext.run();
-            });
+        TLRPC.MessageMedia media = messageObject.messageOwner.media;
+        boolean isResendableMedia = media != null
+                && !(media instanceof TLRPC.TL_messageMediaEmpty)
+                && !(media instanceof TLRPC.TL_messageMediaWebPage)
+                && (media.photo instanceof TLRPC.TL_photo
+                    || (media.document instanceof TLRPC.TL_document && !messageObject.isSticker() && !messageObject.isAnimatedSticker()));
+        if (isResendableMedia) {
+            // Nerdgram: AyuGram-style resend — download the file first, then re-upload it as a
+            // brand-new file. The server file_reference is never reused, so a stale reference
+            // can't break the send. Note: large files take a while (full download, then full upload).
+            downloadRestrictedMediaThenSend(helper, messageObject, did, notify, scheduleDate, payStars, monoForumPeerId, suggestionParams, sendNext);
         } else {
             try {
                 sendRestrictedMessageAsNew(helper, messageObject, did, notify, scheduleDate, payStars, monoForumPeerId, suggestionParams);
@@ -15231,81 +15231,121 @@ public class ChatActivity extends BaseFragment implements
         }
     }
 
-    private boolean needsFreshMediaFetch(MessageObject messageObject) {
-        TLRPC.MessageMedia media = messageObject.messageOwner.media;
-        return media != null
-                && !(media instanceof TLRPC.TL_messageMediaEmpty)
-                && !(media instanceof TLRPC.TL_messageMediaWebPage)
-                && (media.photo instanceof TLRPC.TL_photo || media.document instanceof TLRPC.TL_document);
-    }
-
-    private interface FreshMessageCallback {
-        void onResult(MessageObject fresh);
-    }
-
-    private void fetchFreshRestrictedMessage(MessageObject messageObject, FreshMessageCallback callback) {
-        int msgId = messageObject.messageOwner.id;
-        long channelId = messageObject.getChannelId();
-        if (msgId <= 0) {
-            callback.onResult(null);
+    private void downloadRestrictedMediaThenSend(SendMessagesHelper helper, MessageObject messageObject, long did, boolean notify, int scheduleDate, long payStars, long monoForumPeerId, MessageSuggestionParams suggestionParams, Runnable onDone) {
+        TLRPC.Message owner = messageObject.messageOwner;
+        TLRPC.MessageMedia media = owner.media;
+        TLRPC.TL_document document = media.document instanceof TLRPC.TL_document ? (TLRPC.TL_document) media.document : null;
+        TLRPC.TL_photo photo = media.photo instanceof TLRPC.TL_photo ? (TLRPC.TL_photo) media.photo : null;
+        if (photo == null && document == null) {
+            onDone.run();
             return;
         }
-        if (channelId != 0) {
-            TLRPC.TL_channels_getMessages req = new TLRPC.TL_channels_getMessages();
-            req.channel = getMessagesController().getInputChannel(channelId);
-            req.id.add(msgId);
-            getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> callback.onResult(extractFreshMessage(res, msgId))));
+        FileLoader fileLoader = FileLoader.getInstance(currentAccount);
+        File localFile = fileLoader.getPathToMessage(owner);
+        if (localFile != null && localFile.exists() && localFile.length() > 0) {
+            // already on disk (e.g. the photo was viewed) — send straight from the local file
+            sendRestrictedMediaAsNew(helper, messageObject, photo, document, localFile, did, notify, scheduleDate, payStars, monoForumPeerId, suggestionParams);
+            onDone.run();
+            return;
+        }
+        TLRPC.PhotoSize sizeFull = null;
+        if (photo != null) {
+            sizeFull = FileLoader.getClosestPhotoSizeWithSize(photo.sizes, AndroidUtilities.getPhotoSize());
+            if (sizeFull == null) {
+                onDone.run();
+                return;
+            }
+        }
+        String matchName = document != null ? FileLoader.getAttachFileName(document) : FileLoader.getAttachFileName(sizeFull);
+        NotificationCenter nc = NotificationCenter.getInstance(currentAccount);
+        NotificationCenter.NotificationCenterDelegate observer = new NotificationCenter.NotificationCenterDelegate() {
+            @Override
+            public void didReceivedNotification(int id, int account, Object... args) {
+                if (account != currentAccount) {
+                    return;
+                }
+                if (id == NotificationCenter.fileLoaded) {
+                    File f = FileLoader.getInstance(currentAccount).getPathToMessage(owner);
+                    if (f != null && f.exists() && f.length() > 0) {
+                        nc.removeObserver(this, NotificationCenter.fileLoaded);
+                        nc.removeObserver(this, NotificationCenter.fileLoadFailed);
+                        sendRestrictedMediaAsNew(helper, messageObject, photo, document, f, did, notify, scheduleDate, payStars, monoForumPeerId, suggestionParams);
+                        onDone.run();
+                    }
+                } else if (id == NotificationCenter.fileLoadFailed) {
+                    String name = args.length > 0 && args[0] instanceof String ? (String) args[0] : null;
+                    if (!TextUtils.isEmpty(name) && !TextUtils.isEmpty(matchName) && (matchName.contains(name) || name.contains(matchName))) {
+                        nc.removeObserver(this, NotificationCenter.fileLoaded);
+                        nc.removeObserver(this, NotificationCenter.fileLoadFailed);
+                        onDone.run();
+                    }
+                }
+            }
+        };
+        nc.addObserver(observer, NotificationCenter.fileLoaded);
+        nc.addObserver(observer, NotificationCenter.fileLoadFailed);
+        BulletinFactory.of(ChatActivity.this).createSimpleBulletin(R.raw.info, getString(R.string.RestrictedResendDownloading)).show();
+        if (document != null) {
+            fileLoader.loadFile(document, messageObject, FileLoader.PRIORITY_HIGH, 0);
         } else {
-            TLRPC.TL_messages_getMessages req = new TLRPC.TL_messages_getMessages();
-            req.id.add(msgId);
-            getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> callback.onResult(extractFreshMessage(res, msgId))));
+            fileLoader.loadFile(ImageLocation.getForPhoto(sizeFull, photo), messageObject, null, FileLoader.PRIORITY_HIGH, 0);
         }
     }
 
-    private MessageObject extractFreshMessage(TLObject res, int msgId) {
-        if (res instanceof TLRPC.messages_Messages) {
-            TLRPC.messages_Messages msgs = (TLRPC.messages_Messages) res;
-            getMessagesController().putUsers(msgs.users, false);
-            getMessagesController().putChats(msgs.chats, false);
-            for (int i = 0; i < msgs.messages.size(); i++) {
-                TLRPC.Message m = msgs.messages.get(i);
-                if (m != null && m.id == msgId) {
-                    return new MessageObject(currentAccount, m, false, false);
+    private void sendRestrictedMediaAsNew(SendMessagesHelper helper, MessageObject messageObject, TLRPC.TL_photo photo, TLRPC.TL_document document, File localFile, long did, boolean notify, int scheduleDate, long payStars, long monoForumPeerId, MessageSuggestionParams suggestionParams) {
+        TLRPC.Message owner = messageObject.messageOwner;
+        TLRPC.MessageMedia media = owner.media;
+        int ttl = media != null ? media.ttl_seconds : 0;
+        String localPath = localFile.getAbsolutePath();
+        try {
+            if (photo != null) {
+                TLRPC.TL_photo newPhoto = helper.generatePhotoSizes(localPath, null);
+                if (newPhoto == null) {
+                    return;
                 }
+                newPhoto.date = getConnectionsManager().getCurrentTime();
+                SendMessagesHelper.SendMessageParams params = SendMessagesHelper.SendMessageParams.of(
+                        newPhoto, localPath, did, null, getThreadMessage(),
+                        owner.message, owner.entities, null, null, notify, scheduleDate, 0,
+                        ttl, messageObject, false, messageObject.hasMediaSpoilers());
+                params.sendMessageChatArguments = getMessageChatSendParams();
+                params.payStars = payStars;
+                params.monoForumPeer = monoForumPeerId;
+                params.suggestionParams = suggestionParams;
+                helper.sendMessage(params);
+            } else if (document != null) {
+                // brand-new document with no server reference (access_hash = 0) so it uploads fresh
+                TLRPC.TL_document newDoc = new TLRPC.TL_document();
+                newDoc.id = 0;
+                newDoc.access_hash = 0;
+                newDoc.file_reference = new byte[0];
+                newDoc.dc_id = 0;
+                newDoc.date = getConnectionsManager().getCurrentTime();
+                newDoc.mime_type = document.mime_type;
+                newDoc.size = localFile.length();
+                newDoc.attributes = new ArrayList<>(document.attributes);
+                SendMessagesHelper.SendMessageParams params = SendMessagesHelper.SendMessageParams.of(
+                        newDoc, null, localPath, did, null, getThreadMessage(),
+                        owner.message, owner.entities, null, null, notify, scheduleDate, 0,
+                        ttl, messageObject, null, false, messageObject.hasMediaSpoilers());
+                params.sendMessageChatArguments = getMessageChatSendParams();
+                params.payStars = payStars;
+                params.monoForumPeer = monoForumPeerId;
+                params.suggestionParams = suggestionParams;
+                helper.sendMessage(params);
             }
+        } catch (Exception e) {
+            FileLog.e(e);
         }
-        return null;
     }
 
     private void sendRestrictedMessageAsNew(SendMessagesHelper helper, MessageObject messageObject, long did, boolean notify, int scheduleDate, long payStars, long monoForumPeerId, MessageSuggestionParams suggestionParams) {
         TLRPC.Message owner = messageObject.messageOwner;
         TLRPC.MessageMedia media = owner.media;
         if (media != null && !(media instanceof TLRPC.TL_messageMediaEmpty) && !(media instanceof TLRPC.TL_messageMediaWebPage)) {
-            if (media.photo instanceof TLRPC.TL_photo) {
-                SendMessagesHelper.SendMessageParams params = SendMessagesHelper.SendMessageParams.of(
-                        (TLRPC.TL_photo) media.photo, null, did, null, getThreadMessage(),
-                        owner.message, owner.entities, null, null, notify, scheduleDate, 0,
-                        media.ttl_seconds, messageObject, false, messageObject.hasMediaSpoilers());
-                params.sendMessageChatArguments = getMessageChatSendParams();
-                params.payStars = payStars;
-                params.monoForumPeer = monoForumPeerId;
-                params.suggestionParams = suggestionParams;
-                helper.sendMessage(params);
-            } else if (media.document instanceof TLRPC.TL_document) {
+            if (media.document instanceof TLRPC.TL_document && (messageObject.isSticker() || messageObject.isAnimatedSticker())) {
                 TLRPC.TL_document document = (TLRPC.TL_document) media.document;
-                if (messageObject.isSticker() || messageObject.isAnimatedSticker()) {
-                    helper.sendSticker(document, null, did, null, getThreadMessage(), null, null, null, notify, scheduleDate, 0, false, messageObject, getMessageChatSendParams(), payStars, monoForumPeerId, suggestionParams);
-                } else {
-                    SendMessagesHelper.SendMessageParams params = SendMessagesHelper.SendMessageParams.of(
-                            document, null, owner.attachPath, did, null, getThreadMessage(),
-                            owner.message, owner.entities, null, null, notify, scheduleDate, 0,
-                            media.ttl_seconds, messageObject, null, false, messageObject.hasMediaSpoilers());
-                    params.sendMessageChatArguments = getMessageChatSendParams();
-                    params.payStars = payStars;
-                    params.monoForumPeer = monoForumPeerId;
-                    params.suggestionParams = suggestionParams;
-                    helper.sendMessage(params);
-                }
+                helper.sendSticker(document, null, did, null, getThreadMessage(), null, null, null, notify, scheduleDate, 0, false, messageObject, getMessageChatSendParams(), payStars, monoForumPeerId, suggestionParams);
             } else if (media instanceof TLRPC.TL_messageMediaGeo || media instanceof TLRPC.TL_messageMediaVenue) {
                 SendMessagesHelper.SendMessageParams params = SendMessagesHelper.SendMessageParams.of(
                         media, did, null, getThreadMessage(), null, null, notify, scheduleDate, 0);
@@ -15328,6 +15368,7 @@ public class ChatActivity extends BaseFragment implements
                 params.suggestionParams = suggestionParams;
                 helper.sendMessage(params);
             }
+            // photo and non-sticker document media go through downloadRestrictedMediaThenSend — never reach here
             // exotic media (polls, invoices, games, dice, stories, ...) is skipped: no crash, no send
         } else if (owner.message != null) {
             TLRPC.WebPage webPage = null;
@@ -34560,7 +34601,7 @@ public class ChatActivity extends BaseFragment implements
                 }
                 forwardingMessage = selectedObject;
                 forwardingMessageGroup = selectedObjectGroup;
-                restrictedForwardAsNewMessage = NekoConfig.forwardRestrictedAsNewMessage.Bool() && (isPeerNoForwards() || (selectedObject != null && selectedObject.messageOwner != null && selectedObject.messageOwner.noforwards) || getDialogId() == UserObject.VERIFY);
+                restrictedForwardAsNewMessage = NekoConfig.restrictedResendAsNewMessage.Bool() && (isPeerNoForwards() || (selectedObject != null && selectedObject.messageOwner != null && selectedObject.messageOwner.noforwards) || getDialogId() == UserObject.VERIFY);
                 Bundle args = new Bundle();
                 args.putBoolean("onlySelect", true);
                 args.putInt("dialogsType", DialogsActivity.DIALOGS_TYPE_FORWARD);
@@ -46196,7 +46237,7 @@ public class ChatActivity extends BaseFragment implements
                 }
                 forwardingMessage = selectedObject;
                 forwardingMessageGroup = selectedObjectGroup;
-                restrictedForwardAsNewMessage = NekoConfig.forwardRestrictedAsNewMessage.Bool() && (isPeerNoForwards() || (selectedObject != null && selectedObject.messageOwner != null && selectedObject.messageOwner.noforwards) || getDialogId() == UserObject.VERIFY);
+                restrictedForwardAsNewMessage = NekoConfig.restrictedResendAsNewMessage.Bool() && (isPeerNoForwards() || (selectedObject != null && selectedObject.messageOwner != null && selectedObject.messageOwner.noforwards) || getDialogId() == UserObject.VERIFY);
                 Bundle args = new Bundle();
                 args.putBoolean("onlySelect", true);
                 args.putInt("dialogsType", 3);
@@ -48723,7 +48764,7 @@ public class ChatActivity extends BaseFragment implements
                     && (!selectedObject.needDrawBluredPreview() || selectedObject.hasExtendedMediaPreview())
                     && !selectedObject.isLiveLocation()
                     && selectedObject.type != MessageObject.TYPE_PHONE_CALL
-                    && (!noforwards || NekoConfig.forwardRestrictedAsNewMessage.Bool()) && selectedObject.type != MessageObject.TYPE_SHARING_OFFER
+                    && (!noforwards || NekoConfig.restrictedResendAsNewMessage.Bool()) && selectedObject.type != MessageObject.TYPE_SHARING_OFFER
                     && selectedObject.type != MessageObject.TYPE_GIFT_PREMIUM
                     && selectedObject.type != MessageObject.TYPE_GIFT_OFFER
                     && selectedObject.type != MessageObject.TYPE_COMMUNITY_CHANGED
