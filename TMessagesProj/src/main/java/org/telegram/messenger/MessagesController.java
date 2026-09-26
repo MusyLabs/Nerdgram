@@ -21967,8 +21967,9 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public SponsoredMessagesInfo getSponsoredMessages(long dialogId) {
-        // na: disable ad
-        if (true) {
+        // Nerdgram: when "hide sponsored messages" is enabled (default), never
+        // request sponsored messages from the server — no ad traffic at all.
+        if (NekoConfig.hideSponsoredMessage.Bool()) {
             return null;
         }
         SponsoredMessagesInfo info = sponsoredMessages.get(dialogId);

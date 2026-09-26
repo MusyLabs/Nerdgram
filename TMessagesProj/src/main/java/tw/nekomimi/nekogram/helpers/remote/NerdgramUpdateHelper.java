@@ -1,9 +1,10 @@
 /*
  * Nerdgram — in-app update checker.
  * Unlike Nagram's UpdateHelper (which reads update metadata from a public
- * Telegram channel we do not control), this helper fetches the metadata over
- * plain HTTP from our own server:
- *     http://147.45.78.96:8088/update        (serves /etc/nerdgram/update_meta.json)
+ * Telegram channel we do not control), this helper fetches the metadata from
+ * our own server: {status-base-url}/update  (serves /etc/nerdgram/update_meta.json).
+ * The base URL is the one configured in Server Monitoring (StatusStorage), so
+ * the update endpoint follows the server address instead of a hardcoded IP.
  * JSON shape (all fields optional except version_code/version/timestamp):
  *     {"ok":true,"version_code":1251,"version":"12.10.1",
  *      "timestamp":1790005200,"can_not_skip":false,
@@ -36,7 +37,25 @@ public class NerdgramUpdateHelper extends BaseRemoteHelper {
         private static final NerdgramUpdateHelper instance = new NerdgramUpdateHelper();
     }
 
-    public static final String METADATA_URL = "http://147.45.78.96:8088/update";
+    /**
+     * Update metadata endpoint, derived from the server URL configured in
+     * Server Monitoring. Falls back to the last-known server when unset.
+     */
+    public static String getMetadataUrl() {
+        String base = ir.pouyatx.nerdgram.status.StatusStorage.getUrl(
+                org.telegram.messenger.ApplicationLoader.applicationContext);
+        if (base == null) {
+            base = "";
+        }
+        base = base.trim();
+        while (base.endsWith("/")) {
+            base = base.substring(0, base.length() - 1);
+        }
+        if (base.isEmpty()) {
+            base = "http://147.45.78.96:8088";
+        }
+        return base + "/update";
+    }
 
     private static final int CONNECT_TIMEOUT_MS = 10_000;
     private static final int READ_TIMEOUT_MS = 10_000;
@@ -72,7 +91,7 @@ public class NerdgramUpdateHelper extends BaseRemoteHelper {
         // HTTP must never run on the main thread (NetworkOnMainThreadException)
         new Thread(() -> {
             try {
-                String body = httpGet(METADATA_URL);
+                String body = httpGet(getMetadataUrl());
                 JSONObject json = new JSONObject(body);
                 if (!json.optBoolean("ok", true)) {
                     // server flags the feed as down: report "no update"

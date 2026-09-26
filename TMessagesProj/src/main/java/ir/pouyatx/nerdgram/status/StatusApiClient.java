@@ -2,6 +2,11 @@
  * Nerdgram — Server Status Panel
  * Minimal HTTPS/HTTP JSON client for the Nerdgram status contract.
  * No new dependencies: HttpURLConnection + org.json only. minSdk 21 safe.
+ *
+ * TLS: uses the platform default trust anchors and hostname verification.
+ * No trust-all managers, no permissive hostname verifiers — a self-signed
+ * or mismatched certificate fails the request instead of being silently
+ * accepted (the Bearer token must never travel over unauthenticated TLS).
  */
 package ir.pouyatx.nerdgram.status;
 
@@ -11,19 +16,10 @@ import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.atomic.AtomicReference;
-
-import javax.net.ssl.HostnameVerifier;
-import javax.net.ssl.HttpsURLConnection;
-import javax.net.ssl.SSLContext;
-import javax.net.ssl.SSLSocketFactory;
-import javax.net.ssl.TrustManager;
-import javax.net.ssl.X509TrustManager;
-import javax.security.cert.X509Certificate;
 
 public final class StatusApiClient {
 
@@ -37,42 +33,6 @@ public final class StatusApiClient {
 
     private final AtomicReference<String> tokenRef = new AtomicReference<>(null);
     private volatile Thread worker;
-
-    /** Self-signed-friendly TrustManager: accepts any certificate, still verifies TLS handshake. */
-    private static final X509TrustManager TRUST_ALL = new X509TrustManager() {
-        @Override
-        public void checkClientTrusted(java.security.cert.X509Certificate[] chain, String authType) {
-        }
-
-        @Override
-        public void checkServerTrusted(java.security.cert.X509Certificate[] chain, String authType) {
-        }
-
-        @Override
-        public java.security.cert.X509Certificate[] getAcceptedIssuers() {
-            return new java.security.cert.X509Certificate[0];
-        }
-    };
-
-    private static volatile SSLSocketFactory trustAllFactory;
-    private static final HostnameVerifier ALLOW_ALL = (hostname, session) -> true;
-
-    private static SSLSocketFactory getTrustAllFactory() {
-        if (trustAllFactory == null) {
-            synchronized (StatusApiClient.class) {
-                if (trustAllFactory == null) {
-                    try {
-                        SSLContext ctx = SSLContext.getInstance("TLS");
-                        ctx.init(null, new TrustManager[]{TRUST_ALL}, new java.security.SecureRandom());
-                        trustAllFactory = ctx.getSocketFactory();
-                    } catch (Exception e) {
-                        trustAllFactory = (SSLSocketFactory) SSLSocketFactory.getDefault();
-                    }
-                }
-            }
-        }
-        return trustAllFactory;
-    }
 
     public void setToken(String token) {
         tokenRef.set(token);
@@ -131,7 +91,7 @@ public final class StatusApiClient {
     }
 
     private static JSONObject httpGetJson(String baseUrl, String path, String token) {
-        HttpURLConnectionHolder h = null;
+        HttpURLConnection c = null;
         try {
             String base = baseUrl == null ? "" : baseUrl.trim();
             while (base.endsWith("/")) {
@@ -144,8 +104,10 @@ public final class StatusApiClient {
                 base = "https://" + base;
             }
             URL url = new URL(base + path);
-            HttpURLConnection c = (HttpURLConnection) url.openConnection();
-            h = new HttpURLConnectionHolder(c);
+            c = (HttpURLConnection) url.openConnection();
+            // NOTE: no custom SSLSocketFactory / HostnameVerifier here on purpose.
+            // The platform defaults validate the certificate chain and hostname;
+            // weakening this would expose the Bearer token to MITM.
             c.setConnectTimeout(CONNECT_TIMEOUT_MS);
             c.setReadTimeout(READ_TIMEOUT_MS);
             c.setInstanceFollowRedirects(true);
@@ -154,11 +116,6 @@ public final class StatusApiClient {
             c.setRequestProperty("User-Agent", "NerdgramStatus/1.0");
             if (!TextUtils.isEmpty(token)) {
                 c.setRequestProperty("Authorization", "Bearer " + token);
-            }
-            if (c instanceof HttpsURLConnection) {
-                HttpsURLConnection hs = (HttpsURLConnection) c;
-                hs.setSSLSocketFactory(getTrustAllFactory());
-                hs.setHostnameVerifier(ALLOW_ALL);
             }
 
             int code = c.getResponseCode();
@@ -197,24 +154,11 @@ public final class StatusApiClient {
         } catch (Exception e) {
             throw new StatusApiException(e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage(), false);
         } finally {
-            if (h != null) {
-                h.disconnect();
-            }
-        }
-    }
-
-    /** java.net.HttpURLConnection is unavailable as an import name clash on old tools; use FQN. */
-    private static final class HttpURLConnectionHolder {
-        final java.net.HttpURLConnection conn;
-
-        HttpURLConnectionHolder(java.net.HttpURLConnection conn) {
-            this.conn = conn;
-        }
-
-        void disconnect() {
-            try {
-                conn.disconnect();
-            } catch (Exception ignore) {
+            if (c != null) {
+                try {
+                    c.disconnect();
+                } catch (Exception ignore) {
+                }
             }
         }
     }
