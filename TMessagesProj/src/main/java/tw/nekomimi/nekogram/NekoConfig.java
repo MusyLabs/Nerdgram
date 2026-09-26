@@ -311,10 +311,20 @@ public class NekoConfig {
         // NekoExperimentalSettingsActivity.setCanNotChange() while its toggle was
         // hidden from settings. Restore the intended default (on) exactly once;
         // any later user choice is preserved.
+        // NOTE: do NOT touch NaConfig/NekoXConfig here. This runs inside
+        // NekoConfig.<clinit>, before the native library is loaded, and
+        // NaConfig's static init calls LocaleController.getString() which
+        // needs native code -> instant UnsatisfiedLinkError at startup.
+        // Write the underlying "nkmrcfg" preference directly instead;
+        // NaConfig/NekoXConfig pick the restored value up on their first
+        // (later, safe) initialization.
         if (!disableFlagSecureRestored.Bool()) {
             disableFlagSecureRestored.setConfigBool(true);
-            NaConfig.INSTANCE.getDisableFlagSecure().setConfigBool(true);
-            NekoXConfig.disableFlagSecure = true;
+            ApplicationLoader.applicationContext
+                    .getSharedPreferences("nkmrcfg", Activity.MODE_PRIVATE)
+                    .edit()
+                    .putBoolean("DisableFlagSecure", true)
+                    .apply();
         }
         if (migrate.Bool() || force)
             return;
