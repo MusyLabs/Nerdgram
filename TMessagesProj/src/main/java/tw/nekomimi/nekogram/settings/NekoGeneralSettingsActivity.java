@@ -74,7 +74,6 @@ import tw.nekomimi.nekogram.config.CellGroup;
 import tw.nekomimi.nekogram.config.cell.AbstractConfigCell;
 import tw.nekomimi.nekogram.config.cell.*;
 import ir.pouyatx.nerdgram.NaConfig;
-import tw.nekomimi.nekogram.translator.Translator;
 
 
 @SuppressLint("RtlHardcoded")

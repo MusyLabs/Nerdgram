@@ -176,13 +176,13 @@ public class ConfigHelper extends BaseRemoteHelper {
         public String title;
         @SerializedName("title_entities")
         @Expose
-        public MessageEntity[] titleEntities;
+        public TLRPC.MessageEntity[] titleEntities;
         @SerializedName("summary")
         @Expose
         public String summary;
         @SerializedName("summary_entities")
         @Expose
-        public MessageEntity[] summaryEntities;
+        public TLRPC.MessageEntity[] summaryEntities;
         @SerializedName("type")
         @Expose
         public Integer type;
