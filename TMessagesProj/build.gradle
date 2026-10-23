@@ -43,6 +43,31 @@ configurations.configureEach {
     exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'
 }
 
+// Nerdgram: translator 2.0.2 was republished on Maven Central 2026-10-03 rebuilt
+// with Kotlin 2.4; its Gradle module metadata pulls kotlin-stdlib 2.4.20, whose
+// metadata (2.4) the AGP 9.4.1-bundled Kotlin 2.2 compiler cannot read (max 2.3).
+// Force stdlib back to 2.2.0 so every stdlib symbol (error(), ceil(), until, ...)
+// resolves again.
+configurations.all {
+    resolutionStrategy.eachDependency { details ->
+        if (details.requested.group == 'org.jetbrains.kotlin' &&
+            details.requested.name == 'kotlin-stdlib') {
+            details.useVersion '2.2.0'
+            details.because 'AGP-bundled Kotlin 2.2 compiler cannot read 2.4 metadata'
+        }
+    }
+}
+
+// Nerdgram: the same republish put Kotlin 2.4 metadata inside the translator AAR
+// itself. Its classes are only consumed by javac (Translator.java /
+// TelegramTranslator.java); no Kotlin source imports them. Let the Kotlin compiler
+// skip the metadata version check instead of failing the whole build on it.
+kotlin {
+    compilerOptions {
+        freeCompilerArgs.add("-Xskip-metadata-version-check")
+    }
+}
+
 
 dependencies {
     implementation 'androidx.activity:activity:1.13.0'
