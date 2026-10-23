@@ -4569,7 +4569,6 @@ public class Theme {
     public static Drawable createEditTextDrawable(Context context, int color, int colorActivated) {
         Resources resources = context.getResources();
         Drawable defaultDrawable = resources.getDrawable(R.drawable.search_dark).mutate();
-        profile_verifiedCatDrawable = resources.getDrawable(R.drawable.black_cat_18dp).mutate();
         defaultDrawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
         Drawable pressedDrawable = resources.getDrawable(R.drawable.search_dark_activated).mutate();
         pressedDrawable.setColorFilter(new PorterDuffColorFilter(colorActivated, PorterDuff.Mode.SRC_IN));
@@ -9035,6 +9034,7 @@ public class Theme {
             Resources resources = context.getResources();
 
             profile_verifiedDrawable = resources.getDrawable(R.drawable.verified_area).mutate();
+        profile_verifiedCatDrawable = resources.getDrawable(R.drawable.black_cat_18dp).mutate();
             profile_verifiedCheckDrawable = resources.getDrawable(R.drawable.verified_check).mutate();
 
             applyProfileTheme();
