@@ -112,10 +112,10 @@ public class ConfigHelper extends BaseRemoteHelper {
                     var suggestion = new TLRPC.TL_pendingSuggestion();
                     suggestion.title = new TLRPC.TL_textWithEntities();
                     suggestion.title.text = news.title;
-                    suggestion.title.entities.addAll(parseBotAPIEntities(news.titleEntities, false));
+                    if (news.titleEntities != null) suggestion.title.entities.addAll(java.util.Arrays.asList(news.titleEntities));
                     suggestion.description = new TLRPC.TL_textWithEntities();
                     suggestion.description.text = news.summary;
-                    suggestion.description.entities.addAll(parseBotAPIEntities(news.summaryEntities, false));
+                    if (news.summaryEntities != null) suggestion.description.entities.addAll(java.util.Arrays.asList(news.summaryEntities));
                     suggestion.url = news.url;
                     suggestion.suggestion = news.id;
                     return suggestion;

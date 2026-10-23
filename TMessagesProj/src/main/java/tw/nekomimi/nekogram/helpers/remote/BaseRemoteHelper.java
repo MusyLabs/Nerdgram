@@ -21,6 +21,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
 import java.util.ArrayList;
+import org.json.JSONObject;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -57,7 +58,7 @@ public abstract class BaseRemoteHelper {
 
     abstract protected String getRequestMethod();
 
-    abstract protected String getRequestParams();
+    protected String getRequestParams() { return ""; }
 
     public static String getRequestExtra() {
         return " " +
@@ -90,13 +91,9 @@ public abstract class BaseRemoteHelper {
         return result.send_message != null ? result.send_message.message : result.description;
     }
 
-    protected void onLoadSuccess(ArrayList<TLRPC.BotInlineResult> results, Delegate delegate) {
-        var result = !results.isEmpty() ? results.get(0) : null;
-        if (result == null) {
-            onLoadSuccess(null);
-        } else {
-            onLoadSuccess(getTextFromInlineResult(result));
-        }
+    protected void onLoadSuccess(ArrayList<JSONObject> results, Delegate delegate) {
+        // Nerdgram: subclasses override with JSONObject
+        onLoadSuccess(results.isEmpty() ? null : results.get(0).toString());
     }
 
     public void onLoadSuccess(String result) {
@@ -132,9 +129,20 @@ public abstract class BaseRemoteHelper {
         loading = true;
         getInlineBotHelper().query(botInfo,
                 getRequestMethod() + getRequestParams() + getRequestExtra(),
-                (results, error) -> {
+                (botResults, error) -> {
                     loading = false;
                     if (error == null) {
+                        var results = new ArrayList<JSONObject>();
+                        for (var botResult : botResults) {
+                            var text = getTextFromInlineResult(botResult);
+                            if (text != null) {
+                                try {
+                                    results.add(new JSONObject(text));
+                                } catch (Exception e) {
+                                    // skip
+                                }
+                            }
+                        }
                         onLoadSuccess(results, delegate);
                     } else {
                         onError(error, delegate);
