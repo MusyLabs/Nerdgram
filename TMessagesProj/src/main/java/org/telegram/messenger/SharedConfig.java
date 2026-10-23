@@ -456,13 +456,13 @@ public class SharedConfig {
         public static ProxyInfo fromUrl(String url) {
             Uri lnk = Uri.parse(url);
             if (lnk == null) throw new IllegalArgumentException(url);
-            return new ProxyInfo(
-                    lnk.getQueryParameter("server"),
-                    Utilities.parseInt(lnk.getQueryParameter("port")),
-                    lnk.getQueryParameter("user"),
-                    lnk.getQueryParameter("pass"),
-                    lnk.getQueryParameter("secret")
-            );
+            return new ProxyInfo(ProxySettings.builder()
+                    .setAddress(lnk.getQueryParameter("server"))
+                    .setPort(Utilities.parseInt(lnk.getQueryParameter("port")))
+                    .setUser(lnk.getQueryParameter("user"))
+                    .setPassword(lnk.getQueryParameter("pass"))
+                    .setSecret(lnk.getQueryParameter("secret"))
+                    .build());
         }
     }
 
@@ -1542,7 +1542,7 @@ public class SharedConfig {
         boolean finalEnable = enable;
         UIUtil.runOnIoDispatcher(() -> {
             if (finalEnable) {
-                ConnectionsManager.setProxySettings(true, finalInfo.address, finalInfo.port, finalInfo.username, finalInfo.password, finalInfo.secret);
+                ConnectionsManager.setProxySettings(true, finalInfo.settings.getAddress(), finalInfo.settings.getPort(), finalInfo.settings.getUser(), finalInfo.settings.getPassword(), finalInfo.settings.getSecret());
             } else {
                 ConnectionsManager.setProxySettings(false, "", 0, "", "", "");
             }

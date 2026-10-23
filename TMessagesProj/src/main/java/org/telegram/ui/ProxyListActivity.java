@@ -180,11 +180,11 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
             }
             shareImageView.setOnClickListener(v -> {
                 StringBuilder params = new StringBuilder();
-                String address = currentInfo.address;
-                String password = currentInfo.password;
-                String user = currentInfo.username;
-                String port = "" + currentInfo.port;
-                String secret = currentInfo.secret;
+                String address = currentInfo.settings.getAddress();
+                String password = currentInfo.settings.getPassword();
+                String user = currentInfo.settings.getUser();
+                String port = "" + currentInfo.settings.getPort();
+                String secret = currentInfo.settings.getSecret();
                 String url;
                 try {
                     if (!TextUtils.isEmpty(address)) {
@@ -196,7 +196,7 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
                         }
                         params.append("port=").append(URLEncoder.encode(port, "UTF-8"));
                     }
-                    if (!TextUtils.isEmpty(currentInfo.secret)) {
+                    if (!TextUtils.isEmpty(currentInfo.settings.getSecret())) {
                         url = "https://t.me/proxy?";
                         if (params.length() != 0) {
                             params.append("&");
@@ -513,7 +513,6 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
                             }
                         }
                         if (SharedConfig.currentProxy == null) {
-                            useProxyForCalls = false;
                             useProxySettings = false;
                         }
                         NotificationCenter.getGlobalInstance().removeObserver(ProxyListActivity.this, NotificationCenter.proxySettingsChanged);
@@ -523,7 +522,6 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
                         if (listAdapter != null) {
                             if (SharedConfig.currentProxy == null) {
                                 listAdapter.notifyItemChanged(useProxyRow, ListAdapter.PAYLOAD_CHECKED_CHANGED);
-                                listAdapter.notifyItemChanged(callsRow, ListAdapter.PAYLOAD_CHECKED_CHANGED);
                             }
                             listAdapter.clearSelected();
                         }
@@ -815,23 +813,6 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
         }
         proxyAddRow = rowCount++;
         proxyShadowRow = rowCount++;
-        if (SharedConfig.currentProxy == null || SharedConfig.currentProxy.secret.isEmpty()) {
-            boolean change = callsRow == -1;
-            callsRow = rowCount++;
-            callsDetailRow = rowCount++;
-            if (!notify && change) {
-                listAdapter.notifyItemChanged(proxyShadowRow);
-                listAdapter.notifyItemRangeInserted(proxyShadowRow + 1, 2);
-            }
-        } else {
-            boolean change = callsRow != -1;
-            callsRow = -1;
-            callsDetailRow = -1;
-            if (!notify && change) {
-                listAdapter.notifyItemChanged(proxyShadowRow);
-                listAdapter.notifyItemRangeRemoved(proxyShadowRow + 1, 2);
-            }
-        }
         newsList.clear();
         newsList.addAll(ConfigHelper.getNewsForProxy());
         if (!newsList.isEmpty()) {
@@ -1130,7 +1111,7 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
         @Override
         public boolean isEnabled(RecyclerView.ViewHolder holder) {
             int position = holder.getAdapterPosition();
-            return position == useProxyRow || position == rotationRow || position == callsRow || position == proxyAddRow || position == deleteAllRow || position >= proxyStartRow && position < proxyEndRow || position >= newsStartRow && position < newsEndRow;
+            return position == useProxyRow || position == rotationRow || position == proxyAddRow || position == deleteAllRow || position >= proxyStartRow && position < proxyEndRow || position >= newsStartRow && position < newsEndRow;
         }
 
         @Override
