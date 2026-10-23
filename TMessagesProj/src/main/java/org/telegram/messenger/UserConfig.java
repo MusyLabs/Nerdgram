@@ -28,6 +28,7 @@ public class UserConfig extends BaseController {
     public static int selectedAccount;
     public final static int MAX_ACCOUNT_DEFAULT_COUNT = 8;
     public final static int MAX_ACCOUNT_COUNT = BuildConfig.MAX_ACCOUNT_COUNT;
+    public final static int MAX_ACCOUNT_PREMIUM_COUNT = 10;
 
     private final Object sync = new Object();
     private volatile boolean configLoaded;
@@ -136,6 +137,27 @@ public class UserConfig extends BaseController {
     public static int getMaxAccountCount() {
         return BuildConfig.MAX_ACCOUNT_COUNT;
     }
+
+    public static int requestAccountSlot() {
+        int availableAccount = -1;
+        for (int a = 0; a < MAX_ACCOUNT_COUNT; a++) {
+            if (!getInstance(a).isClientActivated()) {
+                availableAccount = a;
+                break;
+            }
+        }
+        if (availableAccount < 0) {
+            return -1;
+        }
+        if (getActivatedAccountsCount() < getMaxAccountCount()) {
+            return availableAccount;
+        }
+        if (tw.nekomimi.nekogram.helpers.remote.ExtendedHelper.getInstance().hasExtended()) {
+            return availableAccount;
+        }
+        return -1;
+    }
+
 
     public int getNewMessageId() {
         int id;
