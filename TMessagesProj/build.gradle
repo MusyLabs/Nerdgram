@@ -11,19 +11,6 @@ plugins {
     // compiler plugin (see root build.gradle for versions).
     id 'org.jetbrains.kotlin.plugin.serialization'
 }
-
-// Nerdgram: AGP 9's built-in Kotlin forbids org.jetbrains.kotlin.kapt
-// ("not compatible with built-in Kotlin support"). Its replacement is AGP's
-// own com.android.legacy-kapt (per developer.android.com/build/migrate-to-built-in-kotlin;
-// also what ObjectBox 6.0.0-beta2+ applies itself on AGP 9). It is bundled
-// with AGP and has no portal marker, so it must be applied imperatively from
-// the classpath, not via the plugins DSL. io.objectbox is applied imperatively
-// right after, guaranteeing the kapt configuration exists before the ObjectBox
-// plugin wires objectbox-processor. Without this MyObjectBox / TransItem_ are
-// never generated before kotlinc -> unresolved references in Kotlin code.
-apply plugin: 'com.android.legacy-kapt'
-apply plugin: 'io.objectbox'
-
 tlReaders {
     schemaDir = file("$rootDir/TMessagesProj_AppTests/tlscheme")
     tlrpcFile = file("$projectDir/src/main/java/org/telegram/tgnet/TLRPC.java")
@@ -376,8 +363,10 @@ dependencies {
     // add for copy webm and tgs to gif
     implementation "com.airbnb.android:lottie:6.4.1"
 
-    // Nerdgram: explicit objectbox processor on kapt (the io.objectbox plugin
-    // should wire this itself once legacy-kapt is applied; declared explicitly
-    // so codegen does not silently depend on the plugin's detection logic)
-    kapt "io.objectbox:objectbox-processor:5.4.2"
+    // Nerdgram: ObjectBox entities live in the :objectbox-entities module
+    // (pure java-library; plain javac annotation processing, no kapt needed
+    // under AGP 9). objectbox-java is needed directly (Box/BoxStore in
+    // ObjectBox.kt); the entities module exposes the generated MyObjectBox.
+    implementation project(":objectbox-entities")
+    implementation "io.objectbox:objectbox-java:5.4.2"
 }

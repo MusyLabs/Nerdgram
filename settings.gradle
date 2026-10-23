@@ -28,6 +28,7 @@ dependencyResolutionManagement {
 rootProject.name = "Nekogram"
 include ':TMessagesProj'
 include ':openpgp-api'
+include ':objectbox-entities'
 include ':TMessagesProj_App'
 //include ':TMessagesProj_AppHuawei'
 //include ':TMessagesProj_AppHockeyApp'
