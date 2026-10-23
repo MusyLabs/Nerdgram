@@ -7,6 +7,8 @@ import org.telegram.messenger.BuildConfig;
 import org.telegram.messenger.FileLog;
 import org.telegram.tgnet.TLRPC;
 
+import org.json.JSONObject;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -134,7 +136,7 @@ public class ConfigHelper extends BaseRemoteHelper {
                 return null;
             }
             try {
-                config = GSON.fromJson(json, Config.class);
+                config = GSON.fromJson(json.toString(), Config.class);
             } catch (Throwable t) {
                 FileLog.e(t);
             }
@@ -143,28 +145,26 @@ public class ConfigHelper extends BaseRemoteHelper {
     }
 
     @Override
-    public void onLoadSuccess(String result) {
-        super.onLoadSuccess(result);
+    protected void onLoadSuccess(ArrayList<JSONObject> responses, Delegate delegate) {
+        super.onLoadSuccess(responses, delegate);
         try {
-            config = GSON.fromJson(result, Config.class);
+            var json = responses.size() > 0 ? responses.get(0) : null;
+            if (json != null) {
+                config = GSON.fromJson(json.toString(), Config.class);
+            }
         } catch (Throwable t) {
             FileLog.e(t);
         }
     }
 
     @Override
+    protected String getTag() {
+        return "config";
+    }
+
+    @Override
     protected void onError(String text, Delegate delegate) {
         FileLog.e("ConfigHelper error = " + text);
-    }
-
-    @Override
-    protected String getRequestMethod() {
-        return NEWS_METHOD;
-    }
-
-    @Override
-    protected String getRequestParams() {
-        return "";
     }
 
     public static class News {
