@@ -13,7 +13,7 @@ plugins {
     // plugin is applied by AGP itself and the ObjectBox plugin no longer detects
     // it, so its automatic 'Applied kotlin-kapt' never fires and MyObjectBox /
     // TransItem_ are never generated -> unresolved references in Kotlin code.
-    id 'org.jetbrains.kotlin.kapt' version '2.2.0'
+    id 'org.jetbrains.kotlin.kapt'
     id 'io.objectbox'
     id 'org.jetbrains.kotlin.plugin.serialization'
 }
