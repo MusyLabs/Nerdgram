@@ -45,6 +45,7 @@ import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.InsetDrawable;
+import android.graphics.drawable.NinePatchDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.graphics.drawable.ShapeDrawable;
 import android.graphics.drawable.StateListDrawable;
@@ -64,9 +65,11 @@ import android.util.Base64;
 import android.util.Log;
 import android.util.LongSparseArray;
 import android.util.SparseArray;
+import android.util.SparseBooleanArray;
 import android.util.SparseIntArray;
 import android.util.StateSet;
 import android.view.View;
+import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -94,6 +97,7 @@ import org.telegram.messenger.SharedConfig;
 import org.telegram.messenger.SvgHelper;
 import org.telegram.messenger.UserConfig;
 import org.telegram.messenger.Utilities;
+import org.telegram.messenger.support.SparseLongArray;
 import org.telegram.messenger.time.SunDate;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.SerializedData;
@@ -108,6 +112,7 @@ import org.telegram.ui.Components.AudioVisualizerDrawable;
 import org.telegram.ui.Components.BackgroundGradientDrawable;
 import org.telegram.ui.Components.Bulletin;
 import org.telegram.ui.Components.BulletinFactory;
+import org.telegram.ui.Components.ChatThemeBottomSheet;
 import org.telegram.ui.Components.ChoosingStickerStatusDrawable;
 import org.telegram.ui.Components.CombinedDrawable;
 import org.telegram.ui.Components.FragmentContextViewWavesDrawable;
@@ -147,6 +152,8 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.CountDownLatch;
 
+import tw.nekomimi.nekogram.NekoConfig;
+import org.telegram.messenger.VazirmatnHelper;
 import tw.nekomimi.nekogram.helpers.MonetHelper;
 
 public class Theme {
@@ -206,7 +213,7 @@ public class Theme {
                 return;
             }
             ArrayList<ThemeAccent> accentsToLoad = null;
-            for (int b = 0; b < 6; b++) {
+            for (int b = 0; b < 5; b++) {
                 String key;
                 switch (b) {
                     case 0:
@@ -222,11 +229,8 @@ public class Theme {
                         key = "Day";
                         break;
                     case 4:
-                        key = "Night";
-                        break;
-                    case 5:
                     default:
-                        key = "AMOLED";
+                        key = "Night";
                         break;
                 }
                 ThemeInfo info = themesDict.get(key);
@@ -448,9 +452,7 @@ public class Theme {
                     dst.compress(Bitmap.CompressFormat.JPEG, 87, stream);
                 } else {
                     FileOutputStream stream = new FileOutputStream(toFile);
-                    Bitmap bitmap = patternBitmap.copy(Bitmap.Config.ARGB_8888, true);
-                    bitmap.compress(Bitmap.CompressFormat.PNG, 87, stream);
-                    bitmap.recycle();
+                    patternBitmap.compress(Bitmap.CompressFormat.PNG, 87, stream);
                     stream.close();
                 }
             } catch (Throwable e) {
@@ -1662,7 +1664,7 @@ public class Theme {
             } else if ("Blue".equals(name) || "Arctic Blue".equals(name) || "Day".equals(name) || "Monet Light".equals(name)) {
                 isDark = LIGHT;
             }
-            if (isDark == UNKNOWN) {
+            if (isDark == UNKNOWN && pathToFile != null) {
                 String[] wallpaperLink = new String[1];
                 SparseIntArray colors = getThemeFileValues(new File(pathToFile), null, wallpaperLink);
                 checkIsDark(colors, this);
@@ -1671,7 +1673,7 @@ public class Theme {
         }
 
         public boolean isLight() {
-            return pathToFile == null && !isDark();
+            return !isDark();
         }
 
         public String getKey() {
@@ -2155,6 +2157,10 @@ public class Theme {
             return Theme.isCurrentThemeDark();
         }
 
+        default boolean isMonet() {
+            return Theme.isCurrentThemeMonet();
+        }
+
         default void applyServiceShaderMatrix(int w, int h, float translationX, float translationY) {
             Theme.applyServiceShaderMatrix(w, h, translationX, translationY);
         }
@@ -2206,7 +2212,7 @@ public class Theme {
         }
     };
 
-    public static int DEFALT_THEME_ACCENT_ID = 99;
+    public static int DEFALT_THEME_ACCENT_ID = 0;
     public static int selectedAutoNightType = AUTO_NIGHT_TYPE_NONE;
     public static boolean autoNightScheduleByLocation;
     public static float autoNightBrighnessThreshold = 0.25f;
@@ -2223,11 +2229,13 @@ public class Theme {
 
     private static int loadingCurrentTheme;
     private static int lastLoadingCurrentThemeTime;
-    private static boolean[] loadingRemoteThemes = new boolean[UserConfig.MAX_ACCOUNT_COUNT];
-    private static int[] lastLoadingThemesTime = new int[UserConfig.MAX_ACCOUNT_COUNT];
-    private static long[] remoteThemesHash = new long[UserConfig.MAX_ACCOUNT_COUNT];
+    private static SparseBooleanArray loadingRemoteThemes = new SparseBooleanArray();
+    private static SparseIntArray lastLoadingThemesTime = new SparseIntArray();
+    private static SparseLongArray remoteThemesHash = new SparseLongArray();
 
     public static ArrayList<ThemeInfo> themes;
+    public static final ArrayList<ChatThemeBottomSheet.ChatThemeItem> defaultEmojiThemes = new ArrayList<>();
+    private static boolean tryToFixMissingEmojiThemes = false;
     private static ArrayList<ThemeInfo> otherThemes;
     private static HashMap<String, ThemeInfo> themesDict;
     private static ThemeInfo currentTheme;
@@ -2355,8 +2363,10 @@ public class Theme {
 
     public static TextPaint profile_aboutTextPaint;
     public static Drawable profile_verifiedDrawable;
-    public static Drawable profile_verifiedCheckDrawable;
     public static Drawable profile_verifiedCatDrawable;
+    public static Drawable chat_arrowDrawable;
+    public static Drawable chat_blockDrawable;
+    public static Drawable profile_verifiedCheckDrawable;
 
     public static Paint chat_docBackPaint;
     public static Paint chat_deleteProgressPaint;
@@ -2516,9 +2526,8 @@ public class Theme {
     public static Drawable[] chat_pollCrossDrawable = new Drawable[2];
     public static Drawable[] chat_pollHintDrawable = new Drawable[2];
     public static Drawable[] chat_psaHelpDrawable = new Drawable[2];
-    public static Drawable chat_arrowDrawable;
+
     public static Drawable chat_editDrawable;
-    public static Drawable chat_blockDrawable;
 
     public static Drawable chat_timeHintSentDrawable;
     public static Drawable chat_timeHintForwardDrawable;
@@ -2552,6 +2561,7 @@ public class Theme {
     public static final int key_dialogTextBlack = colorsCount++;
     public static final int key_dialogTextLink = colorsCount++;
     public static final int key_dialogLinkSelection = colorsCount++;
+    public static final int key_dialogTextRed = colorsCount++;
     public static final int key_dialogTextBlue = colorsCount++;
     public static final int key_dialogTextBlue2 = colorsCount++;
     public static final int key_dialogTextBlue4 = colorsCount++;
@@ -2576,6 +2586,7 @@ public class Theme {
     public static final int key_dialogButton = colorsCount++;
     public static final int key_dialogButtonSelector = colorsCount++;
     public static final int key_dialogIcon = colorsCount++;
+    public static final int key_dialogRedIcon = colorsCount++;
     public static final int key_dialogGrayLine = colorsCount++;
     public static final int key_dialogTopBackground = colorsCount++;
     public static final int key_dialog_inlineProgressBackground = colorsCount++;
@@ -2617,6 +2628,8 @@ public class Theme {
     public static final int key_windowBackgroundWhiteBlueIcon = colorsCount++;
     public static final int key_windowBackgroundWhiteGreenText = colorsCount++;
     public static final int key_windowBackgroundWhiteGreenText2 = colorsCount++;
+    public static final int key_windowBackgroundWhiteRedText3 = colorsCount++;
+    public static final int key_windowBackgroundWhiteRedText4 = colorsCount++;
     public static final int key_windowBackgroundWhiteGrayText = colorsCount++;
     public static final int key_windowBackgroundWhiteGrayText2 = colorsCount++;
     public static final int key_windowBackgroundWhiteGrayText3 = colorsCount++;
@@ -3939,6 +3952,16 @@ public class Theme {
         themesDict.put("Blue", themeInfo);
 
         themeInfo = new ThemeInfo();
+        themeInfo.name = "NekoX";
+        themeInfo.assetName = "indigo.attheme";
+        themeInfo.previewBackgroundColor = -657931;
+        themeInfo.previewInColor = Color.parseColor("#c0ffffff");
+        themeInfo.previewOutColor = Color.parseColor("#3f51b5");
+        themeInfo.sortIndex = 0;
+        themes.add(themeInfo);
+        themesDict.put("NekoX", themeInfo);
+
+        themeInfo = new ThemeInfo();
         themeInfo.name = "Dark Blue";
         themeInfo.assetName = "darkblue.attheme";
         themeInfo.previewBackgroundColor = 0xff5f6e82;
@@ -4094,9 +4117,9 @@ public class Theme {
         int remoteVersion = themeConfig.getInt("remote_version", 0);
         int appRemoteThemesVersion = 1;
         if (remoteVersion == appRemoteThemesVersion) {
-            for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
-                remoteThemesHash[a] = themeConfig.getLong("2remoteThemesHash" + (a != 0 ? a : ""), 0);
-                lastLoadingThemesTime[a] = themeConfig.getInt("lastLoadingThemesTime" + (a != 0 ? a : ""), 0);
+            for (int a : SharedConfig.activeAccounts) {
+                remoteThemesHash.put(a, themeConfig.getLong("2remoteThemesHash" + (a != 0 ? a : ""), 0));
+                lastLoadingThemesTime.put(a, themeConfig.getInt("lastLoadingThemesTime" + (a != 0 ? a : ""), 0));
             }
         }
         themeConfig.edit().putInt("remote_version", appRemoteThemesVersion).apply();
@@ -4137,7 +4160,7 @@ public class Theme {
         ThemeInfo applyingTheme = null;
         SharedPreferences preferences = MessagesController.getGlobalMainSettings();
         try {
-            final ThemeInfo themeDarkBlue = themesDict.get("Dark Blue");
+            final ThemeInfo themeDarkBlue = themesDict.get("Night");
 
             String theme = preferences.getString("theme", null);
             if ("Default".equals(theme)) {
@@ -4321,8 +4344,6 @@ public class Theme {
                     if (accent != null) {
                         info.overrideWallpaper = accent.overrideWallpaper;
                     }
-                } else if (info.isMonet()) {
-                    info.loadWallpapers(themeConfig);
                 }
             }
             if (oldEditor != null) {
@@ -4388,7 +4409,7 @@ public class Theme {
                     currentNightTheme.setOverrideWallpaper(overrideWallpaper);
                 }
             }
-            preferences.edit().remove("overrideThemeWallpaper").remove("selectedBackground2").commit();
+            preferences.edit().remove("overrideThemeWallpaper").remove("selectedBackground2").apply();
         }
 
         int switchToTheme = needSwitchToTheme();
@@ -4483,15 +4504,52 @@ public class Theme {
         }
     }
 
+    public static Drawable createEmojiIconSelectorDrawableWithPressedResources(Context context, int resource, int pressedResource, int defaultColor, int pressedColor) {
+        Resources resources = context.getResources();
+        Drawable defaultDrawable = resources.getDrawable(resource).mutate();
+        if (defaultColor != 0) {
+            defaultDrawable.setColorFilter(new PorterDuffColorFilter(defaultColor, PorterDuff.Mode.SRC_IN));
+        }
+        Drawable pressedDrawable = resources.getDrawable(pressedResource).mutate();
+        if (pressedColor != 0) {
+            pressedDrawable.setColorFilter(new PorterDuffColorFilter(pressedColor, PorterDuff.Mode.SRC_IN));
+        }
+        StateListDrawable stateListDrawable = new StateListDrawable() {
+            @Override
+            public boolean selectDrawable(int index) {
+                if (Build.VERSION.SDK_INT < 21) {
+                    Drawable drawable = Theme.getStateDrawable(this, index);
+                    ColorFilter colorFilter = null;
+                    if (drawable instanceof BitmapDrawable) {
+                        colorFilter = ((BitmapDrawable) drawable).getPaint().getColorFilter();
+                    } else if (drawable instanceof NinePatchDrawable) {
+                        colorFilter = ((NinePatchDrawable) drawable).getPaint().getColorFilter();
+                    }
+                    boolean result = super.selectDrawable(index);
+                    if (colorFilter != null) {
+                        drawable.setColorFilter(colorFilter);
+                    }
+                    return result;
+                }
+                return super.selectDrawable(index);
+            }
+        };
+        stateListDrawable.setEnterFadeDuration(1);
+        stateListDrawable.setExitFadeDuration(200);
+        stateListDrawable.addState(new int[]{android.R.attr.state_selected}, pressedDrawable);
+        stateListDrawable.addState(new int[]{}, defaultDrawable);
+        return stateListDrawable;
+    }
+
     public static Drawable createEmojiIconSelectorDrawable(Context context, int resource, int defaultColor, int pressedColor) {
         Resources resources = context.getResources();
         Drawable defaultDrawable = resources.getDrawable(resource).mutate();
         if (defaultColor != 0) {
-            defaultDrawable.setColorFilter(new PorterDuffColorFilter(defaultColor, PorterDuff.Mode.MULTIPLY));
+            defaultDrawable.setColorFilter(new PorterDuffColorFilter(defaultColor, PorterDuff.Mode.SRC_IN));
         }
         Drawable pressedDrawable = resources.getDrawable(resource).mutate();
         if (pressedColor != 0) {
-            pressedDrawable.setColorFilter(new PorterDuffColorFilter(pressedColor, PorterDuff.Mode.MULTIPLY));
+            pressedDrawable.setColorFilter(new PorterDuffColorFilter(pressedColor, PorterDuff.Mode.SRC_IN));
         }
         StateListDrawable stateListDrawable = new StateListDrawable() {
             @Override
@@ -4513,9 +4571,9 @@ public class Theme {
     public static Drawable createEditTextDrawable(Context context, int color, int colorActivated) {
         Resources resources = context.getResources();
         Drawable defaultDrawable = resources.getDrawable(R.drawable.search_dark).mutate();
-        defaultDrawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.MULTIPLY));
+        defaultDrawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
         Drawable pressedDrawable = resources.getDrawable(R.drawable.search_dark_activated).mutate();
-        pressedDrawable.setColorFilter(new PorterDuffColorFilter(colorActivated, PorterDuff.Mode.MULTIPLY));
+        pressedDrawable.setColorFilter(new PorterDuffColorFilter(colorActivated, PorterDuff.Mode.SRC_IN));
         StateListDrawable stateListDrawable = new StateListDrawable() {
             @Override
             public boolean selectDrawable(int index) {
@@ -4566,7 +4624,7 @@ public class Theme {
                 canStartHolidayAnimation = false;
             }
             if (dialogs_holidayDrawable == null) {
-                if (monthOfYear == 11 && dayOfMonth >= (BuildVars.DEBUG_PRIVATE_VERSION ? 29 : 31) && dayOfMonth <= 31 || monthOfYear == 0 && dayOfMonth == 1) {
+                if (getEventType() == 0 || NekoConfig.newYear.Bool()) {
                     dialogs_holidayDrawable = ApplicationLoader.applicationContext.getResources().getDrawable(R.drawable.newyear);
                     dialogs_holidayDrawableOffsetX = -dp(3);
                     dialogs_holidayDrawableOffsetY = -dp(-7);
@@ -4588,11 +4646,11 @@ public class Theme {
         Resources resources = context.getResources();
         Drawable defaultDrawable = resources.getDrawable(resource).mutate();
         if (defaultColor != 0) {
-            defaultDrawable.setColorFilter(new PorterDuffColorFilter(defaultColor, PorterDuff.Mode.MULTIPLY));
+            defaultDrawable.setColorFilter(new PorterDuffColorFilter(defaultColor, PorterDuff.Mode.SRC_IN));
         }
         Drawable pressedDrawable = resources.getDrawable(resource).mutate();
         if (pressedColor != 0) {
-            pressedDrawable.setColorFilter(new PorterDuffColorFilter(pressedColor, PorterDuff.Mode.MULTIPLY));
+            pressedDrawable.setColorFilter(new PorterDuffColorFilter(pressedColor, PorterDuff.Mode.SRC_IN));
         }
         StateListDrawable stateListDrawable = new StateListDrawable() {
             @Override
@@ -4731,7 +4789,7 @@ public class Theme {
         if (drawable instanceof ColorDrawable) {
             ((ColorDrawable) drawable).setColor(color);
         } else {
-            drawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.MULTIPLY));
+            drawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
         }
     }
 
@@ -6165,7 +6223,7 @@ public class Theme {
         applyProfileTheme();
         applyChatTheme(false, bg);
         boolean checkNavigationBarColor = !hasPreviousTheme;
-        AndroidUtilities.runOnUIThread(() -> NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.didSetNewTheme, false, checkNavigationBarColor, true));
+        AndroidUtilities.runOnUIThread(() -> NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.didSetNewTheme, false, checkNavigationBarColor));
     }
 
     public static boolean hasHue(int color) {
@@ -6427,13 +6485,13 @@ public class Theme {
             }
             editor.putString("themes2", array.toString());
         }
-        for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
-            editor.putLong("2remoteThemesHash" + (a != 0 ? a : ""), remoteThemesHash[a]);
-            editor.putInt("lastLoadingThemesTime" + (a != 0 ? a : ""), lastLoadingThemesTime[a]);
+        for (int a : SharedConfig.activeAccounts) {
+            editor.putLong("2remoteThemesHash" + (a != 0 ? a : ""), remoteThemesHash.get(a, 0));
+            editor.putInt("lastLoadingThemesTime" + (a != 0 ? a : ""), lastLoadingThemesTime.get(a, 0));
         }
 
         editor.putInt("lastLoadingCurrentThemeTime", lastLoadingCurrentThemeTime);
-        editor.commit();
+        editor.apply();
 
         if (full) {
             for (int b = 0; b < 5; b++) {
@@ -6506,6 +6564,25 @@ public class Theme {
 
     public static boolean isCurrentThemeDark() {
         return currentTheme.isDark();
+    }
+
+    public static boolean isCurrentThemeMonet() {
+        return currentTheme.isMonet();
+    }
+
+    public static boolean isCurrentThemeMonet(ResourcesProvider resourcesProvider) {
+        return resourcesProvider != null ? resourcesProvider.isMonet() : isCurrentThemeMonet();
+    }
+
+    public static void applyThemeMonetColor(ImageView view, ResourcesProvider resourcesProvider, boolean white) {
+        if (view == null) {
+            return;
+        }
+        if (Theme.isCurrentThemeMonet(resourcesProvider)) {
+            view.setColorFilter(new PorterDuffColorFilter(Theme.getColor(Theme.key_chats_actionIcon, resourcesProvider), PorterDuff.Mode.SRC_IN));
+        } else if (white) {
+            view.setColorFilter(new PorterDuffColorFilter(Color.WHITE, PorterDuff.Mode.SRC_IN));
+        }
     }
 
     public static ThemeInfo getActiveTheme() {
@@ -6749,7 +6826,7 @@ public class Theme {
             currentThemeDeleted = true;
         }
         if (themeInfo == currentNightTheme) {
-            currentNightTheme = themesDict.get("Dark Blue");
+            currentNightTheme = themesDict.get("Night");
         }
 
         themeInfo.removeObservers();
@@ -7018,24 +7095,24 @@ public class Theme {
     }
 
     public static void loadRemoteThemes(final int currentAccount, boolean force) {
-        if (loadingRemoteThemes[currentAccount] || !force && Math.abs(System.currentTimeMillis() / 1000 - lastLoadingThemesTime[currentAccount]) < 60 * 60 || !UserConfig.getInstance(currentAccount).isClientActivated()) {
+        if (loadingRemoteThemes.get(currentAccount) || !force && Math.abs(System.currentTimeMillis() / 1000 - lastLoadingThemesTime.get(currentAccount)) < 60 * 60 || !UserConfig.getInstance(currentAccount).isClientActivated()) {
             return;
         }
-        loadingRemoteThemes[currentAccount] = true;
+        loadingRemoteThemes.put(currentAccount, true);
         TL_account.getThemes req = new TL_account.getThemes();
         req.format = "android";
         if (!MediaDataController.getInstance(currentAccount).defaultEmojiThemes.isEmpty()) {
-            req.hash = remoteThemesHash[currentAccount];
+            req.hash = remoteThemesHash.get(currentAccount);
         }
         if (BuildVars.LOGS_ENABLED) {
             Log.i("theme", "loading remote themes, hash " + req.hash);
         }
         ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-            loadingRemoteThemes[currentAccount] = false;
+            loadingRemoteThemes.put(currentAccount, false);
             if (response instanceof TL_account.TL_themes) {
                 TL_account.TL_themes res = (TL_account.TL_themes) response;
-                remoteThemesHash[currentAccount] = res.hash;
-                lastLoadingThemesTime[currentAccount] = (int) (System.currentTimeMillis() / 1000);
+                remoteThemesHash.put(currentAccount, res.hash);
+                lastLoadingThemesTime.put(currentAccount, (int) (System.currentTimeMillis() / 1000));
                 ArrayList<TLRPC.TL_theme> emojiPreviewThemes = new ArrayList<>();
                 ArrayList<Object> oldServerThemes = new ArrayList<>();
                 for (int a = 0, N = themes.size(); a < N; a++) {
@@ -7135,7 +7212,7 @@ public class Theme {
                         if (currentDayTheme == info) {
                             currentDayTheme = defaultTheme;
                         } else if (currentNightTheme == info) {
-                            currentNightTheme = themesDict.get("Dark Blue");
+                            currentNightTheme = themesDict.get("Night");
                             isNightTheme = true;
                         }
                         if (currentTheme == info) {
@@ -7158,6 +7235,13 @@ public class Theme {
                     PatternsLoader.createLoader(true);
                 }
                 MediaDataController.getInstance(currentAccount).generateEmojiPreviewThemes(emojiPreviewThemes, currentAccount);
+            } else if (response instanceof TL_account.TL_themesNotModified) {
+                if (defaultEmojiThemes.isEmpty() && !tryToFixMissingEmojiThemes) {
+                    // Fix Missing Emoji Themes in v8.3.0-preview01?
+                    remoteThemesHash.put(currentAccount, 0);
+                    tryToFixMissingEmojiThemes = true;
+                    loadRemoteThemes(currentAccount, true);
+                }
             }
         }));
     }
@@ -7289,7 +7373,7 @@ public class Theme {
     }
 
     public static File getAssetFile(String assetName) {
-        File file = new File(ApplicationLoader.getFilesDirFixed(), assetName);
+        File file = new File(ApplicationLoader.getCacheDirFixed(), assetName);
         long size;
         try {
             InputStream stream = ApplicationLoader.applicationContext.getAssets().open(assetName);
@@ -8075,6 +8159,13 @@ public class Theme {
         synchronized (sync) {
             if (chat_msgTextPaint == null) {
                 chat_msgTextPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+                // Nerdgram: apply Vazirmatn-Regular to plain message text too (bold already maps via getTypeface)
+                if (NekoConfig.vazirmatnFont.Bool()) {
+                    Typeface vazirmatnRegular = VazirmatnHelper.getRegularTypeface();
+                    if (vazirmatnRegular != null) {
+                        chat_msgTextPaint.setTypeface(vazirmatnRegular);
+                    }
+                }
                 chat_msgGameTextPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
                 chat_msgTextPaintEmoji = new TextPaint[6];
                 chat_msgTextPaintOneEmoji = new TextPaint(Paint.ANTI_ALIAS_FLAG);
@@ -8326,9 +8417,8 @@ public class Theme {
                 chat_pollHintDrawable[a] = resources.getDrawable(R.drawable.msg_emoji_objects).mutate();
                 chat_psaHelpDrawable[a] = resources.getDrawable(R.drawable.msg_psa).mutate();
             }
-            chat_arrowDrawable = resources.getDrawable(R.drawable.search_arrow).mutate();
+
             chat_editDrawable = resources.getDrawable(R.drawable.edit_pencil).mutate();
-            chat_blockDrawable = resources.getDrawable(R.drawable.block_msg).mutate();
 
             chat_timeHintSentDrawable = resources.getDrawable(R.drawable.msg_check_s).mutate();
             chat_timeHintForwardDrawable = resources.getDrawable(R.drawable.mini_forwarded).mutate();
@@ -8946,8 +9036,10 @@ public class Theme {
             Resources resources = context.getResources();
 
             profile_verifiedDrawable = resources.getDrawable(R.drawable.verified_area).mutate();
+        profile_verifiedCatDrawable = resources.getDrawable(R.drawable.black_cat_18dp).mutate();
+        chat_arrowDrawable = resources.getDrawable(R.drawable.search_arrow).mutate();
+        chat_blockDrawable = resources.getDrawable(R.drawable.block_msg).mutate();
             profile_verifiedCheckDrawable = resources.getDrawable(R.drawable.verified_check).mutate();
-            profile_verifiedCatDrawable = resources.getDrawable(R.drawable.black_cat_18dp).mutate();
 
             applyProfileTheme();
         }
@@ -8963,13 +9055,13 @@ public class Theme {
         if (selected) {
             if (currentShareSelectedColorFilter == null || currentShareSelectedColorFilterColor != color) {
                 currentShareSelectedColorFilterColor = color;
-                currentShareSelectedColorFilter = new PorterDuffColorFilter(color, PorterDuff.Mode.MULTIPLY);
+                currentShareSelectedColorFilter = new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN);
             }
             return currentShareSelectedColorFilter;
         } else {
             if (currentShareColorFilter == null || currentShareColorFilterColor != color) {
                 currentShareColorFilterColor = color;
-                currentShareColorFilter = new PorterDuffColorFilter(color, PorterDuff.Mode.MULTIPLY);
+                currentShareColorFilter = new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN);
             }
             return currentShareColorFilter;
         }
@@ -9000,7 +9092,7 @@ public class Theme {
             return null;
         }
         Drawable drawable = context.getResources().getDrawable(resId).mutate();
-        drawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.MULTIPLY));
+        drawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
         return drawable;
     }
 
@@ -9216,7 +9308,7 @@ public class Theme {
         } else if (drawable instanceof ScamDrawable) {
             ((ScamDrawable) drawable).setColor(color);
         } else {
-            drawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.MULTIPLY));
+            drawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
         }
     }
 
@@ -9236,7 +9328,7 @@ public class Theme {
                 if (state instanceof ShapeDrawable) {
                     ((ShapeDrawable) state).getPaint().setColor(color);
                 } else {
-                    state.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.MULTIPLY));
+                    state.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
                 }
             } catch (Throwable ignore) {
 
@@ -9269,7 +9361,7 @@ public class Theme {
                         changed = ((ShapeDrawable) state).getPaint().getColor() != color || changed;
                         ((ShapeDrawable) state).getPaint().setColor(color);
                     } else {
-                        state.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.MULTIPLY));
+                        state.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
                     }
                     state = getStateDrawable(drawable, 1);
                 } else {
@@ -9279,7 +9371,7 @@ public class Theme {
                     changed = ((ShapeDrawable) state).getPaint().getColor() != color || changed;
                     ((ShapeDrawable) state).getPaint().setColor(color);
                 } else {
-                    state.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.MULTIPLY));
+                    state.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
                 }
             } catch (Throwable ignore) {
 
@@ -9298,7 +9390,7 @@ public class Theme {
                         changed = ((ShapeDrawable) drawable1).getPaint().getColor() != color || changed;
                         ((ShapeDrawable) drawable1).getPaint().setColor(color);
                     } else {
-                        drawable1.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.MULTIPLY));
+                        drawable1.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
                     }
                 }
             }
@@ -9518,7 +9610,6 @@ public class Theme {
                     settings.isCustomTheme = true;
                 } catch (Throwable e) {
                     FileLog.e(e);
-                    bitmapCreated = false;
                 }
             }
             if (bitmapCreated) {
