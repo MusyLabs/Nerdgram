@@ -43321,7 +43321,7 @@ public class ChatActivity extends BaseFragment implements
                     }
                     if (!handled) {
                         try {
-                            AndroidUtilities.openForView(message, getParentActivity());
+                            AndroidUtilities.openForView(message, getParentActivity(), themeDelegate, false);
                         } catch (Exception e) {
                             FileLog.e(e);
                             alertUserOpenError(message);
