@@ -300,7 +300,7 @@ public class Translator {
     }
 
     private static ITranslator getCurrentTranslator() {
-        return getTranslator(NekoConfig.translationProvider);
+        return getTranslator(PROVIDER_TELEGRAM);
     }
 
     private static ITranslator getTranslator(String type) {
@@ -473,7 +473,7 @@ public class Translator {
 
         @Override
         public TranslationResult call() throws Exception {
-            var key = CacheKey.of(query, tl, NekoConfig.translationProvider, NekoConfig.keepFormatting);
+            var key = CacheKey.of(query, tl, NekoConfig.translationProvider.Int(), NekoConfig.keepFormatting);
             var cached = cache.get(key);
             if (cached != null) {
                 return cached;

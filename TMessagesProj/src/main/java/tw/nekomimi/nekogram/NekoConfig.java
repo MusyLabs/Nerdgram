@@ -66,7 +66,9 @@ public class NekoConfig {
     public static final int TRANS_TYPE_NEKO = 0;
     public static final int TRANS_TYPE_TG = 1;
     public static final int TRANS_TYPE_EXTERNAL = 2;
+    public static final int TRANSCRIBE_AUTO = 0;
     public static final int TRANSCRIBE_PREMIUM = 1;
+    public static final int TRANSCRIBE_WORKERSAI = 2;
     public static ConfigItem tabletMode = addConfig("TabletMode", configTypeInt, 0);
     public static ConfigItem inappCamera = addConfig("DebugMenuEnableCamera", configTypeBool, true); // fake
     public static ConfigItem smoothKeyboard = addConfig("DebugMenuEnableSmoothKeyboard", configTypeBool, false);// fake
@@ -273,8 +275,6 @@ public class NekoConfig {
     public static int transType = TRANS_TYPE_NEKO;
     public static int transcribeProvider = TRANSCRIBE_PREMIUM;
     public static String translationTarget = "app";
-    public static String translationProvider = "google";
-    public static boolean keepFormatting = true;
     public static Set<String> restrictedLanguages;
     public static boolean tryToOpenAllLinksInIV = false;
     public static boolean unmuteVideosWithVolumeButtons = true;
@@ -661,8 +661,6 @@ public class NekoConfig {
         transType = preferences.getInt("transType", TRANS_TYPE_NEKO);
         transcribeProvider = preferences.getInt("transcribeProvider", TRANSCRIBE_PREMIUM);
         translationTarget = preferences.getString("translationTarget", "app");
-        translationProvider = preferences.getString("translationProvider2", "google");
-        keepFormatting = preferences.getBoolean("keepFormatting", true);
         restrictedLanguages = preferences.getStringSet("restrictedLanguages", null);
         tryToOpenAllLinksInIV = preferences.getBoolean("tryToOpenAllLinksInIV", false);
         unmuteVideosWithVolumeButtons = preferences.getBoolean("unmuteVideosWithVolumeButtons", true);
@@ -680,14 +678,23 @@ public class NekoConfig {
         preferences.edit().putString("translationTarget", value).apply();
     }
 
-    public static void setTranslationProvider(String value) {
-        translationProvider = value;
-        preferences.edit().putString("translationProvider2", value).apply();
-    }
-
     public static void setRestrictedLanguages(Set<String> value) {
         restrictedLanguages = value;
         preferences.edit().putStringSet("restrictedLanguages", value).apply();
+    }
+
+    public static void setCfAccountID(String value) {
+        cfAccountID = value;
+        preferences.edit().putString("cfAccountID", value).apply();
+    }
+
+    public static void setCfApiToken(String value) {
+        cfApiToken = value;
+        preferences.edit().putString("cfApiToken", value).apply();
+    }
+
+    public static void toggleUseSystemEmoji() {
+        useSystemEmoji.setConfigBool(!useSystemEmoji.Bool());
     }
 
     public static class DatacenterInfo {

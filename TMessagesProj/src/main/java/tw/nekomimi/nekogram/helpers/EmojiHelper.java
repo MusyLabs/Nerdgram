@@ -205,13 +205,13 @@ public class EmojiHelper {
     public void setEmojiPack(String pack, boolean manually) {
         emojiPack = pack;
         preferences.edit().putString("emoji_pack", pack).apply();
-        if (manually && NekoConfig.useSystemEmoji) {
+        if (manually && NekoConfig.useSystemEmoji.Bool()) {
             NekoConfig.toggleUseSystemEmoji();
         }
     }
 
     public Typeface getCurrentTypeface() {
-        if (NekoConfig.useSystemEmoji) {
+        if (NekoConfig.useSystemEmoji.Bool()) {
             return getSystemEmojiTypeface();
         } else {
             return getSelectedTypeface();
@@ -245,7 +245,7 @@ public class EmojiHelper {
     }
 
     public String getSelectedPackName() {
-        if (NekoConfig.useSystemEmoji) return "System";
+        if (NekoConfig.useSystemEmoji.Bool()) return "System";
         return emojiPacksInfo
                 .stream()
                 .filter(emojiPackInfo -> Objects.equals(emojiPackInfo.packId, emojiPack))
