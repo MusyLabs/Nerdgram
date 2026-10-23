@@ -2363,6 +2363,7 @@ public class Theme {
 
     public static TextPaint profile_aboutTextPaint;
     public static Drawable profile_verifiedDrawable;
+    public static Drawable profile_verifiedCatDrawable;
     public static Drawable profile_verifiedCheckDrawable;
 
     public static Paint chat_docBackPaint;
@@ -4568,6 +4569,7 @@ public class Theme {
     public static Drawable createEditTextDrawable(Context context, int color, int colorActivated) {
         Resources resources = context.getResources();
         Drawable defaultDrawable = resources.getDrawable(R.drawable.search_dark).mutate();
+        profile_verifiedCatDrawable = resources.getDrawable(R.drawable.black_cat_18dp).mutate();
         defaultDrawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
         Drawable pressedDrawable = resources.getDrawable(R.drawable.search_dark_activated).mutate();
         pressedDrawable.setColorFilter(new PorterDuffColorFilter(colorActivated, PorterDuff.Mode.SRC_IN));

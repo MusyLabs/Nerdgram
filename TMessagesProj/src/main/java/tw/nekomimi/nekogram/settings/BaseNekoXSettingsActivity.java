@@ -323,7 +323,7 @@ public class BaseNekoXSettingsActivity extends BaseFragment {
 
         @Override
         public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
-            var partial = PARTIAL.equals(holder.getPayload());
+            var partial = false;
             var top = position > 0;
             var bottom = position < getItemCount() - 1;
             var type = holder.getItemViewType();
