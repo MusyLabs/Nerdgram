@@ -135,9 +135,7 @@ import java.util.regex.Pattern;
 
 import tw.nekomimi.nekogram.NekoConfig;
 import tw.nekomimi.nekogram.helpers.MessageFilterHelper;
-import tw.nekomimi.nekogram.helpers.MessageHelper;
 import tw.nekomimi.nekogram.helpers.WebpageHelper;
-import tw.nekomimi.nekogram.syntaxhighlight.SyntaxHighlight;
 import tw.nekomimi.nekogram.translator.Translator;
 import me.vkryl.core.BitwiseUtils;
 
