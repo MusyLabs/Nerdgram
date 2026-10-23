@@ -1375,6 +1375,7 @@ public class ChatActivity extends BaseFragment implements
 
     public final static int OPTION_COPY_PHOTO = 150;
     public final static int OPTION_COPY_PHOTO_AS_STICKER = 151;
+    public final static int OPTION_OPEN_IN = 83;
 
     private boolean isChannelBottomMuteView = false;
 
