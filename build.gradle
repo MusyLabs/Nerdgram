@@ -4,6 +4,13 @@ plugins {
     id 'androidx.baselineprofile' version '1.5.0' apply false
     id 'com.google.gms.google-services' version '4.5.0' apply false
     id 'io.sentry.android.gradle' version '6.23.0' apply false
+    // Nerdgram (restored, dropped in v13.0.2 rebase): ObjectBox Gradle plugin
+    // (main used objectbox-gradle-plugin 5.4.2 via buildscript classpath)
+    id 'io.objectbox' version '5.4.2' apply false
+    // Nerdgram (restored): Kotlin serialization compiler plugin. Version must
+    // match the Kotlin compiler AGP 9.4.1 applies (2.2.0); main used 2.1.0
+    // with its own kotlin-gradle-plugin 2.1.0.
+    id 'org.jetbrains.kotlin.plugin.serialization' version '2.2.0' apply false
 }
 
 subprojects {

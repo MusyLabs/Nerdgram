@@ -7,6 +7,10 @@ plugins {
     id 'org.telegram.build-plugin'
     id 'tw.nekomimi.nekogram.tl-readers'
     id 'idea'
+    // Nerdgram (restored, dropped in v13.0.2 rebase): ObjectBox entities +
+    // Kotlin serialization compiler plugin (see root build.gradle for versions)
+    id 'io.objectbox'
+    id 'org.jetbrains.kotlin.plugin.serialization'
 }
 
 tlReaders {
@@ -323,4 +327,35 @@ android {
     }
 
     namespace 'org.telegram.messenger'
+}
+
+// Nerdgram: own dependencies (second block; dropped in the v13.0.2 rebase).
+// browser/hiddenapibypass/truetypeparser already come from upstream's block above.
+dependencies {
+    implementation "androidx.viewpager:viewpager:1.0.0"
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0"
+    // map
+    implementation "org.maplibre.gl:android-sdk:11.13.5"
+
+    // ktor
+    implementation "io.ktor:ktor-client-core:3.3.0"
+    implementation "io.ktor:ktor-client-okhttp:3.3.0"
+    implementation "io.ktor:ktor-client-content-negotiation:3.3.0"
+    implementation "io.ktor:ktor-serialization-kotlinx-json-jvm:3.3.0"
+    implementation "io.ktor:ktor-client-logging:3.3.0"
+
+    implementation "cn.hutool:hutool-core:5.8.42"
+    implementation "cn.hutool:hutool-crypto:5.8.42"
+    implementation 'cn.hutool:hutool-http:5.8.42'
+    // openpgp
+    implementation project(":openpgp-api")
+
+    compileOnly fileTree("libs")
+
+    // add splash screen
+    implementation("androidx.core:core-splashscreen:1.2.0")
+    // add for up
+    implementation 'org.unifiedpush.android:connector:3.1.2'
+    // add for copy webm and tgs to gif
+    implementation "com.airbnb.android:lottie:6.4.1"
 }
