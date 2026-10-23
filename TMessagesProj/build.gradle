@@ -130,6 +130,11 @@ dependencies {
 def keystorePwd = null
 def alias = null
 def pwd = null
+def nagram_build_args = System.getenv("NAGRAM_BUILD_ARGS")
+def disableCMakeRelWithDebInfo = System.getenv("COMPILE_NATIVE") == null
+// Nerdgram: CI native jobs set NATIVE_TARGET to build a single ABI (see splits logic below).
+def nativeTarget = System.getenv("NATIVE_TARGET")
+if (nativeTarget == null) nativeTarget = ""
 
 Properties properties
 def base64 = System.getenv("LOCAL_PROPERTIES")
@@ -145,6 +150,7 @@ if (properties != null) {
     keystorePwd = properties.getProperty("KEYSTORE_PASS")
     alias = properties.getProperty("ALIAS_NAME")
     pwd = properties.getProperty("ALIAS_PASS")
+    nagram_build_args = properties.getProperty("NAGRAM_BUILD_ARGS", nagram_build_args)
 }
 
 keystorePwd = keystorePwd ?: System.getenv("KEYSTORE_PASS")
@@ -158,10 +164,33 @@ android {
         }
     }
 
+    // Nerdgram: package prebuilt .so files produced by CI native jobs (TMessagesProj/src/main/libs).
+    sourceSets {
+        debug {
+            jniLibs {
+                srcDir "src/main/libs"
+            }
+        }
+        release {
+            jniLibs {
+                srcDir "src/main/libs"
+            }
+        }
+    }
+
     defaultConfig {
         applicationId "ir.pouyatx.nerdgram"
         versionCode 1267
         versionName "13.0.2"
+        // Nerdgram: upstream v13.0.2 dropped the splits block; limit ABIs here instead.
+        // (main did this via splits.abi.include + NATIVE_TARGET).
+        ndk {
+            if (!nativeTarget.isBlank()) {
+                abiFilters nativeTarget
+            } else {
+                abiFilters 'armeabi-v7a', 'arm64-v8a'
+            }
+        }
         vectorDrawables.generatedDensities = ['mdpi', 'hdpi', 'xhdpi', 'xxhdpi']
 
         externalNativeBuild {
@@ -247,6 +276,33 @@ android {
             versionName "13.0.2"
             buildConfigField "int", "MAX_ACCOUNT_COUNT", "20"
             manifestPlaceholders = [appLabel: "Nerdgram Clone"]
+        }
+    }
+
+    // Nerdgram: keep Gradle from rebuilding native code in the wrong configuration.
+    // (native .so files come from CI native jobs; see bin/libs/native.sh which sets COMPILE_NATIVE=1)
+    tasks.configureEach { task ->
+        if (((task.name.endsWith("Ndk") || task.name.startsWith("generateJsonModel") || task.name.startsWith("externalNativeBuild"))) && !task.name.contains("Debug")) {
+            task.enabled = false
+        }
+        if (disableCMakeRelWithDebInfo && task.name.contains("CMakeRelWithDebInfo")) {
+            enabled = false
+        }
+    }
+
+    tasks.configureEach { task ->
+        if (task.name.contains("buildCMakeDebug") && nagram_build_args != null && nagram_build_args.contains("skip_buildCMakeDebug")) {
+            task.enabled = false
+        }
+    }
+
+    applicationVariants.configureEach { variant ->
+        variant.outputs.configureEach { output ->
+            String gramName = "Nerdgram"
+            String first = String.format("%s-v%s(%s)", gramName, versionName, versionCode)
+            String name = outputFileName.replace("TMessagesProj", first)
+            name = name.replace("-release", "")
+            outputFileName = name
         }
     }
 

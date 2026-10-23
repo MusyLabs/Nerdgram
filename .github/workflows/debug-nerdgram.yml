@@ -232,9 +232,9 @@ jobs:
         run: |
           export LOCAL_PROPERTIES="${{ secrets.NERDGRAM_LOCAL_PROPERTIES }}"
           ./gradlew TMessagesProj:assembleStandardDebug TMessagesProj:assembleCloneDebug --build-cache --no-configuration-cache
-          APK=$(find TMessagesProj/build/outputs/apk -name '*arm64-v8a*debug*.apk' | head -1)
-          APK=$(dirname $APK)
-          echo "APK=$APK" >> $GITHUB_ENV
+          # Nerdgram: with product flavors and no ABI splits, APKs land in
+          # TMessagesProj/build/outputs/apk/<flavor>/debug/ — upload the whole tree.
+          echo "APK=TMessagesProj/build/outputs/apk" >> $GITHUB_ENV
       - name: Upload Nerdgram-debug artifact
         uses: actions/upload-artifact@v4
         with:
