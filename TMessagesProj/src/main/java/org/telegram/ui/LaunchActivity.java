@@ -290,9 +290,9 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     public final static String EXTRA_FORCE_REQUEST = "force_request";
     public final static Pattern PREFIX_T_ME_PATTERN = Pattern.compile("^(?:http(?:s|)://|)([A-z0-9-]+?)\\.t\\.me");
 
-    private boolean isActive;
+    public static boolean isActive;
     private static int activeInstanceCount;
-    private boolean isResumed;
+    public static boolean isResumed;
     public static Runnable onResumeStaticCallback;
 
     public static boolean isActive() {
