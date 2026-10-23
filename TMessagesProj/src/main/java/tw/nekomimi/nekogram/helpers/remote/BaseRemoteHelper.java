@@ -181,4 +181,9 @@ public abstract class BaseRemoteHelper {
     public static String getTextFromInlineResult(TLRPC.BotInlineResult result) {
         return result.send_message != null ? result.send_message.message : result.description;
     }
+
+    protected static List<TLRPC.MessageEntity> parseBotAPIEntities(TLRPC.MessageEntity[] botEntities, boolean emojiOnly) {
+        // Stub: bot API entity conversion not ported in rebase
+        return new ArrayList<>();
+    }
 }
