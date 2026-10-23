@@ -1406,7 +1406,6 @@ public class ConnectionsManager extends BaseController {
                 String ip = addr.getHostAddress();
                 addresses.add(Pair.create(ip, ProxyUtil.isIpv6Address(ip)));
             }
-            }
 
             return new ResolvedDomain(addresses, SystemClock.elapsedRealtime());
 
