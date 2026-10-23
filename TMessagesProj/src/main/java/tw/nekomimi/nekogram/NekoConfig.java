@@ -64,6 +64,8 @@ public class NekoConfig {
     public static final int TABLET_DISABLE = 2;
     public static final int ID_TYPE_API = 1;
     public static final int TRANS_TYPE_NEKO = 0;
+    public static final int TRANS_TYPE_TG = 1;
+    public static final int TRANS_TYPE_EXTERNAL = 2;
     public static final int TRANSCRIBE_PREMIUM = 1;
     public static ConfigItem tabletMode = addConfig("TabletMode", configTypeInt, 0);
     public static ConfigItem inappCamera = addConfig("DebugMenuEnableCamera", configTypeBool, true); // fake
@@ -271,6 +273,9 @@ public class NekoConfig {
     public static int transType = TRANS_TYPE_NEKO;
     public static int transcribeProvider = TRANSCRIBE_PREMIUM;
     public static String translationTarget = "app";
+    public static String translationProvider = "google";
+    public static boolean keepFormatting = true;
+    public static Set<String> restrictedLanguages;
     public static boolean tryToOpenAllLinksInIV = false;
     public static boolean unmuteVideosWithVolumeButtons = true;
     public static int userMcc = 0;
@@ -656,10 +661,33 @@ public class NekoConfig {
         transType = preferences.getInt("transType", TRANS_TYPE_NEKO);
         transcribeProvider = preferences.getInt("transcribeProvider", TRANSCRIBE_PREMIUM);
         translationTarget = preferences.getString("translationTarget", "app");
+        translationProvider = preferences.getString("translationProvider2", "google");
+        keepFormatting = preferences.getBoolean("keepFormatting", true);
+        restrictedLanguages = preferences.getStringSet("restrictedLanguages", null);
         tryToOpenAllLinksInIV = preferences.getBoolean("tryToOpenAllLinksInIV", false);
         unmuteVideosWithVolumeButtons = preferences.getBoolean("unmuteVideosWithVolumeButtons", true);
         userMcc = preferences.getInt("userMcc", 0);
         voiceEnhancements = preferences.getBoolean("voiceEnhancements", false);
+    }
+
+    public static void setTransType(int value) {
+        transType = value;
+        preferences.edit().putInt("transType", value).apply();
+    }
+
+    public static void setTranslationTarget(String value) {
+        translationTarget = value;
+        preferences.edit().putString("translationTarget", value).apply();
+    }
+
+    public static void setTranslationProvider(String value) {
+        translationProvider = value;
+        preferences.edit().putString("translationProvider2", value).apply();
+    }
+
+    public static void setRestrictedLanguages(Set<String> value) {
+        restrictedLanguages = value;
+        preferences.edit().putStringSet("restrictedLanguages", value).apply();
     }
 
     public static class DatacenterInfo {

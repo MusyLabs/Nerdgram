@@ -161,8 +161,37 @@ public class UserHelper extends BaseController {
     }
 
         private void searchPeer(UserInfoBot botInfo, long id, String query, Consumer<ParsedPeer> callback) {
-        // TODO: InlineBotHelper not ported in rebase - stub
-        callback.accept(null);
+        getInlineBotHelper().query(botInfo, query, (results, error) -> {
+            if (results == null || results.isEmpty()) {
+                callback.accept(null);
+                return;
+            }
+            var result = results.get(0);
+            if (result.send_message == null || TextUtils.isEmpty(result.send_message.message)) {
+                callback.accept(null);
+                return;
+            }
+            var lines = result.send_message.message.split("\n");
+            if (lines.length < 3) {
+                callback.accept(null);
+                return;
+            }
+            var peer = botInfo.parsePeer(lines);
+            if (peer == null || peer.id != id) {
+                callback.accept(null);
+                return;
+            }
+            if (peer.username != null) {
+                resolvePeer(peer.username, resolved -> {
+                    if (!resolved) {
+                        peer.username = null;
+                    }
+                    callback.accept(peer);
+                });
+            } else {
+                callback.accept(peer);
+            }
+        });
     }
 
     private static class USInfoBot extends UserHelper.UserInfoBot {

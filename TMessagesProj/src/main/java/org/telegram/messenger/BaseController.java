@@ -1,8 +1,11 @@
 package org.telegram.messenger;
 
 import org.telegram.tgnet.ConnectionsManager;
-import tw.nekomimi.nekogram.helpers.UserHelper;
 import org.telegram.ui.Components.Paint.PersistColorPalette;
+
+import tw.nekomimi.nekogram.helpers.InlineBotHelper;
+import tw.nekomimi.nekogram.helpers.MessageHelper;
+import tw.nekomimi.nekogram.helpers.UserHelper;
 
 public class BaseController {
 
@@ -90,7 +93,15 @@ public class BaseController {
         return parentAccountInstance.getMemberRequestsController();
     }
 
+    protected final MessageHelper getMessageHelper() {
+        return parentAccountInstance.getMessageHelper();
+    }
+
     protected final UserHelper getUserHelper() {
         return parentAccountInstance.getUserHelper();
+    }
+
+    protected final InlineBotHelper getInlineBotHelper() {
+        return parentAccountInstance.getInlineBotHelper();
     }
 }

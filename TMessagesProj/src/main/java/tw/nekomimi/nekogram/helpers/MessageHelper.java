@@ -78,42 +78,552 @@ import java.util.concurrent.atomic.AtomicReference;
 
 import tw.nekomimi.nekogram.NekoConfig;
 
-
 public class MessageHelper extends BaseController {
+
+    private static final MessageHelper[] Instance = new MessageHelper[UserConfig.MAX_ACCOUNT_COUNT];
+    private static final CharsetDecoder utf8Decoder = StandardCharsets.UTF_8.newDecoder();
+    private static final SpannableStringBuilder[] spannedStrings = new SpannableStringBuilder[5];
+
     public MessageHelper(int num) {
         super(num);
     }
 
-    public static String getDCLocation(int dc) {
-        switch (dc) {
-            case 1:
-            case 3:
-                return "Miami";
-            case 2:
-            case 4:
-                return "Amsterdam";
-            case 5:
-                return "Singapore";
-            default:
-                return "Unknown";
+    private static String formatTime(int timestamp) {
+        return LocaleController.formatString(R.string.formatDateAtTime, LocaleController.getInstance().getFormatterYear().format(new Date(timestamp * 1000L)), LocaleController.getInstance().getFormatterDayWithSeconds().format(new Date(timestamp * 1000L)));
+    }
+
+    public static CharSequence getTimeHintText(MessageObject messageObject) {
+        var text = new SpannableStringBuilder();
+        if (spannedStrings[3] == null) {
+            spannedStrings[3] = new SpannableStringBuilder("\u200B");
+            spannedStrings[3].setSpan(new ColoredImageSpan(Theme.chat_timeHintSentDrawable), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        text.append(spannedStrings[3]);
+        text.append(' ');
+        text.append(formatTime(messageObject.messageOwner.date));
+        if (messageObject.messageOwner.edit_date != 0) {
+            text.append("\n");
+            if (spannedStrings[1] == null) {
+                spannedStrings[1] = new SpannableStringBuilder("\u200B");
+                spannedStrings[1].setSpan(new ColoredImageSpan(Theme.chat_editDrawable), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            }
+            text.append(spannedStrings[1]);
+            text.append(' ');
+            text.append(formatTime(messageObject.messageOwner.edit_date));
+        }
+        if (messageObject.messageOwner.fwd_from != null && messageObject.messageOwner.fwd_from.date != 0) {
+            text.append("\n");
+            if (spannedStrings[4] == null) {
+                spannedStrings[4] = new SpannableStringBuilder("\u200B");
+                var span = new ColoredImageSpan(Theme.chat_timeHintForwardDrawable);
+                span.setSize(AndroidUtilities.dp(12));
+                spannedStrings[4].setSpan(span, 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            }
+            text.append(spannedStrings[4]);
+            text.append(' ');
+            text.append(formatTime(messageObject.messageOwner.fwd_from.date));
+        }
+        return text;
+    }
+
+    public static CharSequence createBlockedString(MessageObject messageObject) {
+        if (spannedStrings[2] == null) {
+            spannedStrings[2] = new SpannableStringBuilder("\u200B");
+            spannedStrings[2].setSpan(new ColoredImageSpan(Theme.chat_blockDrawable), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        var spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder
+                .append(spannedStrings[2])
+                .append(' ')
+                .append(LocaleController.getInstance().getFormatterDay().format((long) (messageObject.messageOwner.date) * 1000));
+        return spannableStringBuilder;
+    }
+
+    public static CharSequence createEditedString(MessageObject messageObject) {
+        if (spannedStrings[1] == null) {
+            spannedStrings[1] = new SpannableStringBuilder("\u200B");
+            var span = new ColoredImageSpan(Theme.chat_editDrawable);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                span.setContentDescription(LocaleController.getString(R.string.EditedMessage));
+            }
+            spannedStrings[1].setSpan(span, 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        var spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder
+                .append(spannedStrings[1])
+                .append(' ')
+                .append(LocaleController.getInstance().getFormatterDay().format((long) (messageObject.messageOwner.date) * 1000));
+        return spannableStringBuilder;
+    }
+
+    public static CharSequence createTranslateString(MessageObject messageObject) {
+        var fromLanguage = messageObject.messageOwner.originalLanguage;
+        var toLanguage = messageObject.messageOwner.translatedToLanguage;
+        if ("und".equals(fromLanguage) || TextUtils.isEmpty(fromLanguage) || TextUtils.isEmpty(toLanguage)) {
+            return LocaleController.getString(R.string.Translated) + " " + LocaleController.getInstance().getFormatterDay().format((long) (messageObject.messageOwner.date) * 1000);
+        }
+        if (spannedStrings[0] == null) {
+            spannedStrings[0] = new SpannableStringBuilder("\u200B");
+            spannedStrings[0].setSpan(new ColoredImageSpan(Theme.chat_arrowDrawable), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        Locale from = Locale.forLanguageTag(fromLanguage);
+        Locale to = Locale.forLanguageTag(toLanguage);
+        var spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder
+                .append(!TextUtils.isEmpty(from.getScript()) ? HtmlCompat.fromHtml(from.getDisplayScript(), HtmlCompat.FROM_HTML_MODE_LEGACY) : from.getDisplayName())
+                .append(' ')
+                .append(spannedStrings[0])
+                .append(' ')
+                .append(!TextUtils.isEmpty(to.getScript()) ? HtmlCompat.fromHtml(to.getDisplayScript(), HtmlCompat.FROM_HTML_MODE_LEGACY) : to.getDisplayName())
+                .append(' ')
+                .append(LocaleController.getInstance().getFormatterDay().format((long) (messageObject.messageOwner.date) * 1000));
+        return spannableStringBuilder;
+    }
+
+    public static void addFileToClipboard(File file, Runnable callback) {
+        try {
+            var context = ApplicationLoader.applicationContext;
+            var clipboard = (ClipboardManager) context.getSystemService(Context.CLIPBOARD_SERVICE);
+            var uri = FileProvider.getUriForFile(context, ApplicationLoader.getApplicationId() + ".provider", file);
+            var clip = ClipData.newUri(context.getContentResolver(), "label", uri);
+            clipboard.setPrimaryClip(clip);
+            callback.run();
+        } catch (Exception e) {
+            FileLog.e(e);
         }
     }
 
-    public static String getDCName(int dc) {
-        switch (dc) {
-            case 1:
-                return "Pluto";
-            case 2:
-                return "Venus";
-            case 3:
-                return "Aurora";
-            case 4:
-                return "Vesta";
-            case 5:
-                return "Flora";
-            default:
-                return "Unknown";
+    public static String getTextOrBase64(byte[] data) {
+        try {
+            return utf8Decoder.decode(ByteBuffer.wrap(data)).toString();
+        } catch (CharacterCodingException e) {
+            return Base64.encodeToString(data, Base64.NO_PADDING | Base64.NO_WRAP);
         }
+    }
+
+    public void clearMessageFiles(MessageObject messageObject, Runnable done) {
+        Utilities.globalQueue.postRunnable(() -> {
+            try {
+                var files = getFilesToMessage(messageObject);
+                for (File file : files) {
+                    if (file.exists() && !file.delete()) {
+                        file.deleteOnExit();
+                    }
+                }
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+            messageObject.checkMediaExistance();
+            AndroidUtilities.runOnUIThread(done);
+        });
+    }
+
+    public ArrayList<File> getFilesToMessage(MessageObject messageObject) {
+        ArrayList<File> files = new ArrayList<>();
+        files.add(new File(messageObject.messageOwner.attachPath));
+        files.add(getFileLoader().getPathToMessage(messageObject.messageOwner));
+        var document = messageObject.getDocument();
+        if (document != null) {
+            files.add(getFileLoader().getPathToAttach(document, false));
+            files.add(getFileLoader().getPathToAttach(document, true));
+        }
+        var media = messageObject.messageOwner.media;
+        if (media != null && !media.alt_documents.isEmpty()) {
+            media.alt_documents.forEach(doc -> {
+                files.add(getFileLoader().getPathToAttach(doc, false));
+                files.add(getFileLoader().getPathToAttach(doc, true));
+            });
+        }
+        return files;
+    }
+
+    public void addMessageToClipboard(MessageObject selectedObject, Runnable callback) {
+        var path = getPathToMessage(selectedObject);
+        if (!TextUtils.isEmpty(path)) {
+            addFileToClipboard(new File(path), callback);
+        }
+    }
+
+    private MessageObject getTargetMessageObjectFromGroup(MessageObject.GroupedMessages selectedObjectGroup) {
+        MessageObject messageObject = null;
+        for (MessageObject object : selectedObjectGroup.messages) {
+            if (!TextUtils.isEmpty(object.messageOwner.message)) {
+                if (messageObject != null) {
+                    messageObject = null;
+                    break;
+                } else {
+                    messageObject = object;
+                }
+            }
+        }
+        return messageObject;
+    }
+
+    public String getMessagePlainText(MessageObject messageObject) {
+        String message;
+        if (messageObject.isPoll()) {
+            TLRPC.Poll poll = ((TLRPC.TL_messageMediaPoll) messageObject.messageOwner.media).poll;
+            StringBuilder pollText = new StringBuilder(poll.question.text).append("\n");
+            for (TLRPC.PollAnswer answer : poll.answers) {
+                pollText.append("\n\uD83D\uDD18 ");
+                pollText.append(answer.text.text);
+            }
+            message = pollText.toString();
+        } else if (messageObject.isVoiceTranscriptionOpen()) {
+            message = messageObject.messageOwner.voiceTranscription;
+        } else {
+            message = messageObject.messageOwner.message;
+        }
+        return message;
+    }
+
+    public MessageObject getMessageForTranslate(MessageObject selectedObject, MessageObject.GroupedMessages selectedObjectGroup) {
+        MessageObject messageObject = null;
+        if (selectedObjectGroup != null && !selectedObjectGroup.isDocuments) {
+            messageObject = getTargetMessageObjectFromGroup(selectedObjectGroup);
+        } else if (selectedObject.isPoll()) {
+            messageObject = selectedObject;
+        } else if (selectedObject.isVoiceTranscriptionOpen() && !TextUtils.isEmpty(selectedObject.messageOwner.voiceTranscription) && !TranscribeButton.isTranscribing(selectedObject)) {
+            messageObject = selectedObject;
+        } else if (!selectedObject.isVoiceTranscriptionOpen() && !TextUtils.isEmpty(selectedObject.messageOwner.message) && !isLinkOrEmojiOnlyMessage(selectedObject)) {
+            messageObject = selectedObject;
+        } else if (selectedObject.type == MessageObject.TYPE_ARTICLE) {
+            messageObject = selectedObject;
+        }
+        if (messageObject != null && messageObject.isEphemeral()) {
+            return null;
+        }
+        if (messageObject != null && messageObject.translating) {
+            return null;
+        }
+        if (messageObject != null && messageObject.translated && !messageObject.manually) {
+            return null;
+        }
+        return messageObject;
+    }
+
+    public static boolean isLinkOrEmojiOnlyMessage(MessageObject messageObject) {
+        return messageObject.getEmojiOnlyCount() > 0 || isLinkOnlyMessage(messageObject.messageOwner.message, messageObject.messageOwner.entities);
+    }
+
+    public static boolean isLinkOnlyMessage(String message, ArrayList<TLRPC.MessageEntity> entities) {
+        if (message == null) {
+            return false;
+        }
+        if (entities != null) {
+            for (TLRPC.MessageEntity entity : entities) {
+                if (entity instanceof TLRPC.TL_messageEntityBotCommand ||
+                        entity instanceof TLRPC.TL_messageEntityEmail ||
+                        entity instanceof TLRPC.TL_messageEntityUrl ||
+                        entity instanceof TLRPC.TL_messageEntityMention ||
+                        entity instanceof TLRPC.TL_messageEntityCashtag ||
+                        entity instanceof TLRPC.TL_messageEntityHashtag ||
+                        entity instanceof TLRPC.TL_messageEntityBankCard ||
+                        entity instanceof TLRPC.TL_messageEntityPhone) {
+                    if (entity.offset == 0 && entity.length == message.length()) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    public MessageObject getMessageForRepeat(MessageObject selectedObject, MessageObject.GroupedMessages selectedObjectGroup) {
+        MessageObject messageObject = null;
+        if (selectedObjectGroup != null && !selectedObjectGroup.isDocuments) {
+            messageObject = getTargetMessageObjectFromGroup(selectedObjectGroup);
+        } else if (!TextUtils.isEmpty(selectedObject.messageOwner.message) || selectedObject.isAnyKindOfSticker()) {
+            messageObject = selectedObject;
+        }
+        return messageObject;
+    }
+
+    public static String getPathToMessage(MessageObject messageObject) {
+        String path = messageObject.messageOwner.attachPath;
+        if (!TextUtils.isEmpty(path)) {
+            File temp = new File(path);
+            if (!temp.exists()) {
+                path = null;
+            }
+        }
+        if (TextUtils.isEmpty(path)) {
+            path = FileLoader.getInstance(UserConfig.selectedAccount).getPathToMessage(messageObject.messageOwner).toString();
+            File temp = new File(path);
+            if (!temp.exists()) {
+                path = null;
+            }
+        }
+        if (TextUtils.isEmpty(path)) {
+            path = FileLoader.getInstance(UserConfig.selectedAccount).getPathToAttach(messageObject.getDocument(), true).toString();
+            File temp = new File(path);
+            if (!temp.exists()) {
+                return null;
+            }
+        }
+        return path;
+    }
+
+    public void saveStickerToGallery(Activity activity, MessageObject messageObject, Utilities.Callback<Uri> callback) {
+        saveStickerToGallery(activity, getPathToMessage(messageObject), messageObject.isVideoSticker(), messageObject.isAnimatedSticker(), callback);
+    }
+
+    public static void saveStickerToGallery(Activity activity, TLRPC.Document document, Utilities.Callback<Uri> callback) {
+        String path = FileLoader.getInstance(UserConfig.selectedAccount).getPathToAttach(document, true).toString();
+        File temp = new File(path);
+        if (!temp.exists()) {
+            return;
+        }
+        saveStickerToGallery(activity, path, MessageObject.isVideoSticker(document), MessageObject.isAnimatedStickerDocument(document, true), callback);
+    }
+
+    private static void saveStickerToGallery(Activity activity, String path, boolean video, boolean animated, Utilities.Callback<Uri> callback) {
+        if (path == null) return;
+        Utilities.globalQueue.postRunnable(() -> {
+            try {
+                if (video || animated) {
+                    StickerHelper.convertStickerFormat(path, animated, path1 -> Utilities.globalQueue.postRunnable(() ->
+                            MediaController.saveFile(path1, activity, 0, null, null, callback)));
+                } else {
+                    var image = BitmapFactory.decodeFile(path);
+                    if (image != null) {
+                        var file = new File(path.endsWith(".webp") ? path.replace(".webp", ".png") : path + ".png");
+                        try (var stream = new FileOutputStream(file)) {
+                            image.compress(Bitmap.CompressFormat.PNG, 100, stream);
+                        }
+                        MediaController.saveFile(file.toString(), activity, 0, null, null, callback);
+                    }
+                }
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+        });
+    }
+
+    public static void readQrFromMessage(View parent, MessageObject selectedObject, MessageObject.GroupedMessages selectedObjectGroup, ViewGroup viewGroup, Utilities.Callback<ArrayList<String>> callback, AtomicBoolean waitForQr, AtomicReference<Runnable> onQrDetectionDone) {
+        waitForQr.set(true);
+        Utilities.globalQueue.postRunnable(() -> {
+            ArrayList<String> qrResults = new ArrayList<>();
+            ArrayList<MessageObject> messageObjects = new ArrayList<>();
+            if (selectedObjectGroup != null) {
+                messageObjects.addAll(selectedObjectGroup.messages);
+            } else {
+                messageObjects.add(selectedObject);
+            }
+            for (int i = 0; i < viewGroup.getChildCount(); i++) {
+                View child = viewGroup.getChildAt(i);
+                if (child instanceof ChatMessageCell cell) {
+                    if (messageObjects.contains(cell.getMessageObject())) {
+                        qrResults.addAll(QrHelper.readQr(cell.getPhotoImage().getBitmap()));
+                    }
+                }
+            }
+            AndroidUtilities.runOnUIThread(() -> {
+                callback.run(qrResults);
+                waitForQr.set(false);
+                if (onQrDetectionDone.get() != null) {
+                    onQrDetectionDone.get().run();
+                    onQrDetectionDone.set(null);
+                }
+            });
+        });
+        parent.postDelayed(() -> {
+            if (onQrDetectionDone.get() != null) {
+                onQrDetectionDone.getAndSet(null).run();
+            }
+        }, 250);
+    }
+
+    public static MessageHelper getInstance(int num) {
+        MessageHelper localInstance = Instance[num];
+        if (localInstance == null) {
+            synchronized (MessageHelper.class) {
+                localInstance = Instance[num];
+                if (localInstance == null) {
+                    Instance[num] = localInstance = new MessageHelper(num);
+                }
+            }
+        }
+        return localInstance;
+    }
+
+    public void createDeleteHistoryAlert(BaseFragment fragment, TLRPC.Chat chat, TLRPC.TL_forumTopic forumTopic, long mergeDialogId, Theme.ResourcesProvider resourcesProvider) {
+        createDeleteHistoryAlert(fragment, chat, forumTopic, mergeDialogId, -1, resourcesProvider);
+    }
+
+    private void createDeleteHistoryAlert(BaseFragment fragment, TLRPC.Chat chat, TLRPC.TL_forumTopic forumTopic, long mergeDialogId, int before, Theme.ResourcesProvider resourcesProvider) {
+        if (fragment == null || fragment.getParentActivity() == null || chat == null) {
+            return;
+        }
+
+        Context context = fragment.getParentActivity();
+        AlertDialog.Builder builder = new AlertDialog.Builder(context, resourcesProvider);
+
+        CheckBoxCell cell = before == -1 && forumTopic == null && ChatObject.isChannel(chat) && ChatObject.canUserDoAction(chat, ChatObject.ACTION_DELETE_MESSAGES) ? new CheckBoxCell(context, 1, resourcesProvider) : null;
+
+        TextView messageTextView = new TextView(context);
+        messageTextView.setTextColor(Theme.getColor(Theme.key_dialogTextBlack, resourcesProvider));
+        messageTextView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
+        messageTextView.setGravity((LocaleController.isRTL ? Gravity.RIGHT : Gravity.LEFT) | Gravity.TOP);
+
+        FrameLayout frameLayout = new FrameLayout(context) {
+            @Override
+            protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+                super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+                if (cell != null) {
+                    setMeasuredDimension(getMeasuredWidth(), getMeasuredHeight() + cell.getMeasuredHeight() + AndroidUtilities.dp(7));
+                }
+            }
+        };
+        builder.setView(frameLayout);
+
+        AvatarDrawable avatarDrawable = new AvatarDrawable();
+        avatarDrawable.setTextSize(AndroidUtilities.dp(12));
+        avatarDrawable.setInfo(chat);
+
+        BackupImageView imageView = new BackupImageView(context);
+        imageView.setRoundRadius(AndroidUtilities.dp(20));
+        if (forumTopic != null) {
+            if (forumTopic.id == 1) {
+                imageView.setImageDrawable(ForumUtilities.createGeneralTopicDrawable(context, 0.75f, Theme.getColor(Theme.key_dialogTextBlack, resourcesProvider), false));
+            } else {
+                ForumUtilities.setTopicIcon(imageView, forumTopic, false, true, resourcesProvider);
+            }
+        } else {
+            imageView.setForUserOrChat(chat, avatarDrawable);
+        }
+        frameLayout.addView(imageView, LayoutHelper.createFrame(40, 40, (LocaleController.isRTL ? Gravity.RIGHT : Gravity.LEFT) | Gravity.TOP, 22, 5, 22, 0));
+
+        TextView textView = new TextView(context);
+        textView.setTextColor(Theme.getColor(Theme.key_actionBarDefaultSubmenuItem, resourcesProvider));
+        textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 20);
+        textView.setTypeface(AndroidUtilities.getTypeface(AndroidUtilities.TYPEFACE_ROBOTO_MEDIUM));
+        textView.setLines(1);
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        textView.setGravity((LocaleController.isRTL ? Gravity.RIGHT : Gravity.LEFT) | Gravity.CENTER_VERTICAL);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setText(LocaleController.getString(R.string.DeleteAllFromSelf));
+
+        frameLayout.addView(textView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, (LocaleController.isRTL ? Gravity.RIGHT : Gravity.LEFT) | Gravity.TOP, (LocaleController.isRTL ? 21 : 76), 11, (LocaleController.isRTL ? 76 : 21), 0));
+        frameLayout.addView(messageTextView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, (LocaleController.isRTL ? Gravity.RIGHT : Gravity.LEFT) | Gravity.TOP, 24, 57, 24, 9));
+
+        if (cell != null) {
+            boolean sendAs = ChatObject.getSendAsPeerId(chat, getMessagesController().getChatFull(chat.id), true) != getUserConfig().getClientUserId();
+            cell.setBackground(Theme.getSelectorDrawable(false));
+            cell.setText(LocaleController.getString(R.string.DeleteAllFromSelfAdmin), "", !ChatObject.shouldSendAnonymously(chat) && !sendAs, false);
+            cell.setPadding(LocaleController.isRTL ? AndroidUtilities.dp(16) : AndroidUtilities.dp(8), 0, LocaleController.isRTL ? AndroidUtilities.dp(8) : AndroidUtilities.dp(16), 0);
+            frameLayout.addView(cell, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 48, Gravity.BOTTOM | Gravity.LEFT, 0, 0, 0, 0));
+            cell.setOnClickListener(v -> {
+                CheckBoxCell cell1 = (CheckBoxCell) v;
+                cell1.setChecked(!cell1.isChecked(), true);
+            });
+        }
+
+        if (before > 0) {
+            messageTextView.setText(AndroidUtilities.replaceTags(LocaleController.formatString(R.string.DeleteAllFromSelfAlertBefore, LocaleController.formatDateForBan(before))));
+        } else {
+            messageTextView.setText(AndroidUtilities.replaceTags(LocaleController.getString(R.string.DeleteAllFromSelfAlert)));
+        }
+
+        builder.setNeutralButton(LocaleController.getString(R.string.DeleteAllFromSelfBefore), (dialog, which) -> showBeforeDatePickerAlert(fragment, before1 -> createDeleteHistoryAlert(fragment, chat, forumTopic, mergeDialogId, before1, resourcesProvider)));
+        builder.setPositiveButton(LocaleController.getString(R.string.DeleteAll), (dialogInterface, i) -> {
+            if (cell != null && cell.isChecked()) {
+                showDeleteHistoryBulletin(fragment, 0, false, () -> getMessagesController().deleteUserChannelHistory(chat, getUserConfig().getCurrentUser(), null, 0), resourcesProvider);
+            } else {
+                deleteUserHistoryWithSearch(fragment, -chat.id, forumTopic != null ? forumTopic.id : 0, mergeDialogId, before == -1 ? getConnectionsManager().getCurrentTime() : before, (count, deleteAction) -> showDeleteHistoryBulletin(fragment, count, true, deleteAction, resourcesProvider));
+            }
+        });
+        builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
+        AlertDialog alertDialog = builder.create();
+        fragment.showDialog(alertDialog);
+        TextView button = (TextView) alertDialog.getButton(DialogInterface.BUTTON_POSITIVE);
+        if (button != null) {
+            button.setTextColor(Theme.getColor(Theme.key_text_RedBold, resourcesProvider));
+        }
+    }
+
+    private void showBeforeDatePickerAlert(BaseFragment fragment, Utilities.Callback<Integer> callback) {
+        Context context = fragment.getParentActivity();
+        AlertDialog.Builder builder = new AlertDialog.Builder(context);
+        builder.setTitle(LocaleController.getString(R.string.DeleteAllFromSelfBefore));
+        builder.setItems(new CharSequence[]{
+                LocaleController.formatPluralString("Days", 1),
+                LocaleController.formatPluralString("Weeks", 1),
+                LocaleController.formatPluralString("Months", 1),
+                LocaleController.getString(R.string.UserRestrictionsCustom)
+        }, (dialog1, which) -> {
+            switch (which) {
+                case 0:
+                    callback.run(getConnectionsManager().getCurrentTime() - 60 * 60 * 24);
+                    break;
+                case 1:
+                    callback.run(getConnectionsManager().getCurrentTime() - 60 * 60 * 24 * 7);
+                    break;
+                case 2:
+                    callback.run(getConnectionsManager().getCurrentTime() - 60 * 60 * 24 * 30);
+                    break;
+                case 3: {
+                    Calendar calendar = Calendar.getInstance();
+                    DatePickerDialog dateDialog = new DatePickerDialog(context, (view1, year1, month, dayOfMonth1) -> {
+                        TimePickerDialog timeDialog = new TimePickerDialog(context, (view11, hourOfDay, minute) -> {
+                            calendar.set(year1, month, dayOfMonth1, hourOfDay, minute);
+                            callback.run((int) (calendar.getTimeInMillis() / 1000));
+                        }, calendar.get(Calendar.HOUR_OF_DAY), calendar.get(Calendar.MINUTE), true);
+                        timeDialog.setButton(DialogInterface.BUTTON_POSITIVE, LocaleController.getString(R.string.Set), timeDialog);
+                        timeDialog.setButton(DialogInterface.BUTTON_NEGATIVE, LocaleController.getString(R.string.Cancel), (dialog3, which3) -> {
+                        });
+                        fragment.showDialog(timeDialog);
+                    }, calendar.get(Calendar.YEAR), calendar.get(Calendar.MONTH), calendar.get(Calendar.DAY_OF_MONTH));
+
+                    final DatePicker datePicker = dateDialog.getDatePicker();
+
+                    datePicker.setMinDate(1375315200000L);
+                    datePicker.setMaxDate(System.currentTimeMillis());
+
+                    dateDialog.setButton(DialogInterface.BUTTON_POSITIVE, LocaleController.getString(R.string.Set), dateDialog);
+                    dateDialog.setButton(DialogInterface.BUTTON_NEGATIVE, LocaleController.getString(R.string.Cancel), (dialog2, which2) -> {
+                    });
+                    dateDialog.setOnShowListener(dialog12 -> {
+                        int count = datePicker.getChildCount();
+                        for (int b = 0; b < count; b++) {
+                            View child = datePicker.getChildAt(b);
+                            ViewGroup.LayoutParams layoutParams = child.getLayoutParams();
+                            layoutParams.width = LayoutHelper.MATCH_PARENT;
+                            child.setLayoutParams(layoutParams);
+                        }
+                    });
+                    fragment.showDialog(dateDialog);
+                    break;
+                }
+            }
+            builder.getDismissRunnable().run();
+        });
+        fragment.showDialog(builder.create());
+    }
+
+    public static void showDeleteHistoryBulletin(BaseFragment fragment, int count, boolean search, Runnable delayedAction, Theme.ResourcesProvider resourcesProvider) {
+        if (fragment.getParentActivity() == null) {
+            if (delayedAction != null) {
+                delayedAction.run();
+            }
+            return;
+        }
+        Bulletin.ButtonLayout buttonLayout;
+        if (search) {
+            final Bulletin.TwoLineLottieLayout layout = new Bulletin.TwoLineLottieLayout(fragment.getParentActivity(), resourcesProvider);
+            layout.titleTextView.setText(LocaleController.getString(R.string.DeleteAllFromSelfDone));
+            layout.subtitleTextView.setText(LocaleController.formatPluralString("MessagesDeletedHint", count));
+            layout.setTimer();
+            buttonLayout = layout;
+        } else {
+            final Bulletin.LottieLayout layout = new Bulletin.LottieLayout(fragment.getParentActivity(), resourcesProvider);
+            layout.textView.setText(LocaleController.getString(R.string.DeleteAllFromSelfDone));
+            layout.setTimer();
+            buttonLayout = layout;
+        }
+        buttonLayout.setButton(new Bulletin.UndoButton(fragment.getParentActivity(), true, resourcesProvider).setDelayedAction(delayedAction));
+        Bulletin.make(fragment, buttonLayout, Bulletin.DURATION_PROLONG).show();
     }
 
     public void resetMessageContent(long dialogId, MessageObject messageObject, boolean translated) {
@@ -307,16 +817,35 @@ public class MessageHelper extends BaseController {
         return newEntity;
     }
 
-    public static void addFileToClipboard(File file, Runnable callback) {
-        try {
-            var context = ApplicationLoader.applicationContext;
-            var clipboard = (ClipboardManager) context.getSystemService(Context.CLIPBOARD_SERVICE);
-            var uri = FileProvider.getUriForFile(context, ApplicationLoader.getApplicationId() + ".provider", file);
-            var clip = ClipData.newUri(context.getContentResolver(), "label", uri);
-            clipboard.setPrimaryClip(clip);
-            callback.run();
-        } catch (Exception e) {
-            FileLog.e(e);
+    public static String getDCLocation(int dc) {
+        switch (dc) {
+            case 1:
+            case 3:
+                return "Miami";
+            case 2:
+            case 4:
+                return "Amsterdam";
+            case 5:
+                return "Singapore";
+            default:
+                return "Unknown";
+        }
+    }
+
+    public static String getDCName(int dc) {
+        switch (dc) {
+            case 1:
+                return "Pluto";
+            case 2:
+                return "Venus";
+            case 3:
+                return "Aurora";
+            case 4:
+                return "Vesta";
+            case 5:
+                return "Flora";
+            default:
+                return "Unknown";
         }
     }
 }

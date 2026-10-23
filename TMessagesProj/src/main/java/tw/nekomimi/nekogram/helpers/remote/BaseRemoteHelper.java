@@ -182,8 +182,57 @@ public abstract class BaseRemoteHelper {
         return result.send_message != null ? result.send_message.message : result.description;
     }
 
-    protected static List<TLRPC.MessageEntity> parseBotAPIEntities(TLRPC.MessageEntity[] botEntities, boolean emojiOnly) {
-        // Stub: bot API entity conversion not ported in rebase
-        return new ArrayList<>();
+    protected static List<TLRPC.MessageEntity> parseBotAPIEntities(MessageEntity[] botEntities, boolean emojiOnly) {
+        if (botEntities == null) {
+            return Collections.emptyList();
+        }
+        return Arrays.stream(botEntities)
+                .filter(e -> !emojiOnly || e.customEmojiId != null)
+                .map(e -> {
+                    var entity = switch (e.type) {
+                        case "mention" -> new TLRPC.TL_messageEntityMention();
+                        case "hashtag" -> new TLRPC.TL_messageEntityHashtag();
+                        case "cashtag" -> new TLRPC.TL_messageEntityCashtag();
+                        case "bot_command" -> new TLRPC.TL_messageEntityBotCommand();
+                        case "url" -> new TLRPC.TL_messageEntityUrl();
+                        case "email" -> new TLRPC.TL_messageEntityEmail();
+                        case "phone_number" -> new TLRPC.TL_messageEntityPhone();
+                        case "bold" -> new TLRPC.TL_messageEntityBold();
+                        case "italic" -> new TLRPC.TL_messageEntityItalic();
+                        case "underline" -> new TLRPC.TL_messageEntityUnderline();
+                        case "strikethrough" -> new TLRPC.TL_messageEntityStrike();
+                        case "spoiler" -> new TLRPC.TL_messageEntitySpoiler();
+                        case "text_link" -> new TLRPC.TL_messageEntityTextUrl();
+                        case "custom_emoji" -> {
+                            var emoji = new TLRPC.TL_messageEntityCustomEmoji();
+                            emoji.document_id = e.customEmojiId;
+                            yield emoji;
+                        }
+                        default -> new TLRPC.TL_messageEntityUnknown();
+                    };
+                    entity.offset = e.offset;
+                    entity.length = e.length;
+                    entity.url = e.url;
+                    return entity;
+                })
+                .toList();
+    }
+
+    public static class MessageEntity {
+        @com.google.gson.annotations.SerializedName("type")
+        @com.google.gson.annotations.Expose
+        public String type;
+        @com.google.gson.annotations.SerializedName("offset")
+        @com.google.gson.annotations.Expose
+        public Integer offset;
+        @com.google.gson.annotations.SerializedName("length")
+        @com.google.gson.annotations.Expose
+        public Integer length;
+        @com.google.gson.annotations.SerializedName("url")
+        @com.google.gson.annotations.Expose
+        public String url;
+        @com.google.gson.annotations.SerializedName("custom_emoji_id")
+        @com.google.gson.annotations.Expose
+        public Long customEmojiId;
     }
 }
