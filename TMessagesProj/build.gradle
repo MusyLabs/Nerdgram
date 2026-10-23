@@ -3,7 +3,7 @@ import org.gradle.internal.os.OperatingSystem
 import java.nio.file.Paths
 
 plugins {
-    id 'com.android.library'
+    id 'com.android.application'
     id 'org.telegram.build-plugin'
     id 'tw.nekomimi.nekogram.tl-readers'
     id 'idea'
@@ -103,11 +103,11 @@ dependencies {
         exclude group: 'ru.noties', module: 'jlatexmath-android'
     }
 
-    api "androidx.media3:media3-exoplayer:1.11.1"
-    api "androidx.media3:media3-exoplayer-hls:1.11.1"
-    api "androidx.media3:media3-decoder-ffmpeg:1.11.1"
-    api "androidx.media3:media3-session:1.11.1"
-    api project(':jlatexmath')
+    implementation "androidx.media3:media3-exoplayer:1.11.1"
+    implementation "androidx.media3:media3-exoplayer-hls:1.11.1"
+    implementation "androidx.media3:media3-decoder-ffmpeg:1.11.1"
+    implementation "androidx.media3:media3-session:1.11.1"
+    implementation project(':jlatexmath')
 
 //    implementation 'com.google.mlkit:translate:17.0.3'
 
@@ -197,6 +197,9 @@ android {
 
     buildTypes {
         debug {
+            // Nerdgram: debug builds are signed with the release key so they install
+            // over the Play/release builds without uninstall (see CI step name).
+            signingConfig signingConfigs.release
             buildConfigField("long", "VERSION_CODE", "${APP_VERSION_CODE}")
             buildConfigField("String","VERSION_NAME","\"${APP_VERSION_NAME}\"")
             buildConfigField("long", "BUILD_VERSION", "${TG_APP_VERSION_CODE}")

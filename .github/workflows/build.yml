@@ -1,12 +1,8 @@
 name: Build
 
 on:
-  push:
-    branches: [ "dev", "ci" ]
-    paths-ignore:
-      - '**.md'
-      - '.github/**'
-      - '!.github/workflows/build.yml'
+  # Nerdgram: upstream Nekogram workflow disabled — needs blacksmith runners and
+  # Nekogram secrets; Nerdgram CI is debug-nerdgram.yml / release-nerdgram.yml.
   workflow_call:
   workflow_dispatch:
 

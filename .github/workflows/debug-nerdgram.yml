@@ -190,7 +190,9 @@ jobs:
       - name: Setup Android SDK Tools
         uses: android-actions/setup-android@v3
         with:
-          packages: 'platform-tools'
+          # Nerdgram: Gradle needs these for compileSdk 37 / build-tools 37.0.0 / cmake;
+          # upstream build.yml installs the same set.
+          packages: 'platform-tools build-tools;37.0.0 platforms;android-37 cmake;3.22.1'
       - name: Install NDK
         run: |
           echo "y" | sdkmanager --install "ndk;27.2.12479018" --sdk_root=${ANDROID_SDK_ROOT} &> /dev/null
