@@ -207,7 +207,9 @@ public abstract class BaseNekoSettingsActivity extends BaseFragment {
         return false;
     }
 
-    protected abstract BaseListAdapter createAdapter(Context context);
+    protected BaseListAdapter createAdapter(Context context) {
+        return new BaseListAdapter(context) {};
+    }
 
     protected abstract String getActionBarTitle();
 

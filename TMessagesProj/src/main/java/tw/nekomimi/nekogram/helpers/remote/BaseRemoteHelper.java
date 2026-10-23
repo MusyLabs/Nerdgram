@@ -15,6 +15,7 @@ import org.telegram.messenger.UserConfig;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLRPC.MessageEntity;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;

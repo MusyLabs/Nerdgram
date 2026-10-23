@@ -62,6 +62,9 @@ public class NekoConfig {
     public static final int TABLET_AUTO = 0;
     public static final int TABLET_ENABLE = 1;
     public static final int TABLET_DISABLE = 2;
+    public static final int ID_TYPE_API = 1;
+    public static final int TRANS_TYPE_NEKO = 0;
+    public static final int TRANSCRIBE_PREMIUM = 1;
     public static ConfigItem tabletMode = addConfig("TabletMode", configTypeInt, 0);
     public static ConfigItem inappCamera = addConfig("DebugMenuEnableCamera", configTypeBool, true); // fake
     public static ConfigItem smoothKeyboard = addConfig("DebugMenuEnableSmoothKeyboard", configTypeBool, false);// fake

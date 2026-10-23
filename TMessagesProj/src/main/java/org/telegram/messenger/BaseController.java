@@ -1,6 +1,7 @@
 package org.telegram.messenger;
 
 import org.telegram.tgnet.ConnectionsManager;
+import tw.nekomimi.nekogram.helpers.InlineBotHelper;
 import org.telegram.ui.Components.Paint.PersistColorPalette;
 
 public class BaseController {

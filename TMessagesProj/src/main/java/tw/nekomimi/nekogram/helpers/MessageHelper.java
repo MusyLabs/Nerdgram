@@ -306,4 +306,17 @@ public class MessageHelper extends BaseController {
         newEntity.url = "tg://emoji?id=" + entity.document_id;
         return newEntity;
     }
+
+    public static void addFileToClipboard(File file, Runnable callback) {
+        try {
+            var context = ApplicationLoader.applicationContext;
+            var clipboard = (ClipboardManager) context.getSystemService(Context.CLIPBOARD_SERVICE);
+            var uri = FileProvider.getUriForFile(context, ApplicationLoader.getApplicationId() + ".provider", file);
+            var clip = ClipData.newUri(context.getContentResolver(), "label", uri);
+            clipboard.setPrimaryClip(clip);
+            callback.run();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
 }
