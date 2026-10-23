@@ -93,8 +93,7 @@
     <string name="JumpToBeginning">ข้ามไปยังจุดเริ่มต้น</string>
     <string name="ProviderDeepLTranslate">DeepL Translate</string>
     <string name="Halloween">ฮาโลวีน</string>
-    <string name="CheckUpdate">ตรวจสอบการอัปเดต</string>
-    <string name="LastUpdateFormatted">ตรวจสอบครั้งล่าสุดสำเร็จแล้ว %1$s</string>
+<string name="LastUpdateFormatted">ตรวจสอบครั้งล่าสุดสำเร็จแล้ว %1$s</string>
     <string name="LastUpdateDateFormatted">ตรวจสอบสำเร็จครั้งล่าสุดเมื่อ %1$s</string>
     <string name="LastUpdateRecently">ตรวจสอบล่าสุดสำเร็จเมื่อสักครู่</string>
     <string name="LastUpdateNever">ไม่เคยตรวจสอบเลยตั้งแต่ติดตั้ง</string>

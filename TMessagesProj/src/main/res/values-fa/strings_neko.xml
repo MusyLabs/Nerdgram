@@ -83,8 +83,7 @@
     <string name="MapDriftingFix">اصلاح نقشه رانش برای سرزمین اصلی چین</string>
     <string name="VoiceEnhancements">تقویت صدا</string>
     <string name="VoiceEnhancementsAbout">حذف نویز و عادی سازی صدا</string>
-    <string name="DisableInstantCamera">غیرفعال کردن دوربین فوری</string>
-    <string name="OpenAllLinksInInstantView">تلاش برای باز کردن همه لینک ها با InstantView</string>
+<string name="OpenAllLinksInInstantView">تلاش برای باز کردن همه لینک ها با InstantView</string>
     <string name="DonateThankYou">متشکریم!</string>
     <string name="DonateEvilGoogle">گوگل 30 درصد از کمک مالی شما را خواهد گرفت.</string>
     <string name="formatterDay24HSec">HH:mm:ss</string>
@@ -93,8 +92,7 @@
     <string name="JumpToBeginning">رفتن به ابتدا</string>
     <string name="ProviderDeepLTranslate">ترجمه DeepL</string>
     <string name="Halloween">هالووین</string>
-    <string name="CheckUpdate">بررسی برای بروز رسانی</string>
-    <string name="LastUpdateFormatted">آخرین بررسی با موفقیت %1$s.</string>
+<string name="LastUpdateFormatted">آخرین بررسی با موفقیت %1$s.</string>
     <string name="LastUpdateDateFormatted">آخرین بررسی با موفقیت در %1$s.</string>
     <string name="LastUpdateRecently">آخرین بررسی با موفقیت همین الان</string>
     <string name="LastUpdateNever">هرگز از زمان نصب بررسی نشده است.</string>
@@ -180,8 +178,7 @@
     <string name="ShowRPCError">توست تمام خطاهای RPC</string>
     <string name="ShowRPCErrorException">استثنائات: %s</string>
     <string name="SoonRemovedOption">این گزینه آزمایشی به زودی حذف و به طور پیش فرض فعال می شود، اگر با این گزینه مشکل دارید، لطفاً **به ما گزارش دهید**.</string>
-    <string name="TabletMode">حالت تبلت</string>
-    <string name="TabletModeAuto">خودکار</string>
+<string name="TabletModeAuto">خودکار</string>
     <string name="DeleteAllFromSelfDone">حذف تمامی پیام های شما</string>
     <string name="UnknownNekoSettingsOption">گزینه تنظیمات نکو وجود ندارد.</string>
     <string name="ProviderYouDaoTranslate">مترجم YouDao</string>
