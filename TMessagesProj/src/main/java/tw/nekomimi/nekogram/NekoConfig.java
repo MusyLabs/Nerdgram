@@ -59,6 +59,9 @@ public class NekoConfig {
 //    public static ConfigItem useIPv6 = addConfig("IPv6", configTypeBool, false);
     public static ConfigItem hidePhone = addConfig("HidePhone", configTypeBool, true);
     public static ConfigItem ignoreBlocked = addConfig("IgnoreBlocked", configTypeBool, false);
+    public static final int TABLET_AUTO = 0;
+    public static final int TABLET_ENABLE = 1;
+    public static final int TABLET_DISABLE = 2;
     public static ConfigItem tabletMode = addConfig("TabletMode", configTypeInt, 0);
     public static ConfigItem inappCamera = addConfig("DebugMenuEnableCamera", configTypeBool, true); // fake
     public static ConfigItem smoothKeyboard = addConfig("DebugMenuEnableSmoothKeyboard", configTypeBool, false);// fake
