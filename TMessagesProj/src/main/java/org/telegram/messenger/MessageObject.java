@@ -50,9 +50,9 @@ import androidx.collection.LongSparseArray;
 import androidx.core.graphics.ColorUtils;
 
 import top.qwq2333.nullgram.utils.StringUtils;
-import ir.pouyatx.nerdgram.NaConfig;
-import ir.pouyatx.nerdgram.helper.MessageHelper;
-import ir.pouyatx.nerdgram.ui.syntaxhighlight.SyntaxHighlight;
+import xyz.nextalone.nagram.NaConfig;
+import xyz.nextalone.nagram.helper.MessageHelper;
+import xyz.nextalone.nagram.ui.syntaxhighlight.SyntaxHighlight;
 
 import org.telegram.PhoneFormat.PhoneFormat;
 import org.telegram.messenger.browser.Browser;
