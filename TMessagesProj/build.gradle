@@ -233,7 +233,7 @@ android {
 
     flavorDimensions "version"
     productFlavors {
-        main {
+        standard {
             dimension "version"
             applicationId "ir.pouyatx.nerdgram"
             versionCode 1267

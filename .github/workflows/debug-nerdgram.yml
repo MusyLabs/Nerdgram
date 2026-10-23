@@ -231,7 +231,7 @@ jobs:
       - name: Debug Build (signed release key)
         run: |
           export LOCAL_PROPERTIES="${{ secrets.NERDGRAM_LOCAL_PROPERTIES }}"
-          ./gradlew TMessagesProj:assembleMainDebug TMessagesProj:assembleCloneDebug --build-cache --no-configuration-cache
+          ./gradlew TMessagesProj:assembleStandardDebug TMessagesProj:assembleCloneDebug --build-cache --no-configuration-cache
           APK=$(find TMessagesProj/build/outputs/apk -name '*arm64-v8a*debug*.apk' | head -1)
           APK=$(dirname $APK)
           echo "APK=$APK" >> $GITHUB_ENV
