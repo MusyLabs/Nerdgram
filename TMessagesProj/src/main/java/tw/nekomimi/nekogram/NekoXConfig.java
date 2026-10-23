@@ -92,9 +92,9 @@ public class NekoXConfig {
                 return BuildConfig.API_ID;
             case 0:
             case 1:
-                return BuildVars.OFFICAL_APP_ID;
+                return BuildVars.APP_ID;
             case 2:
-                return BuildVars.TGX_APP_ID;
+                return BuildVars.APP_ID;
             default:
                 return customAppId;
         }
