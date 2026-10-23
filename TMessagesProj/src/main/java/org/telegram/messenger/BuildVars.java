@@ -98,6 +98,10 @@ public class BuildVars {
         return ApplicationLoader.isHuaweiStoreBuild();
     }
 
+    // Nerdgram: restored from pre-rebase tree (were dropped in v13.0.2 rebase)
+    public static String GITHUB_RELEASE_URL = "https://github.com/NextAlone/Nagram/releases";
+    public static String OFFICAL_APP_HASH = "eb06d4abfb49dc3eeb1aeb98ae0f581e";
+
     public static String getSmsHash() {
         return ApplicationLoader.isStandaloneBuild() ? "w0lkcmTZkKh" : (DEBUG_VERSION ? "O2P2z+/jBpJ" : "oLeq9AcOZkT");
     }

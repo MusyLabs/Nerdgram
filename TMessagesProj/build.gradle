@@ -212,6 +212,8 @@ android {
         applicationId "ir.pouyatx.nerdgram"
         versionCode 1267
         versionName "13.0.2"
+        // Nerdgram: build timestamp for the in-app updater (SharedConfig)
+        buildConfigField("long", "BUILD_TIMESTAMP", "${System.currentTimeMillis()}L")
         // Nerdgram: upstream v13.0.2 dropped the splits block; limit ABIs here instead.
         // (main did this via splits.abi.include + NATIVE_TARGET).
         ndk {
