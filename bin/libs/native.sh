@@ -2,11 +2,13 @@
 
 source "bin/init/env.sh"
 
-OUT=TMessagesProj/build/intermediates/merged_native_libs/release/mergeReleaseNativeLibs/out/lib
+# Nerdgram: flavors make the variant path flavor-specific; the .so files are
+# flavor-independent, so building the standardRelease variant once is enough.
+OUT=TMessagesProj/build/intermediates/merged_native_libs/standardRelease/mergeStandardReleaseNativeLibs/out/lib
 DIR=TMessagesProj/src/main/libs
 
 export COMPILE_NATIVE=1
-./gradlew TMessagesProj:stripReleaseDebugSymbols || exit 1
+./gradlew TMessagesProj:stripStandardReleaseDebugSymbols || exit 1
 
 function install() {
   local ABI="$1"
