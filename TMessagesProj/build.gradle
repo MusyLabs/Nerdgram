@@ -43,18 +43,6 @@ configurations.configureEach {
     exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'
 }
 
-// Nerdgram: AGP 9.0+ bundles Kotlin 2.2 compiler, which cannot read Kotlin 2.4
-// metadata. The translator lib transitively pulls kotlin-stdlib 2.4.20; force
-// 2.2.0 so the compiler can read it. (Upstream v13.0.2 has the same setup.)
-configurations.all {
-    resolutionStrategy.eachDependency { details ->
-        if (details.requested.group == 'org.jetbrains.kotlin' &&
-            details.requested.name == 'kotlin-stdlib') {
-            details.useVersion '2.2.0'
-            details.because 'AGP-bundled Kotlin 2.2 compiler cannot read 2.4 metadata'
-        }
-    }
-}
 
 dependencies {
     implementation 'androidx.activity:activity:1.13.0'

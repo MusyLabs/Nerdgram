@@ -34,10 +34,11 @@ val checkEmojiKeyboard by tasks.registering(GenerateSchemeTask::class) {
 
 }
 */
+// Nerdgram: KOTLIN_2_4 (translator lib ships Kotlin 2.4 metadata; 2.2 compiler rejects it)
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
     compilerOptions {
-        languageVersion.set(org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_2)
-        apiVersion.set(org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_2)
+        languageVersion.set(org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_4)
+        apiVersion.set(org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_4)
     }
     incremental = false
 }
