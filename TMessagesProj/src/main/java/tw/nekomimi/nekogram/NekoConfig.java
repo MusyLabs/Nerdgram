@@ -275,6 +275,7 @@ public class NekoConfig {
     public static int transType = TRANS_TYPE_NEKO;
     public static int transcribeProvider = TRANSCRIBE_PREMIUM;
     public static String translationTarget = "app";
+    public static String translationProviderName = "google";
     public static Set<String> restrictedLanguages;
     public static boolean tryToOpenAllLinksInIV = false;
     public static boolean unmuteVideosWithVolumeButtons = true;
@@ -661,6 +662,7 @@ public class NekoConfig {
         transType = preferences.getInt("transType", TRANS_TYPE_NEKO);
         transcribeProvider = preferences.getInt("transcribeProvider", TRANSCRIBE_PREMIUM);
         translationTarget = preferences.getString("translationTarget", "app");
+        translationProviderName = preferences.getString("translationProviderName", "google");
         restrictedLanguages = preferences.getStringSet("restrictedLanguages", null);
         tryToOpenAllLinksInIV = preferences.getBoolean("tryToOpenAllLinksInIV", false);
         unmuteVideosWithVolumeButtons = preferences.getBoolean("unmuteVideosWithVolumeButtons", true);

@@ -4,36 +4,33 @@ import android.app.Activity;
 import android.content.SharedPreferences;
 import android.text.TextUtils;
 
-import org.json.JSONException;
-import org.json.JSONObject;
-import org.telegram.messenger.ApplicationLoader;
-import org.telegram.messenger.FileLoader;
-import org.telegram.messenger.FileLog;
-import org.telegram.messenger.MessagesController;
-import org.telegram.messenger.MessagesStorage;
-import org.telegram.messenger.UserConfig;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import tw.nekomimi.nekogram.NekoConfig;
-import org.telegram.messenger.SharedConfig;
-import org.telegram.messenger.LocaleController;
-import org.telegram.messenger.BuildConfig;
-
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.annotations.Expose;
+import com.google.gson.annotations.SerializedName;
+
+import org.telegram.messenger.ApplicationLoader;
+import org.telegram.messenger.BuildConfig;
+import org.telegram.messenger.FileLoader;
+import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.MessagesController;
+import org.telegram.messenger.MessagesStorage;
+import org.telegram.messenger.SharedConfig;
+import org.telegram.messenger.UserConfig;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
+import tw.nekomimi.nekogram.Extra;
+import tw.nekomimi.nekogram.NekoConfig;
+import tw.nekomimi.nekogram.helpers.InlineBotHelper;
+
 public abstract class BaseRemoteHelper {
-    public static final int CHANNEL_METADATA_ID = 1471208507;
-    public static final String CHANNEL_METADATA_NAME = "nagram_remote_metadata";
-
     protected static final SharedPreferences preferences = ApplicationLoader.applicationContext.getSharedPreferences("nekoremoteconfig", Activity.MODE_PRIVATE);
-
     public static final Gson GSON = new GsonBuilder().excludeFieldsWithoutExposeAnnotation().create();
 
     protected MessagesController getMessagesController() {
@@ -52,118 +49,15 @@ public abstract class BaseRemoteHelper {
         return FileLoader.getInstance(UserConfig.selectedAccount);
     }
 
+    protected InlineBotHelper getInlineBotHelper() {
+        return InlineBotHelper.getInstance(UserConfig.selectedAccount);
+    }
+
     abstract protected void onError(String text, Delegate delegate);
 
-    abstract protected String getTag();
+    abstract protected String getRequestMethod();
 
-    protected JSONObject getJSON() {
-        var tag = getTag();
-        var json = preferences.getString(tag, "");
-        if (TextUtils.isEmpty(json)) {
-            load();
-            return null;
-        }
-        try {
-            return new JSONObject(json);
-        } catch (JSONException e) {
-            FileLog.e(e);
-            load();
-            return null;
-        }
-    }
-
-    protected void onLoadSuccess(ArrayList<JSONObject> responses, Delegate delegate) {
-        var tag = getTag();
-        var json = responses.size() > 0 ? responses.get(0) : null;
-        if (json == null) {
-            preferences.edit()
-                    .remove(tag + "_update_time")
-                    .remove(tag)
-                    .apply();
-        } else {
-            preferences.edit()
-                    .putLong(tag + "_update_time", System.currentTimeMillis())
-                    .putString(tag, json.toString())
-                    .apply();
-        }
-    }
-
-    private void onGetMessageSuccess(TLObject response, Delegate delegate) {
-        var tag = "#" + getTag();
-        final var res = (TLRPC.messages_Messages) response;
-        getMessagesController().removeDeletedMessagesFromArray(CHANNEL_METADATA_ID, res.messages);
-        ArrayList<JSONObject> responses = new ArrayList<>();
-        for (var message : res.messages) {
-            if (TextUtils.isEmpty(message.message) || !message.message.startsWith(tag)) {
-                continue;
-            }
-            try {
-                responses.add(new JSONObject(message.message.substring(tag.length()).trim()));
-            } catch (JSONException e) {
-                FileLog.e(e);
-            }
-        }
-        onLoadSuccess(responses, delegate);
-    }
-
-    public void load() {
-        load(false, null);
-    }
-
-    public void load(Delegate delegate) {
-        load(false, delegate);
-    }
-
-    private void load(boolean forceRefreshAccessHash, Delegate delegate) {
-        var tag = "#" + getTag();
-        TLRPC.TL_messages_search req = new TLRPC.TL_messages_search();
-        req.limit = 10;
-        req.offset_id = 0;
-        req.filter = new TLRPC.TL_inputMessagesFilterEmpty();
-        req.q = tag;
-        req.peer = getMessagesController().getInputPeer(-CHANNEL_METADATA_ID);
-        if (req.peer == null || req.peer.access_hash == 0 || forceRefreshAccessHash) {
-            TLRPC.TL_contacts_resolveUsername req1 = new TLRPC.TL_contacts_resolveUsername();
-            req1.username = CHANNEL_METADATA_NAME;
-            getConnectionsManager().sendRequest(req1, (response1, error1) -> {
-                if (error1 != null) {
-                    return;
-                }
-                if (!(response1 instanceof TLRPC.TL_contacts_resolvedPeer)) {
-                    return;
-                }
-                TLRPC.TL_contacts_resolvedPeer resolvedPeer = (TLRPC.TL_contacts_resolvedPeer) response1;
-                getMessagesController().putUsers(resolvedPeer.users, false);
-                getMessagesController().putChats(resolvedPeer.chats, false);
-                getMessagesStorage().putUsersAndChats(resolvedPeer.users, resolvedPeer.chats, false, true);
-                if ((resolvedPeer.chats == null || resolvedPeer.chats.size() == 0)) {
-                    return;
-                }
-                req.peer = new TLRPC.TL_inputPeerChannel();
-                req.peer.channel_id = resolvedPeer.chats.get(0).id;
-                req.peer.access_hash = resolvedPeer.chats.get(0).access_hash;
-                getConnectionsManager().sendRequest(req, (response, error) -> {
-                    if (error == null) {
-                        onGetMessageSuccess(response, delegate);
-                    } else {
-                        onError(error.text, delegate);
-                    }
-                });
-            });
-        } else {
-            getConnectionsManager().sendRequest(req, (response, error) -> {
-                if (error == null) {
-                    onGetMessageSuccess(response, delegate);
-                } else {
-                    load(true, delegate);
-                }
-            });
-        }
-    }
-
-    public interface Delegate {
-        void onTLResponse(TLRPC.TL_help_appUpdate res, String error);
-    }
+    abstract protected String getRequestParams();
 
     public static String getRequestExtra() {
         return " " +
@@ -178,8 +72,78 @@ public abstract class BaseRemoteHelper {
                 SharedConfig.pushString;
     }
 
+    protected String getJSON() {
+        var tag = getRequestMethod();
+        var json = preferences.getString(tag, "");
+        if (TextUtils.isEmpty(json)) {
+            load();
+            return null;
+        }
+        var updateTime = preferences.getLong(tag + "_update_time", 0);
+        if (Math.abs(System.currentTimeMillis() - updateTime) > 24 * 60 * 60 * 1000) {
+            load();
+        }
+        return json;
+    }
+
     public static String getTextFromInlineResult(TLRPC.BotInlineResult result) {
         return result.send_message != null ? result.send_message.message : result.description;
+    }
+
+    protected void onLoadSuccess(ArrayList<TLRPC.BotInlineResult> results, Delegate delegate) {
+        var result = !results.isEmpty() ? results.get(0) : null;
+        if (result == null) {
+            onLoadSuccess(null);
+        } else {
+            onLoadSuccess(getTextFromInlineResult(result));
+        }
+    }
+
+    public void onLoadSuccess(String result) {
+        var tag = getRequestMethod();
+        if (result == null) {
+            preferences.edit()
+                    .remove(tag + "_update_time")
+                    .remove(tag)
+                    .apply();
+        } else {
+            preferences.edit()
+                    .putLong(tag + "_update_time", System.currentTimeMillis())
+                    .putString(tag, result)
+                    .apply();
+        }
+    }
+
+    public void load() {
+        load(null);
+    }
+
+    private boolean loading;
+
+    public void load(Delegate delegate) {
+        var botInfo = Extra.getHelperBot();
+        if (botInfo == null) {
+            return;
+        }
+        if (!UserConfig.getInstance(UserConfig.selectedAccount).isClientActivated()) {
+            return;
+        }
+        if (loading) return;
+        loading = true;
+        getInlineBotHelper().query(botInfo,
+                getRequestMethod() + getRequestParams() + getRequestExtra(),
+                (results, error) -> {
+                    loading = false;
+                    if (error == null) {
+                        onLoadSuccess(results, delegate);
+                    } else {
+                        onError(error, delegate);
+                    }
+                });
+    }
+
+    public interface Delegate {
+        void onTLResponse(TLRPC.TL_help_appUpdate res, String error);
     }
 
     protected static List<TLRPC.MessageEntity> parseBotAPIEntities(MessageEntity[] botEntities, boolean emojiOnly) {
@@ -202,6 +166,10 @@ public abstract class BaseRemoteHelper {
                         case "underline" -> new TLRPC.TL_messageEntityUnderline();
                         case "strikethrough" -> new TLRPC.TL_messageEntityStrike();
                         case "spoiler" -> new TLRPC.TL_messageEntitySpoiler();
+                        //case "blockquote", "expandable_blockquote" -> new TLRPC.TL_messageEntityBlockquote();
+                        //case "code" -> new TLRPC.TL_messageEntityCode();
+                        //case "pre" -> new TLRPC.TL_messageEntityPre();
+                        //case "date_time" -> new TL_messageEntityFormattedDate();
                         case "text_link" -> new TLRPC.TL_messageEntityTextUrl();
                         case "custom_emoji" -> {
                             var emoji = new TLRPC.TL_messageEntityCustomEmoji();
@@ -219,20 +187,20 @@ public abstract class BaseRemoteHelper {
     }
 
     public static class MessageEntity {
-        @com.google.gson.annotations.SerializedName("type")
-        @com.google.gson.annotations.Expose
+        @SerializedName("type")
+        @Expose
         public String type;
-        @com.google.gson.annotations.SerializedName("offset")
-        @com.google.gson.annotations.Expose
+        @SerializedName("offset")
+        @Expose
         public Integer offset;
-        @com.google.gson.annotations.SerializedName("length")
-        @com.google.gson.annotations.Expose
+        @SerializedName("length")
+        @Expose
         public Integer length;
-        @com.google.gson.annotations.SerializedName("url")
-        @com.google.gson.annotations.Expose
+        @SerializedName("url")
+        @Expose
         public String url;
-        @com.google.gson.annotations.SerializedName("custom_emoji_id")
-        @com.google.gson.annotations.Expose
+        @SerializedName("custom_emoji_id")
+        @Expose
         public Long customEmojiId;
     }
 }

@@ -97,7 +97,7 @@ public class NekoLanguagesSelectActivity extends BaseFragment {
         });
 
         var menu = actionBar.createMenu();
-        var searchItem = menu.addItem(0, R.drawable.ic_ab_search).setIsSearchField(true)
+        var searchItem = menu.addItem(0, R.drawable.outline_header_search).setIsSearchField(true)
                 .setActionBarMenuItemSearchListener(new ActionBarMenuItem.ActionBarMenuItemSearchListener() {
                     @Override
                     public void onSearchCollapse() {
@@ -301,7 +301,7 @@ public class NekoLanguagesSelectActivity extends BaseFragment {
                 if (localeInfo.langCode.equals("app")) {
                     cell.setTextAndCheck(LocaleController.getString(R.string.TranslationTargetApp), checked, divider);
                 } else {
-                    cell.setTextAndValueAndCheck(localeInfo.name, localeInfo.nameLocalized, checked, divider);
+                    cell.setTextAndValueAndCheck(localeInfo.name, localeInfo.nameLocalized, checked, false, divider);
                 }
             } else {
                 TextCheckCell cell = (TextCheckCell) holder.itemView;

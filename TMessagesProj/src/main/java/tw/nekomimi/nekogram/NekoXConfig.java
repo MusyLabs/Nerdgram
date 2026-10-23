@@ -89,7 +89,7 @@ public class NekoXConfig {
     public static int currentAppId() {
         switch (customApi) {
             case -1:
-                return BuildConfig.APP_ID;
+                return BuildConfig.API_ID;
             case 0:
             case 1:
                 return BuildVars.OFFICAL_APP_ID;

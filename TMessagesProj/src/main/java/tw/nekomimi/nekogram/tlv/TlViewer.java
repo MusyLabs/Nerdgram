@@ -37,8 +37,16 @@ public class TlViewer {
             object.serializeToStream(data);
             var readData = new SerializedData(data.toByteArray());
             var jsonElement = TlBinaryReader.deserializeObject(TlReaders.READERS, readData);
-            var jsonFragment = new JsonActivity(jsonElement);
-            fragment.presentFragment(jsonFragment);
+            // JsonActivity requires the new UniversalAdapter framework (not in Nerdgram);
+            // show JSON in a simple dialog instead
+            var builder = new org.telegram.ui.ActionBar.AlertDialog.Builder(fragment.getParentActivity());
+            var textView = new android.widget.TextView(fragment.getParentActivity());
+            textView.setText(jsonElement.toString());
+            textView.setTextIsSelectable(true);
+            textView.setPadding(40, 40, 40, 40);
+            builder.setView(textView);
+            builder.setPositiveButton("OK", null);
+            builder.show();
             readData.cleanup();
             data.cleanup();
         } catch (Exception e) {
