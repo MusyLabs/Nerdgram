@@ -16,6 +16,7 @@ import android.text.Spannable;
 import android.util.TypedValue;
 import android.view.MotionEvent;
 import android.widget.EditText;
+import android.widget.TextView;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.FileLog;
@@ -23,6 +24,7 @@ import org.telegram.messenger.R;
 import org.telegram.ui.Components.spoilers.SpoilerEffect;
 import org.telegram.ui.Components.spoilers.SpoilersClickDetector;
 
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Stack;
@@ -69,6 +71,18 @@ public class EditTextEffects extends EditText {
     private Rect rect = new Rect();
     private boolean clipToPadding;
 
+    private static Field shadowRadiusField;
+
+    static {
+        try {
+            shadowRadiusField = TextView.class.getDeclaredField("mShadowRadius");
+            shadowRadiusField.setAccessible(true);
+        } catch (Throwable t) {
+            FileLog.e(t);
+            shadowRadiusField = null;
+        }
+    }
+
     public EditTextEffects(Context context) {
         super(context, null, 0, R.style.EditTextNoBackgroundStyle);
         inputTextAnimation = new InputTextAnimation(this);
@@ -76,6 +90,11 @@ public class EditTextEffects extends EditText {
 
         if (Looper.getMainLooper().getThread() == Thread.currentThread()) {
             clickDetector = new SpoilersClickDetector(this, spoilers, this::onSpoilerClicked);
+        }
+
+        try {
+            shadowRadiusField.set(this, 100_000f);
+        } catch (Exception ignored) {
         }
     }
 
@@ -310,6 +329,7 @@ public class EditTextEffects extends EditText {
 
     private static Boolean allowHackingTextCanvasCache;
     public static boolean allowHackingTextCanvas() {
+        if (shadowRadiusField != null) return false;
         if (allowHackingTextCanvasCache == null) {
             allowHackingTextCanvasCache = Build.VERSION.SDK_INT > Build.VERSION_CODES.KITKAT_WATCH && (
                 Build.MANUFACTURER == null ||

@@ -345,6 +345,10 @@ dependencies {
     implementation "cn.hutool:hutool-core:5.8.42"
     implementation "cn.hutool:hutool-crypto:5.8.42"
     implementation 'cn.hutool:hutool-http:5.8.42'
+    // Nerdgram: play integrity (ConnectionsManager) + credentials (PasskeysController)
+    implementation 'com.google.android.play:integrity:1.3.0'
+    implementation "androidx.credentials:credentials:1.6.0-alpha04"
+    implementation "androidx.credentials:credentials-play-services-auth:1.6.0-alpha04"
     // openpgp
     implementation project(":openpgp-api")
 

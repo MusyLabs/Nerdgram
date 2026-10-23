@@ -55,6 +55,10 @@ import java.util.Set;
 import tw.nekomimi.nekogram.transtale.popupwrapper.LanguageDetector;
 import ir.pouyatx.nerdgram.NaConfig;
 import ir.pouyatx.nerdgram.SummarizeTextButtonStatus;
+import app.nekogram.translator.exception.Http429Exception;
+import tw.nekomimi.nekogram.NekoConfig;
+import tw.nekomimi.nekogram.helpers.MessageHelper;
+import tw.nekomimi.nekogram.translator.Translator;
 
 public class TranslateController extends BaseController {
 
