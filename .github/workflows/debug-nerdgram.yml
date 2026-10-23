@@ -192,7 +192,8 @@ jobs:
         with:
           # Nerdgram: Gradle needs these for compileSdk 37 / build-tools 37.0.0 / cmake;
           # upstream build.yml installs the same set.
-          packages: 'platform-tools build-tools;37.0.0 platforms;android-37 cmake;3.22.1'
+          packages: 'platform-tools build-tools;37.0.0 platforms;android-37.0 cmake;3.22.1'
+          # Nerdgram: upstream build.yml uses platforms;android-37.0 (with .0); plain android-37 does not exist.
       - name: Install NDK
         run: |
           echo "y" | sdkmanager --install "ndk;27.2.12479018" --sdk_root=${ANDROID_SDK_ROOT} &> /dev/null
