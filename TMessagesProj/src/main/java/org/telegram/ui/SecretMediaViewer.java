@@ -629,7 +629,7 @@ public class SecretMediaViewer implements NotificationCenter.NotificationCenterD
                             width = height;
                             height = temp;
                         }
-                        aspectRatioFrameLayout.setAspectRatio(height == 0 ? 1 : (width * pixelWidthHeightRatio) / height, unappliedRotationDegrees);
+                        aspectRatioFrameLayout.setAspectRatio(height == 0 ? 1 : (width * pixelWidthHeightRatio) / height);
                     }
                 }
 

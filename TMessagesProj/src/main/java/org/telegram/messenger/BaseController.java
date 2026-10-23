@@ -88,4 +88,8 @@ public class BaseController {
     protected final MemberRequestsController getMemberRequestsController() {
         return parentAccountInstance.getMemberRequestsController();
     }
+
+    protected final InlineBotHelper getInlineBotHelper() {
+        return parentAccountInstance.getInlineBotHelper();
+    }
 }

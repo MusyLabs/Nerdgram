@@ -423,8 +423,6 @@ public abstract class BaseNekoSettingsActivity extends BaseFragment {
     }
 
     @Override
-
-    @Override
     public boolean isSupportEdgeToEdge() {
         return true;
     }
