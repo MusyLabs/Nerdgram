@@ -9,11 +9,14 @@ plugins {
     id 'idea'
     // Nerdgram (restored, dropped in v13.0.2 rebase): ObjectBox entities +
     // Kotlin serialization compiler plugin (see root build.gradle for versions).
-    // kapt is applied explicitly (before io.objectbox): with AGP 9 the Kotlin
-    // plugin is applied by AGP itself and the ObjectBox plugin no longer detects
-    // it, so its automatic 'Applied kotlin-kapt' never fires and MyObjectBox /
-    // TransItem_ are never generated -> unresolved references in Kotlin code.
-    id 'org.jetbrains.kotlin.kapt'
+    // Nerdgram: AGP 9's built-in Kotlin forbids org.jetbrains.kotlin.kapt
+    // ("not compatible with built-in Kotlin support"). Its replacement is
+    // AGP's own com.android.legacy-kapt (confirmed as the sanctioned path by
+    // ObjectBox 6.0.0-beta2+ release notes). Applied before io.objectbox so the
+    // ObjectBox plugin finds the kapt configuration and wires
+    // objectbox-processor into it; without this MyObjectBox / TransItem_ are
+    // never generated before kotlinc -> unresolved references in Kotlin code.
+    id 'com.android.legacy-kapt'
     id 'io.objectbox'
     id 'org.jetbrains.kotlin.plugin.serialization'
 }
