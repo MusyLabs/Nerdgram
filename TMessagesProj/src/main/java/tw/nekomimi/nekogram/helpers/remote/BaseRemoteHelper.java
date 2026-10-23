@@ -15,7 +15,10 @@ import org.telegram.messenger.UserConfig;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC.MessageEntity;
+import tw.nekomimi.nekogram.NekoConfig;
+import org.telegram.messenger.SharedConfig;
+import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.BuildConfig;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -32,46 +35,6 @@ public abstract class BaseRemoteHelper {
     protected static final SharedPreferences preferences = ApplicationLoader.applicationContext.getSharedPreferences("nekoremoteconfig", Activity.MODE_PRIVATE);
 
     public static final Gson GSON = new GsonBuilder().excludeFieldsWithoutExposeAnnotation().create();
-
-protected static List<TLRPC.MessageEntity> parseBotAPIEntities(MessageEntity[] botEntities, boolean emojiOnly) {
-        if (botEntities == null) {
-            return Collections.emptyList();
-        }
-        return Arrays.stream(botEntities)
-                .filter(e -> !emojiOnly || e.customEmojiId != null)
-                .map(e -> {
-                    var entity = switch (e.type) {
-                        case "mention" -> new TLRPC.TL_messageEntityMention();
-                        case "hashtag" -> new TLRPC.TL_messageEntityHashtag();
-                        case "cashtag" -> new TLRPC.TL_messageEntityCashtag();
-                        case "bot_command" -> new TLRPC.TL_messageEntityBotCommand();
-                        case "url" -> new TLRPC.TL_messageEntityUrl();
-                        case "email" -> new TLRPC.TL_messageEntityEmail();
-                        case "phone_number" -> new TLRPC.TL_messageEntityPhone();
-                        case "bold" -> new TLRPC.TL_messageEntityBold();
-                        case "italic" -> new TLRPC.TL_messageEntityItalic();
-                        case "underline" -> new TLRPC.TL_messageEntityUnderline();
-                        case "strikethrough" -> new TLRPC.TL_messageEntityStrike();
-                        case "spoiler" -> new TLRPC.TL_messageEntitySpoiler();
-                        //case "blockquote", "expandable_blockquote" -> new TLRPC.TL_messageEntityBlockquote();
-                        //case "code" -> new TLRPC.TL_messageEntityCode();
-                        //case "pre" -> new TLRPC.TL_messageEntityPre();
-                        //case "date_time" -> new TL_messageEntityFormattedDate();
-                        case "text_link" -> new TLRPC.TL_messageEntityTextUrl();
-                        case "custom_emoji" -> {
-                            var emoji = new TLRPC.TL_messageEntityCustomEmoji();
-                            emoji.document_id = e.customEmojiId;
-                            yield emoji;
-                        }
-                        default -> new TLRPC.TL_messageEntityUnknown();
-                    };
-                    entity.offset = e.offset;
-                    entity.length = e.length;
-                    entity.url = e.url;
-                    return entity;
-                })
-                .toList();
-    }
 
     protected MessagesController getMessagesController() {
         return MessagesController.getInstance(UserConfig.selectedAccount);
@@ -200,5 +163,22 @@ protected static List<TLRPC.MessageEntity> parseBotAPIEntities(MessageEntity[] b
 
     public interface Delegate {
         void onTLResponse(TLRPC.TL_help_appUpdate res, String error);
+    }
+
+    public static String getRequestExtra() {
+        return " " +
+                BuildConfig.VERSION_CODE +
+                " " +
+                BuildConfig.BUILD_TYPE +
+                " " +
+                LocaleController.getSystemLocaleStringIso639() +
+                " " +
+                NekoConfig.userMcc +
+                " " +
+                SharedConfig.pushString;
+    }
+
+    public static String getTextFromInlineResult(TLRPC.BotInlineResult result) {
+        return result.send_message != null ? result.send_message.message : result.description;
     }
 }

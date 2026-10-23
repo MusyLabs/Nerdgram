@@ -201,7 +201,7 @@ public abstract class BaseNekoSettingsActivity extends BaseFragment {
         return null;
     }
 
-    protected abstract void onItemClick(View view, int position, float x, float y);
+    protected void onItemClick(View view, int position, float x, float y) {}
 
     protected boolean onItemLongClick(View view, int position, float x, float y) {
         return false;
@@ -211,7 +211,7 @@ public abstract class BaseNekoSettingsActivity extends BaseFragment {
         return new BaseListAdapter(context) {};
     }
 
-    protected abstract String getActionBarTitle();
+    protected String getActionBarTitle() { return ""; }
 
     protected void showRestartBulletin() {
         BulletinFactory.of(this).createErrorBulletin(LocaleController.formatString(R.string.RestartAppToTakeEffect)).show();

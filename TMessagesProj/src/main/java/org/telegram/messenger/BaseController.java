@@ -1,7 +1,7 @@
 package org.telegram.messenger;
 
 import org.telegram.tgnet.ConnectionsManager;
-import tw.nekomimi.nekogram.helpers.InlineBotHelper;
+import tw.nekomimi.nekogram.helpers.UserHelper;
 import org.telegram.ui.Components.Paint.PersistColorPalette;
 
 public class BaseController {
@@ -90,7 +90,7 @@ public class BaseController {
         return parentAccountInstance.getMemberRequestsController();
     }
 
-    protected final InlineBotHelper getInlineBotHelper() {
-        return parentAccountInstance.getInlineBotHelper();
+    protected final UserHelper getUserHelper() {
+        return parentAccountInstance.getUserHelper();
     }
 }

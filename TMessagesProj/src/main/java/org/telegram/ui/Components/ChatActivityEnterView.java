@@ -6361,8 +6361,8 @@ public class ChatActivityEnterView extends FrameLayout implements
                     var clip = uriContent.getClip();
                     ArrayList<SendMessagesHelper.SendingMediaInfo> paths = new ArrayList<>();
                     for (int i = 0; i < clip.getItemCount(); i++) {
-                        var uri = clip.getItemAt(i).getUri();
-                        var mimeType = clip.getDescription().getMimeType(i);
+                        final android.net.Uri uri = clip.getItemAt(i).getUri();
+                        final String mimeType = clip.getDescription().getMimeType(i);
                         if (payload.getSource() == ContentInfoCompat.SOURCE_INPUT_METHOD &&
                                 clip.getItemCount() == 1 &&
                                 (mimeType.equalsIgnoreCase("image/gif") || SendMessagesHelper.shouldSendWebPAsSticker(null, uri))) {
