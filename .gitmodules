@@ -35,3 +35,7 @@
 [submodule "TMessagesProj/jni/third_party/libyuv"]
 	path = TMessagesProj/jni/third_party/libyuv
 	url = https://chromium.googlesource.com/libyuv/libyuv
+
+[submodule "TMessagesProj_Modules/media"]
+	path = TMessagesProj_Modules/media
+	url = https://github.com/Nekogram/media.git

@@ -199,6 +199,7 @@ jobs:
       - name: Checkout Library
         run: |
           git submodule update --init 'TMessagesProj/lib/*'
+          git submodule update --init TMessagesProj_Modules/media
       - name: Fetch Status
         run: |
           sed -i 's/\/\/\///g' settings.gradle
