@@ -6322,7 +6322,6 @@ public class ChatActivityEnterView extends FrameLayout implements
                 }
             }
 
-            @Override
     private void sendPhoto(String mime, Uri uri, boolean notify, int scheduleDate) {
         if (messageSendPreview != null) {
             messageSendPreview.dismiss(true);
