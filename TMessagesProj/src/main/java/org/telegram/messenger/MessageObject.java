@@ -49,10 +49,7 @@ import androidx.annotation.NonNull;
 import androidx.collection.LongSparseArray;
 import androidx.core.graphics.ColorUtils;
 
-import top.qwq2333.nullgram.utils.StringUtils;
-import xyz.nextalone.nagram.NaConfig;
-import xyz.nextalone.nagram.helper.MessageHelper;
-import xyz.nextalone.nagram.ui.syntaxhighlight.SyntaxHighlight;
+import tw.nekomimi.nekogram.syntaxhighlight.SyntaxHighlight;
 
 import org.telegram.PhoneFormat.PhoneFormat;
 import org.telegram.messenger.browser.Browser;
@@ -1959,12 +1956,6 @@ public class MessageObject {
         TLRPC.User fromUser = null;
         if (message.from_id instanceof TLRPC.TL_peerUser) {
             fromUser = getUser(users, sUsers, message.from_id.user_id);
-        }
-
-        if (generateLayout && messageOwner.message != null && NaConfig.INSTANCE.getEnablePanguOnReceiving().Bool()) {
-            var pair = StringUtils.spacingText(messageOwner.message, messageOwner.entities);
-            messageOwner.message = pair.getFirst();
-            messageOwner.entities = pair.getSecond();
         }
 
         updateMessageText(users, chats, sUsers, sChats);
@@ -6143,7 +6134,6 @@ public class MessageObject {
                 } else {
                     messageText = messageOwner.message;
                 }
-                messageText = MessageHelper.INSTANCE.zalgoFilter(messageText);
             }
         }
 
@@ -8354,7 +8344,7 @@ public class MessageObject {
                 linksCount++;
                 spannable.setSpan(new URLSpanNoUnderline(url, run), run.start, run.end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                 if (run.urlEntity instanceof TLRPC.TL_messageEntityHashtag && run.urlEntity.length > 6 && run.urlEntity.length < 10) {
-                    SyntaxHighlight.highlight(run, spannable);
+                    SyntaxHighlight.highlightColor(spannable, run.start, run.end);
                 }
             } else if (run.urlEntity instanceof TLRPC.TL_messageEntityEmail) {
                 if (linksCount >= MediaDataController.MAX_LINKS_COUNT) continue;
@@ -8404,7 +8394,7 @@ public class MessageObject {
             } else if ((run.flags & TextStyleSpan.FLAG_STYLE_MONO) != 0) {
                 spannable.setSpan(new URLSpanMono(spannable, run.start, run.end, t, run), run.start, run.end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                 if (run.urlEntity instanceof TLRPC.TL_messageEntityPre) {
-                    SyntaxHighlight.highlight(run, spannable);
+                    SyntaxHighlight.highlightColor(spannable, run.start, run.end);
                 }
             } else {
                 setRun = true;
@@ -11524,10 +11514,6 @@ public class MessageObject {
                     }
                     try {
                         String query = TextUtils.isEmpty(performer) ? title : performer + " - " + title;
-                        String custom_api = NaConfig.INSTANCE.getCustomArtworkApi().String();
-                        if (!Objects.equals(custom_api, "")) {
-                            return custom_api + URLEncoder.encode(query, "UTF-8");
-                        }
                         return "athumb://itunes.apple.com/search?term=" + URLEncoder.encode(query, "UTF-8") + "&entity=song&limit=4" + (small ? "&s=1" : "");
                     } catch (Exception ignore) {
 
