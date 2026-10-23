@@ -423,9 +423,6 @@ public abstract class BaseNekoSettingsActivity extends BaseFragment {
     }
 
     @Override
-    public Theme.ResourcesProvider getResourceProvider() {
-        return resourcesProvider;
-    }
 
     @Override
     public boolean isSupportEdgeToEdge() {
