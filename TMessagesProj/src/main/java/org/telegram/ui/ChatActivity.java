@@ -4881,7 +4881,7 @@ public class ChatActivity extends BaseFragment implements
                 toTheBeginning = headerItem.lazilyAddSubItem(nkheaderbtn_to_the_beginning, R.drawable.ic_upward, LocaleController.getString(R.string.ToTheBeginning));
                 toTheMessage = headerItem.lazilyAddSubItem(nkheaderbtn_to_the_message, R.drawable.msg_go_up, LocaleController.getString(R.string.ToTheMessage));
                 hideTitleItem = headerItem.lazilyAddSubItem(nkheaderbtn_hide_title, R.drawable.hide_title, LocaleController.getString(R.string.HideTitle));
-                reloadMessagesItem = headerItem.lazilyAddSubItem(nkheaderbtn_reload_messages, R.drawable.quantum_ic_refresh_white_24, LocaleController.getString(R.string.ClearCache));
+                reloadMessagesItem = headerItem.lazilyAddSubItem(nkheaderbtn_reload_messages, R.drawable.baseline_sync_white_24, LocaleController.getString(R.string.ClearCache));
                 if (ChatObject.isMegagroup(currentChat) || currentChat != null && !ChatObject.isChannel(currentChat)) {
                     headerItem.lazilyAddSubItem(nkheaderbtn_zibi, R.drawable.msg_delete, LocaleController.getString("DeleteAllFromSelf", R.string.DeleteAllFromSelf));
                 }
