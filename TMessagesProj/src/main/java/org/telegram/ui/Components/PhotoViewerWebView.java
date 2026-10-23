@@ -33,7 +33,7 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
-import com.google.android.exoplayer2.ExoPlayer;
+import androidx.media3.exoplayer.ExoPlayer;
 
 import org.json.JSONObject;
 import org.telegram.messenger.AndroidUtilities;
@@ -751,7 +751,7 @@ public class PhotoViewerWebView extends FrameLayout {
                 webView.loadDataWithBaseURL("https://messenger.telegram.org/", String.format(Locale.US, bos.toString("UTF-8"), currentYoutubeId, seekToTime), "text/html", "UTF-8", "https://youtube.com");
             } else {
                 HashMap<String, String> args = new HashMap<>();
-                args.put("Referer", "messenger.telegram.org");
+                args.put("Referer", "https://messenger.telegram.org");
                 webView.loadUrl(webPage.embed_url, args);
             }
         } catch (Exception e) {
