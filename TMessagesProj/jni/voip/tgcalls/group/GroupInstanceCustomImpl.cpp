@@ -3,14 +3,14 @@
 #include <memory>
 #include <iomanip>
 
-#include "../../tgcalls/tgcalls/Instance.h"
-#include "../../tgcalls/tgcalls/VideoCaptureInterfaceImpl.h"
-#include "../../tgcalls/tgcalls/VideoCapturerInterface.h"
-#include "../../tgcalls/tgcalls/CodecSelectHelper.h"
-#include "../../tgcalls/tgcalls/Message.h"
-#include "../../tgcalls/tgcalls/platform/PlatformInterface.h"
-#include "../../tgcalls/tgcalls/StaticThreads.h"
-#include "../../tgcalls/tgcalls/group/GroupNetworkManager.h"
+#include "../../../tgcalls/tgcalls/Instance.h"
+#include "../../../tgcalls/tgcalls/VideoCaptureInterfaceImpl.h"
+#include "../../../tgcalls/tgcalls/VideoCapturerInterface.h"
+#include "../../../tgcalls/tgcalls/CodecSelectHelper.h"
+#include "../../../tgcalls/tgcalls/Message.h"
+#include "../../../tgcalls/tgcalls/platform/PlatformInterface.h"
+#include "../../../tgcalls/tgcalls/StaticThreads.h"
+#include "../../../tgcalls/tgcalls/group/GroupNetworkManager.h"
 
 #include "api/audio_codecs/audio_decoder_factory_template.h"
 #include "api/audio_codecs/audio_encoder_factory_template.h"
@@ -42,22 +42,22 @@
 #include "api/peer_connection_interface.h"
 #include "api/enable_media.h"
 
-#include "../../tgcalls/tgcalls/ChannelManager.h"
-#include "../../tgcalls/tgcalls/AudioFrame.h"
-#include "../../tgcalls/tgcalls/ThreadLocalObject.h"
-#include "../../tgcalls/tgcalls/Manager.h"
-#include "../../tgcalls/tgcalls/NetworkManager.h"
-#include "../../tgcalls/tgcalls/VideoCaptureInterfaceImpl.h"
-#include "../../tgcalls/tgcalls/platform/PlatformInterface.h"
-#include "../../tgcalls/tgcalls/LogSinkImpl.h"
-#include "../../tgcalls/tgcalls/CodecSelectHelper.h"
-#include "../../tgcalls/tgcalls/group/AudioStreamingPart.h"
-#include "../../tgcalls/tgcalls/group/VideoStreamingPart.h"
-#include "../../tgcalls/tgcalls/group/AudioDeviceHelper.h"
-#include "../../tgcalls/tgcalls/group/FakeAudioDeviceModule.h"
-#include "../../tgcalls/tgcalls/group/StreamingMediaContext.h"
+#include "../../../tgcalls/tgcalls/ChannelManager.h"
+#include "../../../tgcalls/tgcalls/AudioFrame.h"
+#include "../../../tgcalls/tgcalls/ThreadLocalObject.h"
+#include "../../../tgcalls/tgcalls/Manager.h"
+#include "../../../tgcalls/tgcalls/NetworkManager.h"
+#include "../../../tgcalls/tgcalls/VideoCaptureInterfaceImpl.h"
+#include "../../../tgcalls/tgcalls/platform/PlatformInterface.h"
+#include "../../../tgcalls/tgcalls/LogSinkImpl.h"
+#include "../../../tgcalls/tgcalls/CodecSelectHelper.h"
+#include "../../../tgcalls/tgcalls/group/AudioStreamingPart.h"
+#include "../../../tgcalls/tgcalls/group/VideoStreamingPart.h"
+#include "../../../tgcalls/tgcalls/group/AudioDeviceHelper.h"
+#include "../../../tgcalls/tgcalls/group/FakeAudioDeviceModule.h"
+#include "../../../tgcalls/tgcalls/group/StreamingMediaContext.h"
 #ifdef WEBRTC_IOS
-#include "../../tgcalls/tgcalls/platform/darwin/iOS/tgcalls_audio_device_module_ios.h"
+#include "../../../tgcalls/tgcalls/platform/darwin/iOS/tgcalls_audio_device_module_ios.h"
 #endif
 #include <mutex>
 #include <random>
@@ -73,10 +73,10 @@
 #include "../../rnnoise/include/rnnoise.h"
 #endif
 
-#include "../../tgcalls/tgcalls/group/GroupJoinPayloadInternal.h"
-#include "../../tgcalls/tgcalls/group/FieldTrialsConfig.h"
+#include "../../../tgcalls/tgcalls/group/GroupJoinPayloadInternal.h"
+#include "../../../tgcalls/tgcalls/group/FieldTrialsConfig.h"
 
-#include "../../tgcalls/tgcalls/third-party/json11.hpp"
+#include "../../../tgcalls/tgcalls/third-party/json11.hpp"
 
 #include "common_video/h264/h264_common.h"
 #include "common_video/h264/h264_bitstream_parser.h"

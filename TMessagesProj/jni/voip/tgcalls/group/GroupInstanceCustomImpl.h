@@ -7,8 +7,8 @@
 #include <memory>
 #include <map>
 
-#include "../../tgcalls/tgcalls/Instance.h"
-#include "../../tgcalls/tgcalls/group/GroupInstanceImpl.h"
+#include "../../../tgcalls/tgcalls/Instance.h"
+#include "../../../tgcalls/tgcalls/group/GroupInstanceImpl.h"
 
 namespace tgcalls {
 
