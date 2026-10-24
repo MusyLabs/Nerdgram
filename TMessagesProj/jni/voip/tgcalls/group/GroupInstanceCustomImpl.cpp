@@ -42,22 +42,22 @@
 #include "api/peer_connection_interface.h"
 #include "api/enable_media.h"
 
-#include "ChannelManager.h"
-#include "AudioFrame.h"
-#include "ThreadLocalObject.h"
-#include "Manager.h"
-#include "NetworkManager.h"
+#include "../../tgcalls/tgcalls/ChannelManager.h"
+#include "../../tgcalls/tgcalls/AudioFrame.h"
+#include "../../tgcalls/tgcalls/ThreadLocalObject.h"
+#include "../../tgcalls/tgcalls/Manager.h"
+#include "../../tgcalls/tgcalls/NetworkManager.h"
 #include "../../tgcalls/tgcalls/VideoCaptureInterfaceImpl.h"
 #include "../../tgcalls/tgcalls/platform/PlatformInterface.h"
-#include "LogSinkImpl.h"
+#include "../../tgcalls/tgcalls/LogSinkImpl.h"
 #include "../../tgcalls/tgcalls/CodecSelectHelper.h"
-#include "AudioStreamingPart.h"
-#include "VideoStreamingPart.h"
-#include "AudioDeviceHelper.h"
-#include "FakeAudioDeviceModule.h"
-#include "StreamingMediaContext.h"
+#include "../../tgcalls/tgcalls/group/AudioStreamingPart.h"
+#include "../../tgcalls/tgcalls/group/VideoStreamingPart.h"
+#include "../../tgcalls/tgcalls/group/AudioDeviceHelper.h"
+#include "../../tgcalls/tgcalls/group/FakeAudioDeviceModule.h"
+#include "../../tgcalls/tgcalls/group/StreamingMediaContext.h"
 #ifdef WEBRTC_IOS
-#include "platform/darwin/iOS/tgcalls_audio_device_module_ios.h"
+#include "../../tgcalls/tgcalls/platform/darwin/iOS/tgcalls_audio_device_module_ios.h"
 #endif
 #include <mutex>
 #include <random>
@@ -70,13 +70,13 @@
 #endif
 
 #if USE_RNNOISE
-#include "rnnoise.h"
+#include "../../rnnoise/include/rnnoise.h"
 #endif
 
-#include "GroupJoinPayloadInternal.h"
-#include "FieldTrialsConfig.h"
+#include "../../tgcalls/tgcalls/group/GroupJoinPayloadInternal.h"
+#include "../../tgcalls/tgcalls/group/FieldTrialsConfig.h"
 
-#include "third-party/json11.hpp"
+#include "../../tgcalls/tgcalls/third-party/json11.hpp"
 
 #include "common_video/h264/h264_common.h"
 #include "common_video/h264/h264_bitstream_parser.h"
