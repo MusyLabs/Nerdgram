@@ -236,7 +236,7 @@ public class SessionCell extends FrameLayout {
                 timeText = LocaleController.stringForMessageListDate(session.date_active);
             }
 
-            if (!session.official_app && session.api_id != BuildConfig.API_ID) {
+            if (!session.official_app && session.api_id != BuildConfig.APP_ID) {
                 if (stringBuilder.length() != 0) {
                     stringBuilder.append(", ");
                 }

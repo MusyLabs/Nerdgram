@@ -199,6 +199,8 @@ public class StickerSizePreviewMessagesCell extends LinearLayout {
                 invalidate();
             }
         }
+        shadowDrawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+        shadowDrawable.draw(canvas);
     }
 
     @Override

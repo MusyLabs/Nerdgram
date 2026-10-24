@@ -30,6 +30,7 @@
 #include "NativeByteBuffer.h"
 #include "BuffersStorage.h"
 #include "Connection.h"
+#include "TLSHello.h"
 #include <random>
 
 #ifndef EPOLLRDHUP
@@ -663,11 +664,6 @@ void ConnectionSocket::openConnection(std::string address, uint16_t port, std::s
         }
     } else {
         proxyAuthState = 0;
-        if ((socketFd = socket(ipv6 ? AF_INET6 : AF_INET, SOCK_STREAM, 0)) < 0) {
-            if (LOGS_ENABLED) DEBUG_E("connection(%p) can't create socket", this);
-            closeSocket(1, -1);
-            return;
-        }
         if (ipv6) {
             socketAddress6.sin6_family = AF_INET6;
             socketAddress6.sin6_port = htons(port);
@@ -709,6 +705,11 @@ void ConnectionSocket::openConnection(std::string address, uint16_t port, std::s
 }
 
 void ConnectionSocket::openConnectionInternal(bool ipv6) {
+    if ((socketFd = socket(ipv6 ? AF_INET6 : AF_INET, SOCK_STREAM, 0)) < 0) {
+        if (LOGS_ENABLED) DEBUG_E("connection(%p) can't create socket", this);
+        closeSocket(1, -1);
+        return;
+    }
     int epolFd = ConnectionsManager::getInstance(instanceNum).epolFd;
     int yes = 1;
     if (setsockopt(socketFd, IPPROTO_TCP, TCP_NODELAY, &yes, sizeof(int))) {

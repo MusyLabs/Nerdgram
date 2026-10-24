@@ -55,10 +55,6 @@ import java.util.Set;
 import tw.nekomimi.nekogram.transtale.popupwrapper.LanguageDetector;
 import ir.pouyatx.nerdgram.NaConfig;
 import ir.pouyatx.nerdgram.SummarizeTextButtonStatus;
-import app.nekogram.translator.exception.Http429Exception;
-import tw.nekomimi.nekogram.NekoConfig;
-import tw.nekomimi.nekogram.helpers.MessageHelper;
-import tw.nekomimi.nekogram.translator.Translator;
 
 public class TranslateController extends BaseController {
 
@@ -202,36 +198,6 @@ public class TranslateController extends BaseController {
             )
         );
     }
-    public static boolean isTranslatable(MessageObject messageObject, boolean manually) {
-        return (
-            messageObject != null &&
-            messageObject.messageOwner != null &&
-            (!messageObject.isOutOwner() || manually) &&
-            !messageObject.isRestrictedMessage &&
-            !messageObject.isSponsored() &&
-            (
-                messageObject.type == MessageObject.TYPE_TEXT ||
-                messageObject.type == MessageObject.TYPE_VIDEO ||
-                messageObject.type == MessageObject.TYPE_PHOTO ||
-                messageObject.type == MessageObject.TYPE_VOICE ||
-                messageObject.type == MessageObject.TYPE_ROUND_VIDEO ||
-                messageObject.type == MessageObject.TYPE_FILE ||
-                messageObject.type == MessageObject.TYPE_MUSIC ||
-                messageObject.type == MessageObject.TYPE_POLL ||
-                messageObject.type == MessageObject.TYPE_ARTICLE
-            ) && (
-                !TextUtils.isEmpty(messageObject.messageOwner.message) ||
-                MessageObject.getMedia(messageObject) instanceof TLRPC.TL_messageMediaPoll ||
-                messageObject.messageOwner.rich_message != null ||
-                (
-                    messageObject.messageOwner.voiceTranscriptionOpen &&
-                    !TextUtils.isEmpty(messageObject.messageOwner.voiceTranscription) &&
-                    messageObject.messageOwner.voiceTranscriptionFinal
-                )
-            )
-        );
-    }
-
 
     public boolean isDialogTranslatable(long dialogId) {
         return (

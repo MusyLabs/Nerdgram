@@ -669,11 +669,6 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
         }
     }
 
-    @Override
-    public void setFrontface(boolean frontface) {
-        isFrontface = frontface;
-    }
-
     public void togglePause() {
         if (recording) {
             cancelled = recordedTime < 800;

@@ -1449,11 +1449,11 @@ public class CameraScanActivity extends BaseFragment {
                 onNoQrFound();
                 return null;
             }
-            if (any) return new QrResult(text, bounds);
             if (delegate != null && !delegate.validateQr(text)) {
                 onNoQrFound();
                 return null;
             }
+            if (any) return new QrResult(text, bounds);
             if (needGalleryButton) {
                 Uri uri = Uri.parse(text);
                 String path = uri.getPath().replace("/", "");

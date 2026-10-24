@@ -1,6 +1,5 @@
 package org.telegram.ui.Components;
 
-import java.util.Arrays;
 import static org.telegram.messenger.AndroidUtilities.dp;
 import static org.telegram.messenger.AndroidUtilities.dpf2;
 import static org.telegram.messenger.AndroidUtilities.lerp;

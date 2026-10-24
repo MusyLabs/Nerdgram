@@ -67,7 +67,6 @@ import org.telegram.messenger.ChatThemeController;
 import org.telegram.utils.code.highlight.CodeHighlighting;
 import org.telegram.messenger.ContactsController;
 import org.telegram.messenger.DialogObject;
-import org.telegram.messenger.ChatThemeController;
 import org.telegram.messenger.DownloadController;
 import org.telegram.messenger.Emoji;
 import org.telegram.messenger.FileLoader;
@@ -2660,15 +2659,6 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
             drawMention = false;
         }
 
-        if (handleCurrentPreviewData() != null && !useForceThreeLines) {
-            int showUserIconsW = dp(18) + dp(4); // 4 => padding
-            messageNameLeft += showUserIconsW;
-
-            if (!SharedConfig.useThreeLinesLayout || hasTags()) {
-                messageLeft += showUserIconsW;
-                messageWidth -= showUserIconsW;
-            }
-        }
         drawGramTransfer = !drawError && customDialog == null && !isFolderCell() && !isForumCell() && !isDialogFolder()
             && (unreadCount > 0 || markUnread)
             && message != null && !message.isOutOwner()
@@ -2698,6 +2688,15 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                 typingLeft += dp(32);
                 buttonLeft += dp(32);
                 messageNameLeft += dp(32);
+            }
+        }
+        if (handleCurrentPreviewData() != null && !useForceThreeLines) {
+            int showUserIconsW = dp(18) + dp(4); // 4 => padding
+            messageNameLeft += showUserIconsW;
+
+            if (!SharedConfig.useThreeLinesLayout || hasTags()) {
+                messageLeft += showUserIconsW;
+                messageWidth -= showUserIconsW;
             }
         }
 
@@ -4768,6 +4767,20 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                 canvas.restore();
             }
 
+            if (drawGramTransfer) {
+                if (gramTransferDrawable == null) {
+                    gramTransferDrawable = (LayerDrawable) ContextCompat.getDrawable(getContext(), R.drawable.dialog_gram_transfer).mutate();
+                }
+                final int color = Theme.getColor(isCounterMuted()
+                    ? Theme.key_chats_unreadCounterMuted : Theme.key_chats_unreadCounter, resourcesProvider);
+                if (gramTransferColor != color) {
+                    gramTransferDrawable.getDrawable(0).setColorFilter(new PorterDuffColorFilter(gramTransferColor = color, PorterDuff.Mode.SRC_IN));
+                }
+                final int top = countTop + (dp(BADGE_SIZE) - dp(28)) / 2;
+                gramTransferDrawable.setBounds(gramTransferLeft, top, gramTransferLeft + dp(28), top + dp(28));
+                gramTransferDrawable.setAlpha((int) ((1.0f - reorderIconProgress) * 255));
+                gramTransferDrawable.draw(canvas);
+            }
             if (handleCurrentPreviewData() != null && avatarGroupSenderImage.hasImageSet() && !useForceThreeLines) {
                 int showUserIconsW = dp(18) + dp(4); // 4 => padding
                 StoriesUtilities.AvatarStoryParams params = new StoriesUtilities.AvatarStoryParams(false);
@@ -4811,20 +4824,6 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                 if (animateAvatar) {
                     canvas.restore();
                 }
-            }
-            if (drawGramTransfer) {
-                if (gramTransferDrawable == null) {
-                    gramTransferDrawable = (LayerDrawable) ContextCompat.getDrawable(getContext(), R.drawable.dialog_gram_transfer).mutate();
-                }
-                final int color = Theme.getColor(isCounterMuted()
-                    ? Theme.key_chats_unreadCounterMuted : Theme.key_chats_unreadCounter, resourcesProvider);
-                if (gramTransferColor != color) {
-                    gramTransferDrawable.getDrawable(0).setColorFilter(new PorterDuffColorFilter(gramTransferColor = color, PorterDuff.Mode.SRC_IN));
-                }
-                final int top = countTop + (dp(BADGE_SIZE) - dp(28)) / 2;
-                gramTransferDrawable.setBounds(gramTransferLeft, top, gramTransferLeft + dp(28), top + dp(28));
-                gramTransferDrawable.setAlpha((int) ((1.0f - reorderIconProgress) * 255));
-                gramTransferDrawable.draw(canvas);
             }
 
             if (thumbsCount > 0 && updateHelper.typingProgres != 1f) {

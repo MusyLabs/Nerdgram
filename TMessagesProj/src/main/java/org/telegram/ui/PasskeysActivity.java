@@ -19,7 +19,6 @@ import android.widget.TextView;
 
 import androidx.annotation.Keep;
 import androidx.annotation.NonNull;
-import androidx.annotation.RequiresApi;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.LocaleController;
@@ -104,6 +103,9 @@ public class PasskeysActivity extends BaseFragment {
             addPasskeyRow = items.size();
             items.add(UItem.asButton(-1, R.drawable.msg_qrcode, getString(R.string.CreatePassQR)).accent());
         }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            items.add(UItem.asButton(-2, R.drawable.menu_settings, getString(R.string.Settings)).accent());
+        }
         items.add(UItem.asShadow(AndroidUtilities.replaceArrows(AndroidUtilities.replaceSingleTag(getString(R.string.PassQRAbout) + "\n\n" + getString(R.string.PasskeyInfo), () -> {
             showLearnSheet(getContext(), currentAccount, resourceProvider, passkeys.size() + 1 <= getMessagesController().config.passkeysAccountPasskeysMax.get());
         }), true)));
@@ -173,6 +175,8 @@ public class PasskeysActivity extends BaseFragment {
                     added(passkey);
                 }
             });
+        } else if (item.id == -2) {
+            PasskeysController.openSettings(getParentActivity());
         } else if (item.object != null) {
             openMenu(view);
         }

@@ -161,9 +161,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-import ir.pouyatx.nerdgram.helper.LocalPeerColorHelper;
 import me.vkryl.core.BitwiseUtils;
 import me.vkryl.core.reference.ReferenceList;
+import ir.pouyatx.nerdgram.helper.LocalPeerColorHelper;
 
 public class PeerColorActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 

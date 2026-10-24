@@ -2363,9 +2363,6 @@ public class Theme {
 
     public static TextPaint profile_aboutTextPaint;
     public static Drawable profile_verifiedDrawable;
-    public static Drawable profile_verifiedCatDrawable;
-    public static Drawable chat_arrowDrawable;
-    public static Drawable chat_blockDrawable;
     public static Drawable profile_verifiedCheckDrawable;
 
     public static Paint chat_docBackPaint;
@@ -9036,9 +9033,6 @@ public class Theme {
             Resources resources = context.getResources();
 
             profile_verifiedDrawable = resources.getDrawable(R.drawable.verified_area).mutate();
-        profile_verifiedCatDrawable = resources.getDrawable(R.drawable.black_cat_18dp).mutate();
-        chat_arrowDrawable = resources.getDrawable(R.drawable.search_arrow).mutate();
-        chat_blockDrawable = resources.getDrawable(R.drawable.block_msg).mutate();
             profile_verifiedCheckDrawable = resources.getDrawable(R.drawable.verified_check).mutate();
 
             applyProfileTheme();

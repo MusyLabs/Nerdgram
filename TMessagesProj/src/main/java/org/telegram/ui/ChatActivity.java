@@ -1375,7 +1375,6 @@ public class ChatActivity extends BaseFragment implements
 
     public final static int OPTION_COPY_PHOTO = 150;
     public final static int OPTION_COPY_PHOTO_AS_STICKER = 151;
-    public final static int OPTION_OPEN_IN = 83;
 
     private boolean isChannelBottomMuteView = false;
 
@@ -4882,7 +4881,7 @@ public class ChatActivity extends BaseFragment implements
                 toTheBeginning = headerItem.lazilyAddSubItem(nkheaderbtn_to_the_beginning, R.drawable.ic_upward, LocaleController.getString(R.string.ToTheBeginning));
                 toTheMessage = headerItem.lazilyAddSubItem(nkheaderbtn_to_the_message, R.drawable.msg_go_up, LocaleController.getString(R.string.ToTheMessage));
                 hideTitleItem = headerItem.lazilyAddSubItem(nkheaderbtn_hide_title, R.drawable.hide_title, LocaleController.getString(R.string.HideTitle));
-                reloadMessagesItem = headerItem.lazilyAddSubItem(nkheaderbtn_reload_messages, R.drawable.baseline_sync_white_24, LocaleController.getString(R.string.ClearCache));
+                reloadMessagesItem = headerItem.lazilyAddSubItem(nkheaderbtn_reload_messages, R.drawable.quantum_ic_refresh_white_24, LocaleController.getString(R.string.ClearCache));
                 if (ChatObject.isMegagroup(currentChat) || currentChat != null && !ChatObject.isChannel(currentChat)) {
                     headerItem.lazilyAddSubItem(nkheaderbtn_zibi, R.drawable.msg_delete, LocaleController.getString("DeleteAllFromSelf", R.string.DeleteAllFromSelf));
                 }
@@ -43321,7 +43320,7 @@ public class ChatActivity extends BaseFragment implements
                     }
                     if (!handled) {
                         try {
-                            AndroidUtilities.openForView(message, getParentActivity(), themeDelegate, false);
+                            AndroidUtilities.openForView(message, getParentActivity());
                         } catch (Exception e) {
                             FileLog.e(e);
                             alertUserOpenError(message);
@@ -48773,10 +48772,6 @@ public class ChatActivity extends BaseFragment implements
                                     icons.add(R.drawable.msg_addbot);
                                 }
                             }
-                        } else if (NekoConfig.showOpenIn && selectedObject.isVideo() && !noforwardsOrPaidMedia && !selectedObject.hasRevealedExtendedMedia() && !selectedObject.needDrawBluredPreview()) {
-                            items.add(LocaleController.getString(R.string.OpenInExternalApp));
-                            options.add(OPTION_OPEN_IN);
-                            icons.add(R.drawable.msg_openin);
                         } else if (selectedObject.isMusic() && !noforwardsOrPaidMedia && !selectedObject.isVoiceOnce() && !selectedObject.isRoundOnce()) {
                             items.add(LocaleController.getString(R.string.SaveToMusic));
                             options.add(OPTION_SAVE_TO_DOWNLOADS_OR_MUSIC);
@@ -48803,11 +48798,6 @@ public class ChatActivity extends BaseFragment implements
                                 items.add(LocaleController.getString(R.string.ShareFile));
                                 options.add(OPTION_SHARE);
                                 icons.add(R.drawable.msg_shareout);
-                                if (NekoConfig.showOpenIn) {
-                                    items.add(LocaleController.getString(R.string.OpenInExternalApp));
-                                    options.add(OPTION_OPEN_IN);
-                                    icons.add(R.drawable.msg_openin);
-                                }
                             }
                         } else if (selectedObject.isMusic()) {
                             items.add(LocaleController.getString(R.string.SaveToMusic));
@@ -48905,11 +48895,6 @@ public class ChatActivity extends BaseFragment implements
                         items.add(LocaleController.getString(R.string.ShareFile));
                         options.add(OPTION_SHARE);
                         icons.add(R.drawable.msg_shareout);
-                        if (NekoConfig.showOpenIn && selectedObject.isVideo()) {
-                            items.add(LocaleController.getString(R.string.OpenInExternalApp));
-                            options.add(OPTION_OPEN_IN);
-                            icons.add(R.drawable.msg_openin);
-                        }
                     }
                 } else if (type == 7) {
                     if (selectedObject.isMask()) {

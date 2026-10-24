@@ -12,9 +12,7 @@ import android.content.IntentSender;
 import android.content.pm.ResolveInfo;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.os.Build;
 import android.text.TextPaint;
-import android.text.TextUtils;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
@@ -74,7 +72,6 @@ import tw.nekomimi.nekogram.config.CellGroup;
 import tw.nekomimi.nekogram.config.cell.AbstractConfigCell;
 import tw.nekomimi.nekogram.config.cell.*;
 import ir.pouyatx.nerdgram.NaConfig;
-
 
 @SuppressLint("RtlHardcoded")
 public class NekoGeneralSettingsActivity extends BaseNekoXSettingsActivity {
@@ -624,7 +621,6 @@ private final AbstractConfigCell defaultHlsVideoQualityRow = cellGroup.appendCel
     public void onActivityResultFragment(int requestCode, int resultCode, Intent data) {
         if (requestCode == 114 && resultCode == Activity.RESULT_OK) {
             requestKey(data);
-
         }
     }
 

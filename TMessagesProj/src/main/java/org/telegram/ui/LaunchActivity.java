@@ -290,9 +290,9 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     public final static String EXTRA_FORCE_REQUEST = "force_request";
     public final static Pattern PREFIX_T_ME_PATTERN = Pattern.compile("^(?:http(?:s|)://|)([A-z0-9-]+?)\\.t\\.me");
 
-    public static boolean isActive;
+    private boolean isActive;
     private static int activeInstanceCount;
-    public static boolean isResumed;
+    private boolean isResumed;
     public static Runnable onResumeStaticCallback;
 
     public static boolean isActive() {
@@ -1136,11 +1136,11 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         FloatingDebugController.setActive(this, SharedConfig.isFloatingDebugActive, false);
     }
 
-    public void addOnUserLeaveHintCallback(Runnable callback) {
+    public void addOnUserLeaveHintListener(Runnable callback) {
         onUserLeaveHintListeners.add(callback);
     }
 
-    public void removeOnUserLeaveHintCallback(Runnable callback) {
+    public void removeOnUserLeaveHintListener(Runnable callback) {
         onUserLeaveHintListeners.remove(callback);
     }
 
@@ -7036,6 +7036,9 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
 
     @Override
     protected void onDestroy() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            MonetHelper.unregisterReceiver(this);
+        }
         GramWalletStorageAuth.onActivityDestroyed(this);
         isActive = false;
         activeInstanceCount--;
@@ -7126,7 +7129,6 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
             editorView.destroy();
         }
         FloatingDebugController.onDestroy();
-        AnimatedEmojiDrawable.dropGlobalEmojiCache();
         if (BuildConfig.DEBUG) {
             LeakDetector.getInstance().stop();
         }

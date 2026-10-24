@@ -11,21 +11,17 @@ import android.os.Build;
 import android.os.SystemClock;
 import android.text.TextUtils;
 import android.util.Base64;
+import android.util.Pair;
 import android.util.SparseArray;
 import android.util.LongSparseArray;
 import android.util.SparseIntArray;
-import android.util.Pair;
 
 import androidx.annotation.Keep;
-import androidx.annotation.OptIn;
 
+import androidx.annotation.OptIn;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.exoplayer.upstream.DefaultBandwidthMeter;
 import com.google.android.gms.tasks.Task;
-import com.google.android.play.core.integrity.IntegrityManager;
-import com.google.android.play.core.integrity.IntegrityManagerFactory;
-import com.google.android.play.core.integrity.IntegrityTokenRequest;
-import com.google.android.play.core.integrity.IntegrityTokenResponse;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -50,11 +46,11 @@ import org.telegram.messenger.SharedConfig;
 import org.telegram.messenger.StatsController;
 import org.telegram.messenger.UserConfig;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.utils.proxy.WebProxyConnectionTester;
 import org.telegram.utils.proxy.WebProxyTransport;
 import org.telegram.utils.proxy.ProxySettings;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.Components.VideoPlayer;
 import org.telegram.ui.LoginActivity;
 
@@ -92,7 +88,6 @@ import tw.nekomimi.nekogram.utils.AyuGhostUtils;
 import tw.nekomimi.nekogram.utils.DnsFactory;
 import tw.nekomimi.nekogram.ErrorDatabase;
 
-import tw.nekomimi.nekogram.utils.ProxyUtil;
 import ir.pouyatx.nerdgram.NaConfig;
 
 public class ConnectionsManager extends BaseController {
@@ -192,16 +187,20 @@ public class ConnectionsManager extends BaseController {
 
     private static class ResolvedDomain {
 
-        public ArrayList<Pair<String, Boolean>> addresses;
+        public InetAddress[] addresses;
         long ttl;
 
-        public ResolvedDomain(ArrayList<Pair<String, Boolean>> a, long t) {
+        public ResolvedDomain(InetAddress[] a, long t) {
             addresses = a;
             ttl = t;
         }
 
         public Pair<String, Boolean> getAddress() {
-            return addresses.get(Utilities.random.nextInt(addresses.size()));
+            if (addresses.length == 0) {
+                return new Pair<>("", false);
+            }
+            InetAddress addr = addresses[Utilities.random.nextInt(addresses.length)];
+            return new Pair<>(addr.getHostAddress(), addr instanceof Inet6Address);
         }
     }
 
@@ -218,10 +217,6 @@ public class ConnectionsManager extends BaseController {
                 localInstance = Instance.get(num);
                 if (localInstance == null) {
                     Instance.put(num, localInstance = new ConnectionsManager(num));
-
-                    if (_enabled == Boolean.TRUE) {
-                        native_setProxySettings(num, _address, _port, _username, _password, _secret);
-                    }
                 }
             }
         }
@@ -291,7 +286,7 @@ public class ConnectionsManager extends BaseController {
         if (getUserConfig().getCurrentUser() != null) {
             userPremium = getUserConfig().getCurrentUser().premium;
         }
-        init(SharedConfig.buildVersion(), TLRPC.LAYER, NekoXConfig.currentAppId(), deviceModel, systemVersion, appVersion, langCode, systemLangCode, configPath, FileLog.getNetworkLogPath(), pushString, fingerprint, timezoneOffset, getUserConfig().getClientUserId(), userPremium, enablePushConnection);
+        init(BuildConfig.VERSION_CODE, TLRPC.LAYER, NekoXConfig.currentAppId(), deviceModel, systemVersion, appVersion, langCode, systemLangCode, configPath, FileLog.getNetworkLogPath(), pushString, fingerprint, timezoneOffset, getUserConfig().getClientUserId(), userPremium, enablePushConnection);
     }
 
     private String getRegId() {
@@ -805,7 +800,7 @@ public class ConnectionsManager extends BaseController {
 
         Utilities.stageQueue.postRunnable(() -> {
             if (SharedConfig.isProxyEnabled()) {
-                native_setProxySettings(currentAccount, SharedConfig.currentProxy.settings.getAddress(), SharedConfig.currentProxy.settings.getPort(), SharedConfig.currentProxy.settings.getUser(), SharedConfig.currentProxy.settings.getPassword(), SharedConfig.currentProxy.settings.getSecret());
+                native_setProxySettings(currentAccount, SharedConfig.currentProxy.address, SharedConfig.currentProxy.port, SharedConfig.currentProxy.username, SharedConfig.currentProxy.password, SharedConfig.currentProxy.secret);
             }
             checkConnection();
 
@@ -940,7 +935,7 @@ public class ConnectionsManager extends BaseController {
             buff.reused = true;
             int constructor = buff.readInt32(true);
             final TLRPC.Updates message = TLRPC.Updates.TLdeserialize(buff, constructor, true);
-            //FileLog.dumpUnparsedMessage(message, messageId, currentAccount);
+            FileLog.dumpUnparsedMessage(message, messageId, currentAccount);
             if (message != null) {
                 if (BuildVars.LOGS_ENABLED) {
                     FileLog.d("java received " + message);
@@ -1093,59 +1088,6 @@ public class ConnectionsManager extends BaseController {
     public static void onInternalPushReceived(final int currentAccount) {
         if (MessagesController.getInstance(currentAccount).backgroundConnection) {
             KeepAliveJob.startJob();
-        }
-    }
-
-    private static Boolean _enabled;
-    private static String _address;
-    private static Integer _port;
-    private static String _username;
-    private static String _password;
-    private static String _secret;
-
-    public static void setProxySettings(boolean enabled, String address, int port, String username, String password, String secret) {
-        if (address == null) {
-            address = "";
-        }
-        if (username == null) {
-            username = "";
-        }
-        if (password == null) {
-            password = "";
-        }
-        if (secret == null) {
-            secret = "";
-        }
-        _enabled = enabled;
-        if (_enabled) {
-            _address = address;
-            _port = port;
-            _username = username;
-            _password = password;
-            _secret = secret;
-        }
-
-        for (int a : SharedConfig.activeAccounts) {
-            if (enabled && !TextUtils.isEmpty(address)) {
-                native_setProxySettings(a, address, port, username, password, secret);
-            } else {
-                native_setProxySettings(a, "", 1080, "", "", "");
-            }
-            AccountInstance accountInstance = AccountInstance.getInstance(a);
-            if (accountInstance.getUserConfig().isClientActivated()) {
-                accountInstance.getMessagesController().checkPromoInfo(true);
-            }
-        }
-        if (SharedConfig.loginingAccount != -1) {
-            if (enabled && !TextUtils.isEmpty(address)) {
-                native_setProxySettings(SharedConfig.loginingAccount, address, port, username, password, secret);
-            } else {
-                native_setProxySettings(SharedConfig.loginingAccount, "", 1080, "", "", "");
-            }
-            AccountInstance accountInstance = AccountInstance.getInstance(SharedConfig.loginingAccount);
-            if (accountInstance.getUserConfig().isClientActivated()) {
-                accountInstance.getMessagesController().checkPromoInfo(true);
-            }
         }
     }
 
@@ -1395,19 +1337,15 @@ public class ConnectionsManager extends BaseController {
 
         protected ResolvedDomain doInBackground(Void... voids) {
 
-            InetAddress[] dnsResult;
+            InetAddress[] result;
+
             try {
-                dnsResult = DnsFactory.lookup(currentHostName).toArray(new InetAddress[0]);
+                result = DnsFactory.lookup(currentHostName).toArray(new InetAddress[0]);
             } catch (Exception e) {
-                dnsResult = new InetAddress[0];
-            }
-            ArrayList<Pair<String, Boolean>> addresses = new ArrayList<>(dnsResult.length);
-            for (InetAddress addr : dnsResult) {
-                String ip = addr.getHostAddress();
-                addresses.add(Pair.create(ip, ProxyUtil.isIpv6Address(ip)));
+                result = new InetAddress[0];
             }
 
-            return new ResolvedDomain(addresses, SystemClock.elapsedRealtime());
+            return new ResolvedDomain(result, SystemClock.elapsedRealtime());
 
         }
 

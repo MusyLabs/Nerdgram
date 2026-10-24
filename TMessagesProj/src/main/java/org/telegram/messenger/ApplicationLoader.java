@@ -53,13 +53,13 @@ import org.telegram.ui.IUpdateLayout;
 import org.telegram.ui.LauncherIconController;
 
 import java.io.File;
-import java.util.LinkedList;
 import java.util.Locale;
 
-import tw.nekomimi.nekogram.FirebaseFix;
-import tw.nekomimi.nekogram.NekoConfig;
 import tw.nekomimi.nekogram.helpers.AnalyticsHelper;
 import tw.nekomimi.nekogram.helpers.CronetHelper;
+import java.util.LinkedList;
+
+import tw.nekomimi.nekogram.NekoConfig;
 import tw.nekomimi.nekogram.parts.SignturesKt;
 import tw.nekomimi.nekogram.utils.FileUtil;
 import ir.pouyatx.nerdgram.NaConfig;
@@ -101,7 +101,6 @@ public class ApplicationLoader extends Application {
     @Override
     protected void attachBaseContext(Context base) {
         super.attachBaseContext(base);
-        FirebaseFix.check(base);
         try {
             applicationContext = getApplicationContext();
         } catch (Throwable ignore) {
@@ -342,7 +341,6 @@ public class ApplicationLoader extends Application {
 
         // AndroidUtilities must be initialized before FileLog
         final String helloWorld = AndroidUtilities.getHelloWorld();
-        AnalyticsHelper.start(this);
         CronetHelper.init(this);
 
         if (BuildVars.LOGS_ENABLED) {
@@ -399,11 +397,11 @@ public class ApplicationLoader extends Application {
         //}
     }
 
-    // Local Push Service, TFoss implementation
     private final Runnable debugEverySecondChecks = () -> AndroidUtilities.runOnUIThread(() -> {
         NotificationCenter.sanitize();
     });
 
+    // Local Push Service, TFoss implementation
     public static void startPushService() {
         Utilities.stageQueue.postRunnable(ApplicationLoader::startPushServiceInternal);
     }
@@ -695,9 +693,9 @@ public class ApplicationLoader extends Application {
 //        applicationLoaderInstance.checkForUpdatesInternal();
 //    }
 //
-    public static void appCenterLog(Throwable e) {
-        applicationLoaderInstance.appCenterLogInternal(e);
-    }
+//    public static void appCenterLog(Throwable e) {
+//        applicationLoaderInstance.appCenterLogInternal(e);
+//    }
 
     protected void appCenterLogInternal(Throwable e) {
 

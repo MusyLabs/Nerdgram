@@ -38,9 +38,9 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.annotation.StringRes;
 
-import org.telegram.messenger.support.ArrayUtils;
 import org.telegram.utils.localization.Localization;
 import org.telegram.localization.LocalizationUtils;
+import org.telegram.messenger.support.ArrayUtils;
 import org.telegram.messenger.time.FastDateFormat;
 import org.telegram.tgnet.Vector;
 import org.telegram.ui.Components.TypefaceSpan;
@@ -1548,9 +1548,9 @@ public class LocaleController {
         String value = getStringV2(key, res, fallback);
         if (value == null) {
             return "LOC_ERR:" + key;
-        }
-        if (NekoConfig.localeToDBC.Bool()) {
+        } else if (NekoConfig.localeToDBC.Bool()) {
             value = LocFiltersKt.filter(value);
+        }
         }
         return value;
     }

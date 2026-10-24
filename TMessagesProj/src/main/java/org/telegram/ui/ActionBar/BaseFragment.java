@@ -266,8 +266,9 @@ public abstract class BaseFragment {
     protected final GlassEngine glassEngine = new GlassEngine();
 
     public View performCreateView(Context context) {
-        if (!BuildConfig.DEBUG_PRIVATE_VERSION) {
+        if (!BuildConfig.DEBUG) {
             return performCreateViewImpl(context);
+        }
         }
 
         final String className = getClass().getSimpleName();

@@ -228,16 +228,12 @@ jobs:
       - name: Release Build
         run: |
           export LOCAL_PROPERTIES="${{ secrets.NERDGRAM_LOCAL_PROPERTIES }}"
-          ./gradlew TMessagesProj:assembleStandardRelease TMessagesProj:assembleCloneRelease --build-cache --no-configuration-cache
-          echo "APK_MAIN=$(dirname $(find TMessagesProj/build/outputs/apk/standard -name '*arm64-v8a*.apk' | head -1))" >> $GITHUB_ENV
-          echo "APK_CLONE=$(dirname $(find TMessagesProj/build/outputs/apk/clone -name '*arm64-v8a*.apk' | head -1))" >> $GITHUB_ENV
-      - name: Upload Nerdgram-main artifact
+          ./gradlew TMessagesProj:assembleRelease --build-cache --no-configuration-cache
+          APK=$(find TMessagesProj/build/outputs/apk -name '*arm64-v8a*.apk')
+          APK=$(dirname $APK)
+          echo "APK=$APK" >> $GITHUB_ENV
+      - name: Upload Nerdgram-release artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Nerdgram-main-release
-          path: ${{ env.APK_MAIN }}
-      - name: Upload Nerdgram-clone artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: Nerdgram-clone-release
-          path: ${{ env.APK_CLONE }}
+          name: Nerdgram-release
+          path: ${{ env.APK }}

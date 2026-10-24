@@ -44,13 +44,9 @@ import org.telegram.ui.LaunchActivity;
 
 import java.io.File;
 import java.io.RandomAccessFile;
-import java.net.InetSocketAddress;
-import java.net.Proxy;
 import java.util.Arrays;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
-import java.io.UnsupportedEncodingException;
-import java.net.URLEncoder;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -456,13 +452,13 @@ public class SharedConfig {
         public static ProxyInfo fromUrl(String url) {
             Uri lnk = Uri.parse(url);
             if (lnk == null) throw new IllegalArgumentException(url);
-            return new ProxyInfo(ProxySettings.builder()
-                    .setAddress(lnk.getQueryParameter("server"))
-                    .setPort(Utilities.parseInt(lnk.getQueryParameter("port")))
-                    .setUser(lnk.getQueryParameter("user"))
-                    .setPassword(lnk.getQueryParameter("pass"))
-                    .setSecret(lnk.getQueryParameter("secret"))
-                    .build());
+            return new ProxyInfo(
+                    lnk.getQueryParameter("server"),
+                    Utilities.parseInt(lnk.getQueryParameter("port")),
+                    lnk.getQueryParameter("user"),
+                    lnk.getQueryParameter("pass"),
+                    lnk.getQueryParameter("secret")
+            );
         }
     }
 
@@ -1542,9 +1538,9 @@ public class SharedConfig {
         boolean finalEnable = enable;
         UIUtil.runOnIoDispatcher(() -> {
             if (finalEnable) {
-                ConnectionsManager.setProxySettings(true, finalInfo.settings.getAddress(), finalInfo.settings.getPort(), finalInfo.settings.getUser(), finalInfo.settings.getPassword(), finalInfo.settings.getSecret());
+                ConnectionsManager.setProxySettings(true, finalInfo.settings);
             } else {
-                ConnectionsManager.setProxySettings(false, "", 0, "", "", "");
+                ConnectionsManager.setProxySettings(false, null);
             }
             UIUtil.runOnUIThread(() -> NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.proxySettingsChanged));
 

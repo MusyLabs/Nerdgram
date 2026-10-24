@@ -387,7 +387,6 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
             public void didSelectPhotos(ArrayList<SendMessagesHelper.SendingMediaInfo> photos, boolean notify, int scheduleDate) {
             }
 
-
             @Override
             public void startDocumentSelectActivity() {
             }

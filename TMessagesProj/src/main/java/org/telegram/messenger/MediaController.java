@@ -807,10 +807,8 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                     } else if (orientation.second == 2) {
                         matrix.postScale(1, -1);
                     }
-                    int width1 = bitmap.getWidth();
-                    int height1 = bitmap.getHeight();
-                    b = Bitmap.createBitmap(bitmap, 0, 0, width1, height1, matrix, true);
-                    AndroidUtilities.recycleBitmap(bitmap);
+                    b = Bitmaps.createBitmap(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), matrix, true);
+                    bitmap.recycle();
                 } else {
                     b = bitmap;
                 }

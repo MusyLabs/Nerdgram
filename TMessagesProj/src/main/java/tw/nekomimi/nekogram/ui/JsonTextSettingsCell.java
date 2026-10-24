@@ -11,7 +11,7 @@ import android.view.MenuItem;
 import android.view.View;
 
 import org.telegram.messenger.AndroidUtilities;
-import org.telegram.utils.code.highlight.CodeHighlighting;
+import org.telegram.messenger.CodeHighlighting;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.ActionBar.Theme;

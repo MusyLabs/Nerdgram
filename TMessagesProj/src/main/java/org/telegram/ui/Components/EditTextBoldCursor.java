@@ -169,7 +169,6 @@ public class EditTextBoldCursor extends EditTextEffects {
 
     private List<TextWatcher> registeredTextWatchers = new ArrayList<>();
     private boolean isTextWatchersSuppressed = false;
-    private boolean showDisableMarkdown = false;
     private static Method canUndoMethod;
     private static Method canRedoMethod;
 
@@ -1405,10 +1404,6 @@ public class EditTextBoldCursor extends EditTextEffects {
             updateHandleDrawable(mTextSelectHandleRight, false);
             updateHandleDrawable(mTextSelectHandle, false);
         }
-    }
-
-    public void setShowDisableMarkdown(boolean show) {
-        showDisableMarkdown = show;
     }
 
     @Nullable

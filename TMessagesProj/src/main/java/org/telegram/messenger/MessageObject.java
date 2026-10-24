@@ -49,7 +49,10 @@ import androidx.annotation.NonNull;
 import androidx.collection.LongSparseArray;
 import androidx.core.graphics.ColorUtils;
 
-import tw.nekomimi.nekogram.syntaxhighlight.SyntaxHighlight;
+import top.qwq2333.nullgram.utils.StringUtils;
+import ir.pouyatx.nerdgram.NaConfig;
+import ir.pouyatx.nerdgram.helper.MessageHelper;
+import ir.pouyatx.nerdgram.ui.syntaxhighlight.SyntaxHighlight;
 
 import org.telegram.PhoneFormat.PhoneFormat;
 import org.telegram.messenger.browser.Browser;
@@ -130,10 +133,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import tw.nekomimi.nekogram.NekoConfig;
-import tw.nekomimi.nekogram.helpers.MessageFilterHelper;
-import tw.nekomimi.nekogram.helpers.WebpageHelper;
-import tw.nekomimi.nekogram.translator.Translator;
 import me.vkryl.core.BitwiseUtils;
 
 import cn.hutool.core.util.StrUtil;
@@ -1956,6 +1955,12 @@ public class MessageObject {
         TLRPC.User fromUser = null;
         if (message.from_id instanceof TLRPC.TL_peerUser) {
             fromUser = getUser(users, sUsers, message.from_id.user_id);
+        }
+
+        if (generateLayout && messageOwner.message != null && NaConfig.INSTANCE.getEnablePanguOnReceiving().Bool()) {
+            var pair = StringUtils.spacingText(messageOwner.message, messageOwner.entities);
+            messageOwner.message = pair.getFirst();
+            messageOwner.entities = pair.getSecond();
         }
 
         updateMessageText(users, chats, sUsers, sChats);
@@ -6134,6 +6139,7 @@ public class MessageObject {
                 } else {
                     messageText = messageOwner.message;
                 }
+                messageText = MessageHelper.INSTANCE.zalgoFilter(messageText);
             }
         }
 
@@ -7543,7 +7549,7 @@ public class MessageObject {
                 }
                 if ("instagram".equals(siteName)) {
                     hashtagsType = 1;
-                } else if (WebpageHelper.isXFormerlyTwitter(siteName)) {
+                } else if ("twitter".equals(siteName)) {
                     hashtagsType = 2;
                 }
             } else if (getMedia(messageOwner) instanceof TLRPC.TL_messageMediaGame && getMedia(messageOwner).game.description != null) {
@@ -8344,7 +8350,7 @@ public class MessageObject {
                 linksCount++;
                 spannable.setSpan(new URLSpanNoUnderline(url, run), run.start, run.end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                 if (run.urlEntity instanceof TLRPC.TL_messageEntityHashtag && run.urlEntity.length > 6 && run.urlEntity.length < 10) {
-                    SyntaxHighlight.highlightColor(spannable, run.start, run.end);
+                    SyntaxHighlight.highlight(run, spannable);
                 }
             } else if (run.urlEntity instanceof TLRPC.TL_messageEntityEmail) {
                 if (linksCount >= MediaDataController.MAX_LINKS_COUNT) continue;
@@ -8394,7 +8400,7 @@ public class MessageObject {
             } else if ((run.flags & TextStyleSpan.FLAG_STYLE_MONO) != 0) {
                 spannable.setSpan(new URLSpanMono(spannable, run.start, run.end, t, run), run.start, run.end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                 if (run.urlEntity instanceof TLRPC.TL_messageEntityPre) {
-                    SyntaxHighlight.highlightColor(spannable, run.start, run.end);
+                    SyntaxHighlight.highlight(run, spannable);
                 }
             } else {
                 setRun = true;
@@ -11514,6 +11520,10 @@ public class MessageObject {
                     }
                     try {
                         String query = TextUtils.isEmpty(performer) ? title : performer + " - " + title;
+                        String custom_api = NaConfig.INSTANCE.getCustomArtworkApi().String();
+                        if (!Objects.equals(custom_api, "")) {
+                            return custom_api + URLEncoder.encode(query, "UTF-8");
+                        }
                         return "athumb://itunes.apple.com/search?term=" + URLEncoder.encode(query, "UTF-8") + "&entity=song&limit=4" + (small ? "&s=1" : "");
                     } catch (Exception ignore) {
 

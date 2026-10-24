@@ -56,7 +56,6 @@ import org.telegram.ui.community.CommunityUtils;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Objects;
 
 import moe.hx030.momogram.maplibre.GeoUtils;

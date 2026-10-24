@@ -5,9 +5,6 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Rect;
-import android.graphics.RectF;
-import android.os.Build;
-import android.os.Bundle;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.view.View;
@@ -46,16 +43,7 @@ import org.telegram.ui.Components.ItemOptions;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.Components.SizeNotifierFrameLayout;
-import org.telegram.ui.Components.UItem;
 import org.telegram.ui.Components.URLSpanNoUnderline;
-import org.telegram.ui.Components.UniversalAdapter;
-import org.telegram.ui.Components.UniversalRecyclerView;
-import org.telegram.ui.Components.blur3.DownscaleScrollableNoiseSuppressor;
-import org.telegram.ui.Components.blur3.RenderNodeWithHash;
-import org.telegram.ui.Components.blur3.ViewGroupPartRenderer;
-import org.telegram.ui.Components.blur3.capture.IBlur3Capture;
-import org.telegram.ui.Components.blur3.capture.IBlur3Hash;
-import org.telegram.ui.Components.blur3.source.BlurredBackgroundSourceRenderNode;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -201,17 +189,15 @@ public abstract class BaseNekoSettingsActivity extends BaseFragment {
         return null;
     }
 
-    protected void onItemClick(View view, int position, float x, float y) {}
+    protected abstract void onItemClick(View view, int position, float x, float y);
 
     protected boolean onItemLongClick(View view, int position, float x, float y) {
         return false;
     }
 
-    protected BaseListAdapter createAdapter(Context context) {
-        return new BaseListAdapter(context) {};
-    }
+    protected abstract BaseListAdapter createAdapter(Context context);
 
-    protected String getActionBarTitle() { return ""; }
+    protected abstract String getActionBarTitle();
 
     protected void showRestartBulletin() {
         BulletinFactory.of(this).createErrorBulletin(LocaleController.formatString(R.string.RestartAppToTakeEffect)).show();
@@ -342,7 +328,7 @@ public abstract class BaseNekoSettingsActivity extends BaseFragment {
 
         @Override
         public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
-            var partial = false;
+            var partial = PARTIAL.equals(holder.getPayload());
             var top = position > 0;
             var bottom = position < getItemCount() - 1;
             var type = holder.getItemViewType();
@@ -422,6 +408,11 @@ public abstract class BaseNekoSettingsActivity extends BaseFragment {
 
             return new RecyclerListView.Holder(view);
         }
+    }
+
+    @Override
+    public Theme.ResourcesProvider getResourceProvider() {
+        return resourcesProvider;
     }
 
     @Override

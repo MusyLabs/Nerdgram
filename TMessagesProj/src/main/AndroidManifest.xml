@@ -140,8 +140,6 @@
         android:icon="@mipmap/ic_launcher_nagram"
         android:label="@string/NekoX"
         android:largeHeap="true"
-        android:label="@string/NekoX"
-        android:theme="@style/Theme.TMessages.Start"
         android:manageSpaceActivity="org.telegram.ui.ExternalActionActivity"
         android:networkSecurityConfig="@xml/network_security_config"
         android:roundIcon="@mipmap/ic_launcher_nagram_round"

@@ -113,7 +113,6 @@ import androidx.core.graphics.ColorUtils;
 import androidx.core.math.MathUtils;
 import androidx.core.os.BuildCompat;
 import androidx.core.view.ViewCompat;
-import androidx.core.view.ContentInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.inputmethod.EditorInfoCompat;
 import androidx.core.view.inputmethod.InputConnectionCompat;
@@ -252,7 +251,6 @@ import top.qwq2333.nullgram.utils.StringUtils;
 import tw.nekomimi.nekogram.NekoConfig;
 import tw.nekomimi.nekogram.cc.CCConverter;
 import tw.nekomimi.nekogram.cc.CCTarget;
-import tw.nekomimi.nekogram.helpers.ImeHelper;
 import tw.nekomimi.nekogram.helpers.remote.ChatExtraButtonsHelper;
 import tw.nekomimi.nekogram.transtale.TranslateDb;
 import tw.nekomimi.nekogram.transtale.Translator;
@@ -6322,25 +6320,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                 }
             }
 
-    private void sendPhoto(String mime, Uri uri, boolean notify, int scheduleDate) {
-        if (messageSendPreview != null) {
-            messageSendPreview.dismiss(true);
-            messageSendPreview = null;
-        }
-        if (replyingQuote != null && parentFragment != null && replyingQuote.outdated) {
-            parentFragment.showQuoteMessageUpdate();
-            return;
-        }
-        if (mime.equalsIgnoreCase("image/gif")) {
-            SendMessagesHelper.prepareSendingDocument(accountInstance, null, null, uri, null, "image/gif", dialog_id, replyingMessageObject, getThreadMessage(), null, replyingQuote, null, notify, 0, null, parentFragment != null ? parentFragment.getMessageChatSendParams() : null, false);
-        } else {
-            SendMessagesHelper.prepareSendingPhoto(accountInstance, null, uri, dialog_id, replyingMessageObject, getThreadMessage(), replyingQuote, null, null, null, null, 0, null, notify, 0, parentFragment == null ? 0 : parentFragment.getChatMode(), parentFragment != null ? parentFragment.getMessageChatSendParams() : null);
-        }
-        if (delegate != null) {
-            delegate.onMessageSend(null, true, scheduleDate, 0, 0);
-        }
-    }
-
+            @Override
             protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
                 super.onMeasure(widthMeasureSpec, heightMeasureSpec);
                 if (lineCount != messageEditText.getLineCount()) {
@@ -6349,42 +6329,6 @@ public class ChatActivityEnterView extends FrameLayout implements
                 }
             }
         };
-        if (parentFragment != null && !isEditingBusinessLink()) {
-            ImeHelper.enableSogouExpression(messageEditText);
-            ImeHelper.enableGboardEmoji(messageEditText);
-            ViewCompat.setOnReceiveContentListener(messageEditText, new String[]{"image/gif", "image/*", "image/jpg", "image/png", "image/webp"}, (view, payload) -> {
-                var split = payload.partition(
-                        item -> item.getUri() != null);
-                var uriContent = split.first;
-                var remaining = split.second;
-                if (uriContent != null) {
-                    var clip = uriContent.getClip();
-                    ArrayList<SendMessagesHelper.SendingMediaInfo> paths = new ArrayList<>();
-                    for (int i = 0; i < clip.getItemCount(); i++) {
-                        final android.net.Uri uri = clip.getItemAt(i).getUri();
-                        final String mimeType = clip.getDescription().getMimeType(i);
-                        if (payload.getSource() == ContentInfoCompat.SOURCE_INPUT_METHOD &&
-                                clip.getItemCount() == 1 &&
-                                (mimeType.equalsIgnoreCase("image/gif") || SendMessagesHelper.shouldSendWebPAsSticker(null, uri))) {
-                            if (isInScheduleMode()) {
-                                AlertsCreator.createScheduleDatePickerDialog(parentActivity, parentFragment.getDialogId(), (notify, scheduleDate, scheduleRepeatPeriod) -> sendPhoto(mimeType, uri, notify, scheduleDate), resourcesProvider);
-                            } else {
-                                sendPhoto(mimeType, uri, true, 0);
-                            }
-                        } else {
-                            var info = new SendMessagesHelper.SendingMediaInfo();
-                            info.uri = uri;
-                            paths.add(info);
-                        }
-                    }
-                    if (!paths.isEmpty()) {
-                        parentFragment.openPhotosEditor(paths, getFieldText());
-                    }
-                }
-                return remaining;
-            });
-        }
-        messageEditText.setShowDisableMarkdown(true);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             messageEditText.setFallbackLineSpacing(false);
         }
