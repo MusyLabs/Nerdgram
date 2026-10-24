@@ -224,7 +224,7 @@ add_library(tgcalls STATIC
         tgcalls/tgcalls/group/GroupAudioCapturePostProcessor.cpp
         tgcalls/tgcalls/group/GroupFrameTransformer.cpp
         tgcalls/tgcalls/group/GroupFrameTransformerTest.cpp
-        tgcalls/tgcalls/group/GroupInstanceCustomImpl.cpp
+        voip/tgcalls/group/GroupInstanceCustomImpl.cpp
         tgcalls/tgcalls/group/GroupInstanceReferenceImpl.cpp
         tgcalls/tgcalls/group/GroupJoinPayloadInternal.cpp
         tgcalls/tgcalls/group/GroupNetworkManager.cpp
