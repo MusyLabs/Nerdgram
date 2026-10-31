@@ -67,11 +67,3 @@ subprojects {
 ext {
     ndkVersion = "27.2.12479018"
 }
-
-allprojects {
-    repositories {
-        // The order in which you list these repositories matter.
-        mavenCentral()
-        google()
-    }
-}
