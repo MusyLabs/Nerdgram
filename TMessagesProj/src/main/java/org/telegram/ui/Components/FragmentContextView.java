@@ -59,6 +59,7 @@ import androidx.core.math.MathUtils;
 
 //import com.google.android.gms.vision.Frame;
 import androidx.annotation.NonNull;
+import androidx.core.graphics.ColorUtils;
 
 import org.telegram.messenger.AccountInstance;
 import org.telegram.messenger.AndroidUtilities;
@@ -1410,7 +1411,7 @@ public class FragmentContextView extends FrameLayout implements NotificationCent
 
         removeObservers();
         if (!isLocation) {
-            for (int a : SharedConfig.activeAccounts) {
+            for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
                 GroupCallMessagesController.getInstance(a).unsubscribeFromCallMessages(0, this);
             }
         }
@@ -1454,7 +1455,7 @@ public class FragmentContextView extends FrameLayout implements NotificationCent
                 .add(NotificationCenter.liveLocationsCacheChanged);
             checkLiveLocation(true);
         } else {
-            for (int a : SharedConfig.activeAccounts) {
+            for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
                 observersGroup[a] = NotificationCenter.getInstance(a)
                     .createObserversGroup(this)
                     .add(NotificationCenter.messagePlayingDidReset)

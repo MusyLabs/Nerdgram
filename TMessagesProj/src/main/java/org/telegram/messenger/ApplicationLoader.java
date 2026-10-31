@@ -55,16 +55,15 @@ import org.telegram.ui.LauncherIconController;
 import java.io.File;
 import java.util.Locale;
 
-import tw.nekomimi.nekogram.helpers.AnalyticsHelper;
-import tw.nekomimi.nekogram.helpers.CronetHelper;
 import java.util.LinkedList;
-
+import tw.nekomimi.nekogram.FirebaseFix;
 import tw.nekomimi.nekogram.NekoConfig;
+import tw.nekomimi.nekogram.helpers.AnalyticsHelper;
+import ir.pouyatx.nerdgram.NaConfig;
+import static android.os.Build.VERSION.SDK_INT;
+import tw.nekomimi.nekogram.helpers.CronetHelper;
 import tw.nekomimi.nekogram.parts.SignturesKt;
 import tw.nekomimi.nekogram.utils.FileUtil;
-import ir.pouyatx.nerdgram.NaConfig;
-
-import static android.os.Build.VERSION.SDK_INT;
 
 public class ApplicationLoader extends Application {
 
@@ -341,6 +340,7 @@ public class ApplicationLoader extends Application {
 
         // AndroidUtilities must be initialized before FileLog
         final String helloWorld = AndroidUtilities.getHelloWorld();
+        AnalyticsHelper.start(this);
         CronetHelper.init(this);
 
         if (BuildVars.LOGS_ENABLED) {

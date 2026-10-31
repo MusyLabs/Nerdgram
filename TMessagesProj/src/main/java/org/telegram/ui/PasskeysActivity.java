@@ -53,6 +53,7 @@ import java.util.ArrayList;
 import tw.nekomimi.nekogram.passkey.PasskeyQr;
 
 @RequiresApi(api = 28)
+
 public class PasskeysActivity extends BaseFragment {
 
     private UniversalRecyclerView listView;
@@ -103,11 +104,11 @@ public class PasskeysActivity extends BaseFragment {
             addPasskeyRow = items.size();
             items.add(UItem.asButton(-1, R.drawable.msg_qrcode, getString(R.string.CreatePassQR)).accent());
         }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            items.add(UItem.asButton(-2, R.drawable.menu_settings, getString(R.string.Settings)).accent());
-        }
+        items.add(UItem.asButton(-2, R.drawable.menu_settings, getString(R.string.Settings)).accent());
+
         items.add(UItem.asShadow(AndroidUtilities.replaceArrows(AndroidUtilities.replaceSingleTag(getString(R.string.PassQRAbout) + "\n\n" + getString(R.string.PasskeyInfo), () -> {
             showLearnSheet(getContext(), currentAccount, resourceProvider, passkeys.size() + 1 <= getMessagesController().config.passkeysAccountPasskeysMax.get());
+
         }), true)));
     }
 
@@ -158,6 +159,7 @@ public class PasskeysActivity extends BaseFragment {
     private void onItemClick(UItem item, View view, int position, float x, float y) {
         if (item.id == -1) {
             PasskeyQr.create(getContext(), currentAccount, (passkey, error) -> {
+
                 if (error != null) {
                     if ("CANCELLED".equalsIgnoreCase(error))
                         return;

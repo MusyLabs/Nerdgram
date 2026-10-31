@@ -43,7 +43,22 @@ android {
     }
 
     signingConfigs {
-        if (localProperties.getProperty("storeFile") != null) {
+        // Nerdgram: same mechanism as main (CI secret NERDGRAM_KEYSTORE_B64 decoded to ../TMessagesProj/release.keystore, passwords from LOCAL_PROPERTIES env base64 with keys KEYSTORE_PASS/ALIAS_NAME/ALIAS_PASS, fallback to local.properties file)
+        def nerdProps = new Properties()
+        def nerdBase64 = System.getenv("LOCAL_PROPERTIES")
+        if (nerdBase64 != null && !nerdBase64.isBlank()) {
+            nerdProps.load(new ByteArrayInputStream(Base64.decoder.decode(nerdBase64)))
+        } else if (project.rootProject.file('local.properties').exists()) {
+            nerdProps.load(project.rootProject.file('local.properties').newDataInputStream())
+        }
+        if (nerdProps.getProperty("KEYSTORE_PASS") != null) {
+            sign {
+                storeFile file("../TMessagesProj/release.keystore")
+                storePassword nerdProps.getProperty("KEYSTORE_PASS")
+                keyAlias nerdProps.getProperty("ALIAS_NAME")
+                keyPassword nerdProps.getProperty("ALIAS_PASS")
+            }
+        } else if (localProperties.getProperty("storeFile") != null) {
             sign {
                 storeFile file(localProperties.getProperty("storeFile"))
                 storePassword localProperties.getProperty("storePassword")
@@ -64,7 +79,6 @@ android {
             if (localProperties.getProperty("storeFile") != null) {
                 signingConfig signingConfigs.sign
             }
-            applicationIdSuffix ".beta"
         }
 
         release {

@@ -1,7 +1,5 @@
 package tw.nekomimi.nekogram.settings;
 
-import static tw.nekomimi.nekogram.settings.NekoChatSettingsActivity.showConfigMenuAlert;
-
 import android.animation.ValueAnimator;
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -12,9 +10,12 @@ import android.content.IntentSender;
 import android.content.pm.ResolveInfo;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.os.Build;
 import android.text.TextPaint;
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.Gravity;
+import static tw.nekomimi.nekogram.settings.NekoChatSettingsActivity.showConfigMenuAlert;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.FrameLayout;
@@ -72,6 +73,7 @@ import tw.nekomimi.nekogram.config.CellGroup;
 import tw.nekomimi.nekogram.config.cell.AbstractConfigCell;
 import tw.nekomimi.nekogram.config.cell.*;
 import ir.pouyatx.nerdgram.NaConfig;
+
 
 @SuppressLint("RtlHardcoded")
 public class NekoGeneralSettingsActivity extends BaseNekoXSettingsActivity {
@@ -342,6 +344,7 @@ private final AbstractConfigCell defaultHlsVideoQualityRow = cellGroup.appendCel
         updateRows();
 
         return true;
+
     }
 
     @SuppressLint("NewApi")
@@ -611,6 +614,14 @@ private final AbstractConfigCell defaultHlsVideoQualityRow = cellGroup.appendCel
                     break;
                 }
             }
+        } else if (id == externalStreamingProtocolRow) {
+            ArrayList<String> arrayList = new ArrayList<>();
+            arrayList.add(LocaleController.getString(R.string.ExternalStreamingProtocolContentProvider));
+            arrayList.add(LocaleController.getString(R.string.ExternalStreamingProtocolHttp));
+            showPopup(arrayList, NekoConfig.forceHttpStreaming ? 1 : 0, item, view, i -> {
+                NekoConfig.setForceHttpStreaming(i == 1);
+                listView.adapter.notifyItemChanged(position, PARTIAL);
+            });
 
         }));
 

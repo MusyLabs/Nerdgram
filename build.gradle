@@ -3,13 +3,17 @@ plugins {
     id 'com.android.test' version '9.4.1' apply false
     id 'androidx.baselineprofile' version '1.5.0' apply false
     id 'com.google.gms.google-services' version '4.5.0' apply false
-    id 'io.sentry.android.gradle' version '6.23.0' apply false
-    // Nerdgram (restored): Kotlin serialization compiler plugin. Version must
-    // match the Kotlin compiler AGP 9.4.1 applies (2.2.0); main used 2.1.0
-    // with its own kotlin-gradle-plugin 2.1.0.
-    id 'org.jetbrains.kotlin.plugin.serialization' version '2.2.0' apply false
+    id 'io.sentry.android.gradle' version '6.24.0' apply false
 }
 
+// Strip JLatexMath fonts we don't ship (transitive AAR assets from
+// io.noties.markwon:ext-latex -> ru.noties:jlatexmath-android, ~764 KB total under
+// assets/org/scilab/forge/jlatexmath/fonts/). Has to live in the APK modules — a
+// library's androidResources.ignoreAssetsPattern doesn't filter packaging in apps
+// that consume it. Using subprojects keeps it in one place.
+//   keep:  base/, latin/, maths/, euler/  (\mathbb, \mathcal, \mathfrak still work)
+//   drop:  latin/optional/, maths/optional/  (~290 KB; \textbf/\textit/\mathds fall back)
+//          licences/                          (~20 KB; pure license text files)
 subprojects {
     afterEvaluate {
         if (plugins.hasPlugin("com.android.library") ||
@@ -17,9 +21,7 @@ subprojects {
             android {
                 compileSdkVersion 37
                 buildToolsVersion "37.0.0"
-                // Nerdgram: pinned to the NDK version installed by CI (see .github/workflows/debug-nerdgram.yml);
-                // upstream uses 27.3.13750724.
-                ndkVersion "27.2.12479018"
+                ndkVersion "27.3.13750724"
 
                 lint {
                     checkReleaseBuilds false
@@ -53,22 +55,23 @@ subprojects {
             }
         }
     }
-}
-
-// Nerdgram: strip JLatexMath fonts we don't ship (transitive AAR assets from
-// io.noties.markwon:ext-latex -> ru.noties:jlatexmath-android, ~764 KB total under
-// assets/org/scilab/forge/jlatexmath/fonts/). Has to live in the APK modules — a
-// library's androidResources.ignoreAssetsPattern doesn't filter packaging in apps
-// that consume it. Using subprojects keeps it in one place.
-//   keep:  base/, latin/, maths/, euler/  (\mathbb, \mathcal, \mathfrak still work)
-//   drop:  latin/optional/, maths/optional/  (~290 KB; \textbf/\textit/\mathds fall back)
-//          licences/                          (~20 KB; pure license text files)
-subprojects {
     plugins.withId('com.android.application') {
         android {
             androidResources {
                 ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:!CVS:!thumbs.db:!picasa.ini:!*~:!optional:!licences:!*stmary*:!*eufb*'
             }
         }
+    }
+}
+
+ext {
+    ndkVersion = "27.2.12479018"
+}
+
+allprojects {
+    repositories {
+        // The order in which you list these repositories matter.
+        mavenCentral()
+        google()
     }
 }

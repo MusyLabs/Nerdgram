@@ -230,9 +230,11 @@ import tw.nekomimi.nekogram.NekoConfig;
 import tw.nekomimi.nekogram.NekoXConfig;
 import tw.nekomimi.nekogram.helpers.AppRestartHelper;
 import tw.nekomimi.nekogram.helpers.PasscodeHelper;
+import tw.nekomimi.nekogram.passkey.LoginQrScanner;
+import tw.nekomimi.nekogram.ui.BottomBuilder;
+import tw.nekomimi.nekogram.ui.EditTextAutoFill;
 import tw.nekomimi.nekogram.utils.AlertUtil;
 import tw.nekomimi.nekogram.utils.ProxyUtil;
-import tw.nekomimi.nekogram.passkey.LoginQrScanner;
 
 @SuppressLint("HardwareIds")
 public class LoginActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
@@ -373,8 +375,9 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
     private Runnable keyboardHideCallback;
 
     private ImageView backButtonView;
-    private ActionBarMenuItem moreButtonView;
     private RadialProgressView radialProgressView;
+
+    private final LoginQrScanner loginQrScanner = new LoginQrScanner();
 
     private ImageView proxyButtonView;
     private ProxyDrawable proxyDrawable;
@@ -543,6 +546,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
     @Override
     public void onFragmentDestroy() {
         super.onFragmentDestroy();
+        loginQrScanner.destroyScanOverlay();
         for (int a = 0; a < views.length; a++) {
             if (views[a] != null) {
                 views[a].onDestroyActivity();
@@ -776,53 +780,6 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
         backButtonView.setPadding(padding, padding, padding, padding);
         sizeNotifierFrameLayout.addView(backButtonView, LayoutHelper.createFrame(32, 32, Gravity.LEFT | Gravity.TOP, 16, 16, 0, 0));
 
-        moreButtonView = new ActionBarMenuItem(context, null, 0, Theme.getColor(Theme.key_windowBackgroundWhiteBlackText));
-        moreButtonView.setIcon(R.drawable.ic_ab_other);
-        moreButtonView.addSubItem(0, R.drawable.outline_shield_plain_24, getString(R.string.ProxySettings));
-        moreButtonView.addSubItem(1, R.drawable.msg_qrcode, getString(R.string.QRLoginTitle));
-        moreButtonView.addSubItem(2, R.drawable.profile_qr_scan_24, getString(R.string.ScanQrCode));
-        moreButtonView.setDelegate(id -> {
-            if (id == 0) {
-                presentFragment(new ProxyListActivity());
-            } else if (id == 1) {
-                setPage(VIEW_QR_LOGIN, true, null, false);
-            } else if (id == 2) {
-                LoginQrScanner.showScanner(this, (authorization, err) -> {
-                    if ("CANCELLED".equals(err)) return;
-                    if (authorization instanceof TLRPC.TL_auth_authorization auth) {
-                        onAuthSuccess(auth);
-                        return;
-                    }
-                    if (err != null && err.contains("SESSION_PASSWORD_NEEDED")) {
-                        var req = new TL_account.getPassword();
-                        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                            showDoneButton(false, true);
-                            if (error == null) {
-                                var password = (TL_account.Password) response;
-                                if (!TwoStepVerificationActivity.canHandleCurrentPassword(password, true)) {
-                                    AlertsCreator.showUpdateAppAlert(getParentActivity(), getString(R.string.UpdateAppAlert), true);
-                                    return;
-                                }
-                                var bundle = new Bundle();
-                                var data = new SerializedData(password.getObjectSize());
-                                password.serializeToStream(data);
-                                bundle.putString("password", Utilities.bytesToHex(data.toByteArray()));
-                                setPage(VIEW_PASSWORD, true, bundle, false);
-                            } else {
-                                needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), error.text);
-                            }
-                        }), ConnectionsManager.RequestFlagFailOnServerErrors | ConnectionsManager.RequestFlagWithoutLogin);
-                    } else {
-                        BulletinFactory.of(slideViewsContainer, null).showForError(err);
-                    }
-                });
-            }
-        });
-        moreButtonView.setSubMenuOpenSide(1);
-        moreButtonView.setOnClickListener(view -> moreButtonView.toggleSubMenu());
-        moreButtonView.setContentDescription(LocaleController.getString(R.string.AccDescrMoreOptions));
-        sizeNotifierFrameLayout.addView(moreButtonView, LayoutHelper.createFrame(32, 32, Gravity.RIGHT | Gravity.TOP, 16, 16, 16, 16));
-
         if (emailChangeSkipCallback != null && !emailChangeNonSkippable && emailChangeIsSuggestion) {
             emailChangeSkipButton = new TextView(context);
             emailChangeSkipButton.setGravity(Gravity.CENTER | Gravity.LEFT);
@@ -1033,6 +990,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
     @Override
     public void onPause() {
         super.onPause();
+        loginQrScanner.destroyScanOverlay();
         if (newAccount) {
             ConnectionsManager.getInstance(currentAccount).setAppPaused(true, false);
         }
@@ -1215,6 +1173,10 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
 
     @Override
     public boolean onBackPressed(boolean invoked) {
+        if (loginQrScanner.hasScanOverlay()) {
+            if (invoked) loginQrScanner.closeScanOverlay();
+            return false;
+        }
         if (emailChangeIsSuggestion && currentViewNum == VIEW_ADD_EMAIL) {
             return false;
         }
@@ -7035,6 +6997,8 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                         } else if (error.text.contains("CODE_EMPTY") || error.text.contains("CODE_INVALID") || error.text.contains("EMAIL_CODE_INVALID") || error.text.contains("PHONE_CODE_INVALID")) {
                             shakeWrongCode();
                             isWrongCode = true;
+                        } else if (error.text.contains("EMAIL_NOT_ALLOWED")) {
+                            needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString(R.string.EmailNotAllowed));
                         } else if (error.text.contains("EMAIL_TOKEN_INVALID")) {
                             needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString(R.string.EmailTokenInvalid));
                         } else if (error.text.contains("EMAIL_VERIFY_EXPIRED")) {

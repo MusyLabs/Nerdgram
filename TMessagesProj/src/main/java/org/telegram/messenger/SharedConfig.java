@@ -44,9 +44,13 @@ import org.telegram.ui.LaunchActivity;
 
 import java.io.File;
 import java.io.RandomAccessFile;
+import java.net.InetSocketAddress;
+import java.net.Proxy;
 import java.util.Arrays;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
+import java.io.UnsupportedEncodingException;
+import java.net.URLEncoder;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -1540,7 +1544,7 @@ public class SharedConfig {
             if (finalEnable) {
                 ConnectionsManager.setProxySettings(true, finalInfo.settings);
             } else {
-                ConnectionsManager.setProxySettings(false, null);
+                ConnectionsManager.setProxySettings(false, "", 0, "", "", "");
             }
             UIUtil.runOnUIThread(() -> NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.proxySettingsChanged));
 

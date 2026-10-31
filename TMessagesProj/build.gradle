@@ -3,14 +3,12 @@ import org.gradle.internal.os.OperatingSystem
 import java.nio.file.Paths
 
 plugins {
-    id 'com.android.application'
+    id 'com.android.library'
     id 'org.telegram.build-plugin'
     id 'tw.nekomimi.nekogram.tl-readers'
     id 'idea'
-    // Nerdgram (restored, dropped in v13.0.2 rebase): Kotlin serialization
-    // compiler plugin (see root build.gradle for versions).
-    id 'org.jetbrains.kotlin.plugin.serialization'
 }
+
 tlReaders {
     schemaDir = file("$rootDir/TMessagesProj_AppTests/tlscheme")
     tlrpcFile = file("$projectDir/src/main/java/org/telegram/tgnet/TLRPC.java")
@@ -45,32 +43,6 @@ configurations.configureEach {
     exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'
 }
 
-// Nerdgram: translator 2.0.2 was republished on Maven Central 2026-10-03 rebuilt
-// with Kotlin 2.4; its Gradle module metadata pulls kotlin-stdlib 2.4.20, whose
-// metadata (2.4) the AGP 9.4.1-bundled Kotlin 2.2 compiler cannot read (max 2.3).
-// Force stdlib back to 2.2.0 so every stdlib symbol (error(), ceil(), until, ...)
-// resolves again.
-configurations.all {
-    resolutionStrategy.eachDependency { details ->
-        if (details.requested.group == 'org.jetbrains.kotlin' &&
-            details.requested.name == 'kotlin-stdlib') {
-            details.useVersion '2.2.0'
-            details.because 'AGP-bundled Kotlin 2.2 compiler cannot read 2.4 metadata'
-        }
-    }
-}
-
-// Nerdgram: the same republish put Kotlin 2.4 metadata inside the translator AAR
-// itself. Its classes are only consumed by javac (Translator.java /
-// TelegramTranslator.java); no Kotlin source imports them. Let the Kotlin compiler
-// skip the metadata version check instead of failing the whole build on it.
-kotlin {
-    compilerOptions {
-        freeCompilerArgs.add("-Xskip-metadata-version-check")
-    }
-}
-
-
 dependencies {
     implementation 'androidx.activity:activity:1.13.0'
     implementation 'androidx.collection:collection:1.7.0'
@@ -100,7 +72,6 @@ dependencies {
     implementation 'com.google.android.gms:play-services-maps:20.0.0'
     implementation 'com.google.android.gms:play-services-auth:21.6.0'
     implementation 'com.google.android.gms:play-services-vision:20.1.3'
-    implementation 'com.google.android.gms:play-services-wallet:19.1.0'
     implementation 'com.google.android.gms:play-services-wearable:20.0.1'
     implementation 'com.google.android.gms:play-services-location:21.4.0'
     implementation 'com.googlecode.mp4parser:isoparser:1.0.6'
@@ -109,7 +80,7 @@ dependencies {
     }
     implementation 'com.google.mlkit:language-id:17.0.6'
     implementation 'com.android.billingclient:billing:9.1.0'
-    implementation 'com.google.code.gson:gson:2.14.0'
+    implementation 'com.google.code.gson:gson:2.15.0'
     implementation ('com.google.guava:guava:33.7.2-android') {
         exclude group: 'com.google.code.findbugs', module: 'jsr305'
         exclude group: 'org.checkerframework', module: 'checker-compat-qual'
@@ -132,12 +103,11 @@ dependencies {
         exclude group: 'ru.noties', module: 'jlatexmath-android'
     }
 
-    implementation "androidx.media3:media3-exoplayer:1.11.1"
-    implementation "androidx.media3:media3-exoplayer-hls:1.11.1"
-    implementation "androidx.media3:media3-decoder-ffmpeg:1.11.1"
-    implementation "androidx.media3:media3-session:1.11.1"
-    implementation "androidx.media3:media3-ui:1.11.1"
-    implementation project(':jlatexmath')
+    api "androidx.media3:media3-exoplayer:1.11.1"
+    api "androidx.media3:media3-exoplayer-hls:1.11.1"
+    api "androidx.media3:media3-decoder-ffmpeg:1.11.1"
+    api "androidx.media3:media3-session:1.11.1"
+    api project(':jlatexmath')
 
 //    implementation 'com.google.mlkit:translate:17.0.3'
 
@@ -146,7 +116,7 @@ dependencies {
     implementation 'app.nekogram.translator:translator:2.0.2'
     implementation 'com.jaredrummler:truetypeparser-light:1.0.0'
     implementation 'com.squareup.okhttp3:okhttp:5.5.0'
-    implementation 'org.lsposed.hiddenapibypass:hiddenapibypass:6.1'
+    implementation 'org.lsposed.hiddenapibypass:hiddenapibypass:6.2'
     implementation 'org.apache.commons:commons-text:1.15.0'
     implementation 'org.chromium.net:cronet-api:143.7445.0'
     implementation 'com.google.net.cronet:cronet-okhttp:0.1.1'
@@ -154,38 +124,25 @@ dependencies {
     implementation 'co.nstant.in:cbor:0.9'
 
     implementation 'com.google.firebase:firebase-analytics:23.2.0'
-    implementation 'io.sentry:sentry-android:8.60.0'
+    implementation 'io.sentry:sentry-android:8.61.1'
+
+    // Nerdgram: dependencies from main (used by Nerdgram features: openpgp PGP, ktor translators/network, hutool string utils, maplibre LibreMaps, unifiedpush, lottie, viewpager, coroutines, splashscreen)
+    implementation project(':openpgp-api')
+    implementation 'androidx.viewpager:viewpager:1.0.0'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0'
+    implementation "org.maplibre.gl:android-sdk:11.13.5"
+    implementation "io.ktor:ktor-client-core:3.3.0"
+    implementation "io.ktor:ktor-client-okhttp:3.3.0"
+    implementation "io.ktor:ktor-client-content-negotiation:3.3.0"
+    implementation "io.ktor:ktor-serialization-kotlinx-json-jvm:3.3.0"
+    implementation "io.ktor:ktor-client-logging:3.3.0"
+    implementation "cn.hutool:hutool-core:5.8.42"
+    implementation "cn.hutool:hutool-crypto:5.8.42"
+    implementation 'cn.hutool:hutool-http:5.8.42'
+    implementation 'org.unifiedpush.android:connector:3.1.2'
+    implementation "com.airbnb.android:lottie:6.4.1"
+    implementation("androidx.core:core-splashscreen:1.2.0")
 }
-
-def keystorePwd = null
-def alias = null
-def pwd = null
-def nagram_build_args = System.getenv("NAGRAM_BUILD_ARGS")
-def disableCMakeRelWithDebInfo = System.getenv("COMPILE_NATIVE") == null
-// Nerdgram: CI native jobs set NATIVE_TARGET to build a single ABI (see splits logic below).
-def nativeTarget = System.getenv("NATIVE_TARGET")
-if (nativeTarget == null) nativeTarget = ""
-
-Properties properties
-def base64 = System.getenv("LOCAL_PROPERTIES")
-if (base64 != null && !base64.isBlank()) {
-    properties = new Properties()
-    properties.load(new ByteArrayInputStream(Base64.decoder.decode(base64)))
-} else if (project.rootProject.file("local.properties").exists()) {
-    properties = new Properties()
-    properties.load(project.rootProject.file("local.properties").newDataInputStream())
-}
-
-if (properties != null) {
-    keystorePwd = properties.getProperty("KEYSTORE_PASS")
-    alias = properties.getProperty("ALIAS_NAME")
-    pwd = properties.getProperty("ALIAS_PASS")
-    nagram_build_args = properties.getProperty("NAGRAM_BUILD_ARGS", nagram_build_args)
-}
-
-keystorePwd = keystorePwd ?: System.getenv("KEYSTORE_PASS")
-alias = alias ?: System.getenv("ALIAS_NAME")
-pwd = pwd ?: System.getenv("ALIAS_PASS")
 
 android {
     externalNativeBuild {
@@ -194,35 +151,7 @@ android {
         }
     }
 
-    // Nerdgram: package prebuilt .so files produced by CI native jobs (TMessagesProj/src/main/libs).
-    sourceSets {
-        debug {
-            jniLibs {
-                srcDir "src/main/libs"
-            }
-        }
-        release {
-            jniLibs {
-                srcDir "src/main/libs"
-            }
-        }
-    }
-
     defaultConfig {
-        applicationId "ir.pouyatx.nerdgram"
-        versionCode 1267
-        versionName "13.0.2"
-        // Nerdgram: build timestamp for the in-app updater (SharedConfig)
-        buildConfigField("long", "BUILD_TIMESTAMP", "${System.currentTimeMillis()}L")
-        // Nerdgram: upstream v13.0.2 dropped the splits block; limit ABIs here instead.
-        // (main did this via splits.abi.include + NATIVE_TARGET).
-        ndk {
-            if (!nativeTarget.isBlank()) {
-                abiFilters nativeTarget
-            } else {
-                abiFilters 'armeabi-v7a', 'arm64-v8a'
-            }
-        }
         vectorDrawables.generatedDensities = ['mdpi', 'hdpi', 'xhdpi', 'xxhdpi']
 
         externalNativeBuild {
@@ -247,20 +176,8 @@ android {
         localProperties.load(project.rootProject.file('local.properties').newDataInputStream())
     }
 
-    signingConfigs {
-        release {
-            storeFile project.file("release.keystore")
-            storePassword keystorePwd
-            keyAlias alias
-            keyPassword pwd
-        }
-    }
-
     buildTypes {
         debug {
-            // Nerdgram: debug builds are signed with the release key so they install
-            // over the Play/release builds without uninstall (see CI step name).
-            signingConfig signingConfigs.release
             buildConfigField("long", "VERSION_CODE", "${APP_VERSION_CODE}")
             buildConfigField("String","VERSION_NAME","\"${APP_VERSION_NAME}\"")
             buildConfigField("long", "BUILD_VERSION", "${TG_APP_VERSION_CODE}")
@@ -276,7 +193,6 @@ android {
         }
 
         release {
-            signingConfig signingConfigs.release
             buildConfigField("long", "VERSION_CODE", "${APP_VERSION_CODE}")
             buildConfigField("String","VERSION_NAME","\"${APP_VERSION_NAME}\"")
             buildConfigField("long", "BUILD_VERSION", "${TG_APP_VERSION_CODE}")
@@ -289,95 +205,8 @@ android {
             buildConfigField("String","SENTRY_DSN", "\"${localProperties.get("sentryDsn")}\"")
             buildConfigField("long","HELPER_BOT_ID", "${localProperties.get("helperBotId", 0)}")
             buildConfigField("String","HELPER_BOT_USERNAME", "\"${localProperties.get("helperBotUsername")}\"")
-        }
-    }
-
-    flavorDimensions "version"
-    productFlavors {
-        standard {
-            dimension "version"
-            applicationId "ir.pouyatx.nerdgram"
-            versionCode 1267
-            versionName "13.0.2"
-            buildConfigField "int", "MAX_ACCOUNT_COUNT", "8"
-        }
-        clone {
-            dimension "version"
-            applicationId "ir.pouyatx.nerdgram.clone"
-            versionCode 1267
-            versionName "13.0.2"
-            buildConfigField "int", "MAX_ACCOUNT_COUNT", "20"
-            manifestPlaceholders = [appLabel: "Nerdgram Clone"]
-        }
-    }
-
-    // Nerdgram: keep Gradle from rebuilding native code in the wrong configuration.
-    // (native .so files come from CI native jobs; see bin/libs/native.sh which sets COMPILE_NATIVE=1)
-    tasks.configureEach { task ->
-        if (((task.name.endsWith("Ndk") || task.name.startsWith("generateJsonModel") || task.name.startsWith("externalNativeBuild"))) && !task.name.contains("Debug")) {
-            task.enabled = false
-        }
-        if (disableCMakeRelWithDebInfo && task.name.contains("CMakeRelWithDebInfo")) {
-            enabled = false
-        }
-    }
-
-    tasks.configureEach { task ->
-        if (task.name.contains("buildCMakeDebug") && nagram_build_args != null && nagram_build_args.contains("skip_buildCMakeDebug")) {
-            task.enabled = false
         }
     }
 
     namespace 'org.telegram.messenger'
-}
-
-// Nerdgram: own dependencies (second block; dropped in the v13.0.2 rebase).
-// browser/hiddenapibypass/truetypeparser already come from upstream's block above.
-dependencies {
-    implementation "androidx.viewpager:viewpager:1.0.0"
-    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0"
-    // map
-    implementation "org.maplibre.gl:android-sdk:11.13.5"
-
-    // ktor
-    implementation "io.ktor:ktor-client-core:3.3.0"
-    implementation "io.ktor:ktor-client-okhttp:3.3.0"
-    implementation "io.ktor:ktor-client-content-negotiation:3.3.0"
-    implementation "io.ktor:ktor-serialization-kotlinx-json-jvm:3.3.0"
-    implementation "io.ktor:ktor-client-logging:3.3.0"
-
-    implementation "cn.hutool:hutool-core:5.8.42"
-    implementation "cn.hutool:hutool-crypto:5.8.42"
-    implementation 'cn.hutool:hutool-http:5.8.42'
-    // Nerdgram: play integrity (ConnectionsManager) + credentials (PasskeysController)
-    implementation 'com.google.android.play:integrity:1.3.0'
-    implementation "androidx.credentials:credentials:1.6.0-alpha04"
-    implementation "androidx.credentials:credentials-play-services-auth:1.6.0-alpha04"
-    // openpgp
-    implementation project(":openpgp-api")
-
-    compileOnly fileTree("libs")
-
-    // add splash screen
-    implementation("androidx.core:core-splashscreen:1.2.0")
-    // add for up
-    // Nerdgram: exclude protobuf-java (tink 1.18.0 pulls 4.28.2, which duplicates
-    // the protobuf-javalite 3.22.3 already in the tree -> duplicate-classes
-    // failure). Safe: the connector shades the tink classes it needs and no
-    // class in its AAR references com.google.protobuf.
-    implementation('org.unifiedpush.android:connector:3.1.2') {
-        exclude group: 'com.google.protobuf', module: 'protobuf-java'
-    }
-    // add for copy webm and tgs to gif
-    implementation "com.airbnb.android:lottie:6.4.1"
-
-    // Nerdgram: ObjectBox entities live in the :objectbox-entities module
-    // (pure java-library; plain javac annotation processing, no kapt needed
-    // under AGP 9). objectbox-java is needed directly (Box/BoxStore in
-    // ObjectBox.kt); the entities module exposes the generated MyObjectBox.
-    implementation project(":objectbox-entities")
-    implementation "io.objectbox:objectbox-java:5.4.2"
-    implementation ('com.google.android.recaptcha:recaptcha:18.7.1') {
-        exclude group: "com.google.crypto.tink", module: "tink-android"
-    }
 }

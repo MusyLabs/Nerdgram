@@ -5,6 +5,9 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.Build;
+import android.os.Bundle;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.view.View;
@@ -43,7 +46,9 @@ import org.telegram.ui.Components.ItemOptions;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.Components.SizeNotifierFrameLayout;
+import org.telegram.ui.Components.UItem;
 import org.telegram.ui.Components.URLSpanNoUnderline;
+
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -74,6 +79,7 @@ public abstract class BaseNekoSettingsActivity extends BaseFragment {
 
     protected BlurredRecyclerView listView;
     protected BaseListAdapter listAdapter;
+
     protected LinearLayoutManager layoutManager;
     protected Theme.ResourcesProvider resourcesProvider;
 
@@ -90,6 +96,7 @@ public abstract class BaseNekoSettingsActivity extends BaseFragment {
         updateRows();
 
         return true;
+
     }
 
     @Override
@@ -121,6 +128,7 @@ public abstract class BaseNekoSettingsActivity extends BaseFragment {
         listView.setOnItemClickListener(this::onItemClick);
         listView.setOnItemLongClickListener((view, position, x, y) -> {
             if (onItemLongClick(view, position, x, y)) {
+
                 return true;
             }
             var holder = listView.findViewHolderForAdapterPosition(position);
@@ -139,6 +147,7 @@ public abstract class BaseNekoSettingsActivity extends BaseFragment {
 
         actionBar.setAdaptiveBackground(listView);
         return fragmentView;
+
     }
 
     // @Override

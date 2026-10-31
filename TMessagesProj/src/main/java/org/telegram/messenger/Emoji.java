@@ -151,7 +151,7 @@ public class Emoji {
             Utilities.globalQueue.postRunnable(() -> {
                 Bitmap bitmap = null;
                 if (NekoConfig.useSystemEmoji.Bool() || isSelectedEmojiPack) {
-                    int emojiSize = 66;
+                    int emojiSize = 64;
                     bitmap = Bitmap.createBitmap(emojiSize, emojiSize, Bitmap.Config.ARGB_8888);
                     Canvas canvas = new Canvas(bitmap);
                     EmojiHelper.drawEmojiFont(

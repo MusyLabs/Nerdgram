@@ -29,10 +29,13 @@ import org.telegram.ui.Components.CubicBezierInterpolator;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.RLottieImageView;
 
+import tw.nekomimi.nekogram.AlphaTextViewSwitcher;
+
 public class ActionBarMenuSubItem extends FrameLayout {
 
     public AnimatedEmojiSpan.TextViewEmojis textView;
     public TextView subtextView;
+    public AlphaTextViewSwitcher animatedSubtextView;
     public RLottieImageView imageView;
     public boolean checkViewLeft;
     public CheckBox2 checkView;
@@ -367,7 +370,7 @@ public class ActionBarMenuSubItem extends FrameLayout {
             subtextView.setTextColor(getThemedColor(Theme.key_groupcreate_sectionText));
             subtextView.setVisibility(GONE);
             subtextView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);
-            subtextView.setPadding(LocaleController.isRTL ? 0 : dp(43), 0, LocaleController.isRTL ? dp(43) : 0, 0);
+            if (imageView.getVisibility() == VISIBLE) subtextView.setPadding(LocaleController.isRTL ? 0 : dp(43), 0, LocaleController.isRTL ? dp(43) : 0, 0);
             addView(subtextView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, (LocaleController.isRTL ? Gravity.RIGHT : Gravity.LEFT) | Gravity.CENTER_VERTICAL, 0, 10, 0, 0));
         }
         boolean visible = !TextUtils.isEmpty(text);
@@ -379,6 +382,40 @@ public class ActionBarMenuSubItem extends FrameLayout {
             textView.setLayoutParams(layoutParams);
         }
         subtextView.setText(text);
+    }
+
+    public void setAnimatedSubtextColor(int color) {
+        if (animatedSubtextView != null) {
+            animatedSubtextView.setTextColor(color);
+        }
+    }
+
+    public void setAnimatedSubtext(CharSequence text, boolean animated) {
+        if (animatedSubtextView == null) {
+            animatedSubtextView = new AlphaTextViewSwitcher(getContext());
+            animatedSubtextView.setFactory(() -> {
+                var view = new TextView(getContext());
+                view.setLines(1);
+                view.setSingleLine(true);
+                view.setGravity(Gravity.LEFT);
+                view.setEllipsize(TextUtils.TruncateAt.END);
+                view.setTextColor(getThemedColor(Theme.key_groupcreate_sectionText));
+                view.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);
+                return view;
+            });
+            animatedSubtextView.setVisibility(GONE);
+            if (imageView.getVisibility() == VISIBLE) animatedSubtextView.setPadding(LocaleController.isRTL ? 0 : dp(43), 0, LocaleController.isRTL ? dp(43) : 0, 0);
+            addView(animatedSubtextView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, (LocaleController.isRTL ? Gravity.RIGHT : Gravity.LEFT) | Gravity.CENTER_VERTICAL, 0, 10, 0, 0));
+        }
+        boolean visible = !TextUtils.isEmpty(text);
+        boolean oldVisible = animatedSubtextView.getVisibility() == VISIBLE;
+        if (visible != oldVisible) {
+            animatedSubtextView.setVisibility(visible ? VISIBLE : GONE);
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
+            layoutParams.bottomMargin = visible ? dp(10) : 0;
+            textView.setLayoutParams(layoutParams);
+        }
+        animatedSubtextView.setText(text, animated);
     }
 
     public AnimatedEmojiSpan.TextViewEmojis getTextView() {

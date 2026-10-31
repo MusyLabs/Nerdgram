@@ -38,9 +38,9 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.annotation.StringRes;
 
-import org.telegram.utils.localization.Localization;
 import org.telegram.localization.LocalizationUtils;
 import org.telegram.messenger.support.ArrayUtils;
+import org.telegram.utils.localization.Localization;
 import org.telegram.messenger.time.FastDateFormat;
 import org.telegram.tgnet.Vector;
 import org.telegram.ui.Components.TypefaceSpan;
@@ -866,7 +866,7 @@ public class LocaleController {
         if (countryCode.length() != 2 || countryCode.equals("YL")) return null;
 
         if (countryCode.equals("FT")) {
-            return "\uD83C\uDFF4\u200D\u2620\uFE0F";
+            return "\uD83D\uDC8E";
         } else if (countryCode.equals("XG")) {
             return "\uD83D\uDEF0";
         } else if (countryCode.equals("XV")){
@@ -1545,12 +1545,12 @@ public class LocaleController {
     }
 
     private String getStringInternal(String key, String fallback, int res) {
-        String value = getStringV2(key, res, fallback);
+        final String value0 = getStringV2(key, res, fallback);
+        String value = value0;
         if (value == null) {
             return "LOC_ERR:" + key;
         } else if (NekoConfig.localeToDBC.Bool()) {
             value = LocFiltersKt.filter(value);
-        }
         }
         return value;
     }
@@ -3247,7 +3247,7 @@ public class LocaleController {
                             .addLocalization(valuesToSet)
                             .build();
                         localizationExternalSize = calculateTranslatedCount(valuesToSet);
-                        FileLog.e(new Exception("save remote locale"));
+
                         currentLocale = newLocale;
                         currentLocaleInfo = localeInfo;
                         // checkLocalizationInternal();

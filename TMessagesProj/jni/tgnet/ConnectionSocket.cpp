@@ -1253,7 +1253,7 @@ void ConnectionSocket::onHostNameResolved(std::string host, std::string ip, bool
     ConnectionsManager::getInstance(instanceNum).scheduleTask([&, host, ip, ipv6] {
         if (waitingForHostResolve == host) {
             waitingForHostResolve = "";
-            if (ip.empty() || (inet_pton(AF_INET, ip.c_str(), &socketAddress.sin_addr.s_addr) != 1 && inet_pton(AF_INET6, ip.c_str(), &socketAddress6.sin6_addr.s6_addr) != 1)) {
+            if (ip.empty() || inet_pton(ipv6 ? AF_INET6 : AF_INET, ip.c_str(), ipv6 ? (void*) &socketAddress6.sin6_addr : &socketAddress.sin_addr.s_addr) != 1) {
                 if (LOGS_ENABLED) DEBUG_E("connection(%p) can't resolve host %s address via delegate", this, host.c_str());
                 closeSocket(1, -1);
                 return;

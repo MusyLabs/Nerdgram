@@ -59,7 +59,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import me.vkryl.core.reference.ReferenceList;
 import tw.nekomimi.nekogram.NekoConfig;
-
 public class RLottieDrawable extends BitmapDrawable implements Animatable, BitmapsCache.Cacheable {
 
     public boolean skipFrameUpdate;

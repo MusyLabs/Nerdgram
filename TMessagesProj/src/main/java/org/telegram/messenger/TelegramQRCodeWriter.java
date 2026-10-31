@@ -225,20 +225,20 @@ public final class TelegramQRCodeWriter {
     if (centerDrawable != null) {
       centerDrawable.setBounds(imageX, imageX, imageX + imageSize, imageX + imageSize);
       centerDrawable.draw(canvas);
-    } else if (drawLogo) {
-      Bitmap icon;
-      if (iconF != null) {
-        icon = iconF.apply(imageSize);
-        canvas.drawBitmap(icon, imageX, imageX, null);
-        icon.recycle();
-      } else {
-        Drawable drawable = ApplicationLoader.applicationContext.getResources().getDrawable(R.mipmap.ic_launcher);
-        drawable.setBounds(imageX, imageX, imageX + imageSize, imageX + imageSize);
-        drawable.draw(canvas);
-      }
-    }
+    } else {
+        Bitmap icon;
+        if (iconF != null) {
+            icon = iconF.apply(imageSize);
+            canvas.drawBitmap(icon, imageX, imageX, null);
+            icon.recycle();
+        } else {
+            Drawable drawable = ApplicationLoader.applicationContext.getResources().getDrawable(R.mipmap.ic_launcher);
+            drawable.setBounds(imageX, imageX, imageX + imageSize, imageX + imageSize);
+            drawable.draw(canvas);
+        }
 
-    canvas.setBitmap(null);
+        canvas.setBitmap(null);
+    }
 
         return bitmap;
     }

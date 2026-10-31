@@ -32,7 +32,6 @@ import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.ui.Components.CheckBoxSquare;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.ScaleStateListAnimator;
-import org.telegram.ui.Components.TextViewSwitcher;
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 
 import java.util.ArrayList;
@@ -40,6 +39,8 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.concurrent.atomic.AtomicReference;
 
+import tw.nekomimi.nekogram.AlphaTextViewSwitcher;
+import tw.nekomimi.nekogram.NekoConfig;
 import tw.nekomimi.nekogram.settings.NekoSettingsActivity;
 import tw.nekomimi.nekogram.utils.GsonUtil;
 
@@ -90,7 +91,7 @@ public class CloudSettingsHelper {
         builder.setMessage(AndroidUtilities.replaceTags(LocaleController.getString("CloudConfigDesc", R.string.CloudConfigDesc)));
         builder.setTopImage(R.drawable.cloud, Theme.getColor(Theme.key_dialogTopBackground, resourcesProvider));
 
-        TextViewSwitcher syncedDate = new TextViewSwitcher(context);
+        AlphaTextViewSwitcher syncedDate = new AlphaTextViewSwitcher(context);
         syncedDate.setFactory(() -> {
             TextView tv = new TextView(context);
             tv.setGravity(Gravity.START);
@@ -98,8 +99,6 @@ public class CloudSettingsHelper {
             tv.setTextColor(Theme.getColor(Theme.key_dialogTextGray3, resourcesProvider));
             return tv;
         });
-        syncedDate.setInAnimation(context, R.anim.alpha_in);
-        syncedDate.setOutAnimation(context, R.anim.alpha_out);
         syncedDate.setText(formatSyncedDate(), false);
 
         ButtonWithCounterView restoreButton = new ButtonWithCounterView(context, false, resourcesProvider);

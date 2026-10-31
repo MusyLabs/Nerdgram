@@ -547,7 +547,7 @@ public class ThemeDescription {
                         Theme.setSelectorDrawableColor(drawable, color, (changeFlags & FLAG_DRAWABLESELECTEDSTATE) != 0);
                     }
                     if (drawable != null) {
-                        drawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
+                        drawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.MULTIPLY));
                     }
                 }
             }
@@ -617,10 +617,10 @@ public class ThemeDescription {
                         ? ((CombinedDrawable) drawable).getBackground()
                         : ((CombinedDrawable) drawable).getIcon();
                 if (part != null) {
-                    part.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
+                    part.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.MULTIPLY));
                 }
             } else {
-                imageView.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
+                imageView.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.MULTIPLY));
             }
         } else if (object instanceof BackupImageView) {
             BackupImageView imageView = (BackupImageView) object;
@@ -631,10 +631,10 @@ public class ThemeDescription {
                         ? ((CombinedDrawable) drawable).getBackground()
                         : ((CombinedDrawable) drawable).getIcon();
                 if (part != null) {
-                    part.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
+                    part.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.MULTIPLY));
                 }
             } else if (drawable != null) {
-                drawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
+                drawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.MULTIPLY));
             }
         } else if (object instanceof Drawable) {
             applyDrawableColor(object, color);
@@ -730,7 +730,7 @@ public class ThemeDescription {
             if (drawables != null) {
                 for (int a = 0; a < drawables.length; a++) {
                     if (drawables[a] != null) {
-                        drawables[a].setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
+                        drawables[a].setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.MULTIPLY));
                     }
                 }
             }
@@ -764,14 +764,14 @@ public class ThemeDescription {
                     ? ((CombinedDrawable) object).getBackground()
                     : ((CombinedDrawable) object).getIcon();
             if (part != null) {
-                part.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
+                part.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.MULTIPLY));
             }
         } else if (object instanceof StateListDrawable || Build.VERSION.SDK_INT >= 21 && object instanceof RippleDrawable) {
             Theme.setSelectorDrawableColor((Drawable) object, color, (changeFlags & FLAG_DRAWABLESELECTEDSTATE) != 0);
         } else if (object instanceof GradientDrawable) {
             ((GradientDrawable) object).setColor(color);
         } else {
-            ((Drawable) object).setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
+            ((Drawable) object).setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.MULTIPLY));
         }
     }
 

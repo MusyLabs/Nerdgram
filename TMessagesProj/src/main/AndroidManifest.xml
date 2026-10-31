@@ -874,11 +874,12 @@
                 tools:node="remove" />
         </provider>
 
-        <!-- https://issuetracker.google.com/issues/476788722 -->
-        <uses-library android:name="org.apache.http.legacy" android:required="false" />
         <profileable
             android:shell="true"
             tools:targetApi="q" />
+
+        <!-- https://issuetracker.google.com/issues/476788722 -->
+        <uses-library android:name="org.apache.http.legacy" android:required="false" />
 
     </application>
 

@@ -1,4 +1,3 @@
--keep public class com.google.android.gms.* { public *; }
 -keepnames @com.google.android.gms.common.annotation.KeepName class *
 -keepclassmembernames class * {
     @com.google.android.gms.common.annotation.KeepName *;
@@ -79,14 +78,52 @@
 -dontwarn android.support.annotation.*
 -dontwarn androidx.compose.**
 
-# NekoGram: Vosk/JNA/dnsjava dontwarns
+# Nerdgram additions (from main, old media-player rules dropped for Media3 era)
+-keep public class com.google.android.gms.* { public *; }
+-keep class org.telegram.messenger.camera.* { *; }
+-keep class org.telegram.messenger.secretmedia.* { *; }
+-keep class org.telegram.messenger.support.* { *; }
+-keep class org.telegram.messenger.time.* { *; }
+-keep class org.telegram.messenger.video.* { *; }
+-keep class org.telegram.SQLite.** { *; }
+-keep class org.telegram.ui.** { *; }
+-keep class org.telegram.tgnet.RequestDelegate { *; }
+-keep class org.telegram.tgnet.QuickAckDelegate { *; }
+-keep class org.telegram.tgnet.WriteToSocketDelegate { *; }
+-keep class org.openintents.openpgp.** { *; }
+-dontwarn com.coremedia.**
+-dontwarn org.telegram.**
+-dontwarn com.google.android.gms.**
+-dontwarn com.google.common.cache.**
+-dontwarn com.google.common.primitives.**
+-dontwarn com.google.common.util.concurrent.ListenableFuture
+-dontwarn com.googlecode.mp4parser.**
+-keep class com.google.android.datatransport.** { *; }
+-keep class org.dizitart.no2.**  { *; }
+-keep class org.slf4j.** { *; }
+-keep class org.h2.** { *; }
+-keep class org.objenesis.** { *; }
+-keep class com.fasterxml.jackson.** { *; }
+-keepnames class * implements java.io.Serializable
+-keep class * implements org.dizitart.no2.mapper.Mappable { *; }
+-keepclassmembers class * implements java.io.Serializable {
+    static final long serialVersionUID;
+    private static final java.io.ObjectStreamField[] serialPersistentFields;
+    !static !transient <fields>;
+    private void writeObject(java.io.ObjectOutputStream);
+    private void readObject(java.io.ObjectInputStream);
+    java.lang.Object writeReplace();
+    java.lang.Object readResolve();
+}
+-keep class ru.noties.jlatexmath.** { *; }
+-dontwarn org.osmdroid.tileprovider.modules.NetworkAvailabliltyCheck
+-dontwarn org.osmdroid.**
 -dontwarn java.beans.**
 -dontwarn java.lang.management.**
 -dontwarn javax.swing.**
 -dontwarn lombok.**
 -dontwarn org.slf4j.**
 -dontwarn org.w3c.dom.bootstrap.**
-
 -dontwarn sun.misc.Unsafe
 -dontwarn org.bouncycastle.crypto.**
 -dontwarn org.bouncycastle.asn1.**

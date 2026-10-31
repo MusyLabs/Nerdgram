@@ -81,6 +81,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
     public View createView(Context context) {
         View fragmentView = super.createView(context);
 
+
         actionBar.createMenu()
                 .addItem(0, R.drawable.cloud_sync)
                 .setOnClickListener(v -> CloudSettingsHelper.getInstance().showDialog(NekoSettingsActivity.this));
@@ -385,7 +386,9 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
 
             @Override
             public void didSelectPhotos(ArrayList<SendMessagesHelper.SendingMediaInfo> photos, boolean notify, int scheduleDate) {
+
             }
+
 
             @Override
             public void startDocumentSelectActivity() {

@@ -358,11 +358,7 @@ public class VoIPPreNotificationService { // } extends Service implements AudioM
                                     .setUsage(VibrationAttributes.USAGE_RINGTONE) // required for background apps
                                     .build());
                     } else {
-                        AudioAttributes audioAttributes = new AudioAttributes.Builder()
-                                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                                .setUsage(AudioAttributes.USAGE_NOTIFICATION_RINGTONE)
-                                .build();
-                        vibrator.vibrate(pattern, 0, audioAttributes);
+                        vibrator.vibrate(pattern, 0);
                     }
                 }
             }
