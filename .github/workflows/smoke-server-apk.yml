@@ -12,7 +12,7 @@ jobs:
   smoke:
     name: Emulator Smoke Test (server APK)
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -24,6 +24,7 @@ jobs:
           api-level: 34
           arch: x86_64
           target: google_apis
+          emulator-boot-timeout: 900
           emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: |
             sh .github/smoke-apk/run-smoke.sh
