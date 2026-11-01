@@ -58,6 +58,9 @@ jobs:
         # is harmless. Signing still comes from LOCAL_PROPERTIES env first.
         run: |
           printf 'mapsApiKey=dummy\n' > local.properties
+      - name: Diagnostic dependency tree for protobuf (temporary, remove after fix)
+        run: |
+          ./gradlew :TMessagesProj_App:dependencies --configuration releaseRuntimeClasspath --no-configuration-cache 2>&1 | grep -B3 -A3 "protobuf" | head -120 || true
       - name: Release Build (signed with Nerdgram release key)
         run: |
           export LOCAL_PROPERTIES="${{ secrets.NERDGRAM_LOCAL_PROPERTIES }}"
