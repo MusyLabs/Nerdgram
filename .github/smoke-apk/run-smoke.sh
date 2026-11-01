@@ -7,8 +7,8 @@
 set -u
 cat .github/smoke-apk/part* > /tmp/app.apk
 SIZE=$(stat -c%s /tmp/app.apk)
-echo "Reassembled APK size: $SIZE (expected 52623267)"
-if [ "$SIZE" != "52623267" ]; then
+echo "Reassembled APK size: $SIZE (expected 51881936)"
+if [ "$SIZE" != "51881936" ]; then
   echo "ERROR: size mismatch, reassembly failed"
   exit 1
 fi
