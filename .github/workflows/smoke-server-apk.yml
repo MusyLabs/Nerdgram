@@ -1,6 +1,11 @@
 name: Nerdgram Smoke (server APK)
 
 on:
+  push:
+    branches: [dev]
+    paths:
+      - '.github/workflows/smoke-server-apk.yml'
+      - '.github/smoke-apk/**'
   workflow_dispatch:
 
 jobs:
