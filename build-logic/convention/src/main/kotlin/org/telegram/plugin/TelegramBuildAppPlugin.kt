@@ -28,10 +28,14 @@ class TelegramBuildAppPlugin : Plugin<Project> {
                     telegramModule.fileTree("src/main/res/values") {
                         include("strings.xml")
                         include("strings_neko.xml")
+                        include("strings_na.xml")
+                        include("strings_nekox.xml")
                     },
                     project.fileTree("src/main/res/values") {
                         include("strings.xml")
                         include("strings_neko.xml")
+                        include("strings_na.xml")
+                        include("strings_nekox.xml")
                     }
                 )
 
@@ -39,10 +43,14 @@ class TelegramBuildAppPlugin : Plugin<Project> {
                     telegramModule.fileTree("src/main/res") {
                         include("values-*/strings.xml")
                         include("values-*/strings_neko.xml")
+                        include("values-*/strings_na.xml")
+                        include("values-*/strings_nekox.xml")
                     },
                     project.fileTree("src/main/res") {
                         include("values-*/strings.xml")
                         include("values-*/strings_neko.xml")
+                        include("values-*/strings_na.xml")
+                        include("values-*/strings_nekox.xml")
                     }
                 )
 
