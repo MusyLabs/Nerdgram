@@ -180,7 +180,7 @@
     <string name="ShowRPCError">Показати всі RPC помилки</string>
     <string name="ShowRPCErrorException">Винятки: %s</string>
     <string name="SoonRemovedOption">Цей експериментальний параметр буде видалено та увімкнено по замовчуванню найближчим часом, якщо у вас виникають проблеми з ним, будь ласка, **повідомте нас**.</string>
-    <string name="TabletMode">Режим планшету</string>
+    
     <string name="TabletModeAuto">Авто</string>
     <string name="DeleteAllFromSelfDone">Видалити свої повідомлення</string>
     <string name="UnknownNekoSettingsOption">Немає такої опції Налаштування Neko.</string>
@@ -380,4 +380,6 @@
     <string name="enhancedFileLoader">Підвищити швидкість завантаження</string>
     <string name="mapDriftingFixForGoogleMaps">Виправити дрейф Google Maps у Китаї</string>
     <string name="useOSMDroidMap">Використовувати карту OSMDroid</string>
+    <string name="CheckUpdate">Перевірити наявність оновлень</string>
+    <string name="DisableInstantCamera">Вимкнути миттєву камеру</string>
 </resources>

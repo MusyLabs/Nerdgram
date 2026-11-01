@@ -73,7 +73,7 @@
     <string name="ChatAttachEnterMenuRecordVideo">Video</string>
     <string name="FilterNameUsers">Användare</string>
     <string name="FilterNameUsersDescription">Endast meddelanden från privata chattar</string>
-    <string name="CheckUpdate">Kontrollera Uppdatering</string>
+    
     <string name="RemoveTitleEmoji">Ta bort emoji i titeln</string>
     <string name="NekoXProxy">NekoX Offentlig Proxy</string>
     <string name="PublicPrefix">Offentlig</string>
@@ -138,4 +138,5 @@
     <string name="CustomApiOfficial">Telegram Android</string>
     <string name="CustomApiTGX">Telegram Android X</string>
     <string name="ProviderYandexTranslate">Yandex.Translate</string>
+    <string name="CheckUpdate">Kontrollera Uppdatering</string>
 </resources>

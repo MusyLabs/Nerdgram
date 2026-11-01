@@ -105,7 +105,7 @@
     <string name="GooglePlay">Google Play</string>
     <string name="ProviderDeepLTranslate">DeepL Översätt</string>
     <string name="Halloween">Halloween</string>
-    <string name="CheckUpdate">Sök efter uppdatering</string>
+    
     <string name="LastUpdateFormatted">Senast kontrollerad %1$s.</string>
     <string name="LastUpdateDateFormatted">Senast kontrollerad %1$s.</string>
     <string name="LastUpdateRecently">Senast kontrollerad just nu.</string>

@@ -18,7 +18,7 @@
     <string name="CustomApiOfficial">Telegram Android</string>
     <string name="CustomApiTGX">Telegram Android X</string>
     <string name="CustomApiInput">Ingreso manual</string>
-    <string name="CheckUpdate">Comprobar actualización</string>
+    
     <string name="SwitchVersion">Cambiar de versión</string>
     <string name="NoUpdate">No se encontraron actualizaciones</string>
     <string name="UpdateAvailable">Nueva actualización disponible</string>
@@ -207,7 +207,7 @@
     <string name="UserRestrictionsSendGames">Enviar Juegos</string>
     <string name="UserRestrictionsSendInline">Enviar bots en línea</string>
     <string name="AcceptSecretChat">Aceptar nuevo chat secreto</string>
-    <string name="TabletMode">Modo Tableta</string>
+    
     <string name="TabletModeDefault">Depende del dispositivo</string>
     <string name="ReplaceRegex">Usar regex</string>
     <string name="PinSticker">Fijar</string>
@@ -267,7 +267,7 @@
     <string name="NekoXUpdateTranslationHint">Pulse para traducir el registro de cambios</string>
     <string name="showSeconds">Mostar el formato de tiempo con segundos</string>
     <string name="ShareMessages">Compartir</string>
-    <string name="DisableInstantCamera">Deshabilitar la cámara instantánea</string>
+    
     <string name="rememberAllBackMessages">Recordar todas las respuestas en las que se ha hecho clic</string>
     <string name="Name">Nombre</string>
     <string name="channelAlias">Alias del canal</string>
@@ -279,4 +279,7 @@
     <string name="InteractionSettings">Interacción</string>
     <string name="StickerSettings">Sticker</string>
     <string name="nekoxPremiumGiftRemoved">Regalar Premium está deshabilitado en NekoX.</string>
+    <string name="CheckUpdate">Comprobar actualización</string>
+    <string name="DisableInstantCamera">Deshabilitar la cámara instantánea</string>
+    <string name="TabletMode">Modo Tableta</string>
 </resources>

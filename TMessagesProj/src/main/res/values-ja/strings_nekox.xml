@@ -18,7 +18,7 @@
     <string name="CustomApiOfficial">テレグラムAndroid</string>
     <string name="CustomApiTGX">テレグラムAndroid X</string>
     <string name="CustomApiInput">手動入力</string>
-    <string name="CheckUpdate">アップデートを確認</string>
+    
     <string name="SwitchVersion">バージョンを切り替える</string>
     <string name="NoUpdate">アップデートは見つかりませんでした</string>
     <string name="UpdateAvailable">新しいアップデートが見つかりました</string>
@@ -207,7 +207,7 @@
     <string name="UserRestrictionsSendGames">ゲームを送る</string>
     <string name="UserRestrictionsSendInline">インラインボット経由で送信</string>
     <string name="AcceptSecretChat">新しい秘密のチャットを受け入れる</string>
-    <string name="TabletMode">タブレットモード</string>
+    
     <string name="TabletModeDefault">デバイスによって異なります</string>
     <string name="ReplaceText">テキストを置き換える</string>
     <string name="TextOrigin">原点</string>

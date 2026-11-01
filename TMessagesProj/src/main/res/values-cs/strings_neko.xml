@@ -83,7 +83,7 @@
     <string name="MapDriftingFix">Виправлення дрейфу карти у Материковому Китаї</string>
     <string name="VoiceEnhancements">Покращення голосу</string>
     <string name="VoiceEnhancementsAbout">Усунення шуму та нормалізація голосу</string>
-    <string name="DisableInstantCamera">Вимкнути миттєву камеру</string>
+    
     <string name="OpenAllLinksInInstantView">Спробуйте відкрити усі посилання в InstantView</string>
     <string name="DonateThankYou">Дякую!</string>
     <string name="DonateEvilGoogle">Google si vezme 30 procent z vašeho daru.</string>
@@ -93,7 +93,7 @@
     <string name="JumpToBeginning">Přejít nahoru</string>
     <string name="ProviderDeepLTranslate">DeepL Translate</string>
     <string name="Halloween">Хелловін</string>
-    <string name="CheckUpdate">Перевірити оновлення</string>
+    
     <string name="LastUpdateFormatted">Остання успішно перевірена%1$s.</string>
     <string name="LastUpdateDateFormatted">Остання успішно перевірено на %1$s.</string>
     <string name="LastUpdateRecently">Остання успішно перевірена тільки що.</string>
@@ -177,7 +177,7 @@
     <string name="CopyID">Kopírovat ID</string>
     <string name="ShowRPCErrorException">Výjimky: %s</string>
     <string name="SoonRemovedOption">Tato experimentální možnost bude brzy odstraněna a povolena ve výchozím nastavení, pokud máte s touto možností problémy, **nahlaste nám to**.</string>
-    <string name="TabletMode">Režim tabletu</string>
+    
     <string name="TabletModeAuto">Automaticky</string>
     <string name="DeleteAllFromSelfDone">Všechny vaše zprávy jsou smazány</string>
     <string name="UnknownNekoSettingsOption">Taková možnost nastavení Neko neexistuje.</string>

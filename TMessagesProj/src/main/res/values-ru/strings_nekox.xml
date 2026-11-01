@@ -18,7 +18,7 @@
     <string name="CustomApiOfficial">Telegram для Android</string>
     <string name="CustomApiTGX">Telegram X</string>
     <string name="CustomApiInput">Ввести вручную</string>
-    <string name="CheckUpdate">Проверить обновления</string>
+    
     <string name="SwitchVersion">Все версии на Github</string>
     <string name="NoUpdate">Обновлений не найдено</string>
     <string name="UpdateAvailable">Доступно обновление</string>
@@ -208,7 +208,7 @@
     <string name="UserRestrictionsSendGames">Отправка игр</string>
     <string name="UserRestrictionsSendInline">Отправка через ботов</string>
     <string name="AcceptSecretChat">Разрешить секретные чаты</string>
-    <string name="TabletMode">Режим планшета</string>
+    
     <string name="TabletModeDefault">Зависит от устройства</string>
     <string name="ReplaceText">Заменить</string>
     <string name="TextOrigin">Найти</string>
@@ -266,7 +266,7 @@
     <string name="unreadBadgeOnBackButton">Счётчик непрочтённых рядом с кнопкой «Назад»</string>
     <string name="useCustomEmojiInvalid">С ZIP-архивом эмодзи что-то не так.</string>
     <string name="DeleteDownloadedFileSucceed">Удалено</string>
-    <string name="DisableInstantCamera">Скрыть превью с камеры в панели «Прикрепить»</string>
+    
     <string name="rememberAllBackMessages">Запомнить все нажатые ответы</string>
     <string name="showSeconds">Время с секундами</string>
     <string name="AppUpdateNekoX">Обновить Nerdgram</string>
@@ -282,4 +282,6 @@
     <string name="ConfirmSettings">Подтверждение</string>
     <string name="InteractionSettings">Взаимодействие</string>
     <string name="nekoxPremiumGiftRemoved">Вы не можете подарить Premium в NekoX.</string>
+    <string name="CheckUpdate">Проверить обновления</string>
+    <string name="DisableInstantCamera">Скрыть превью с камеры в панели «Прикрепить»</string>
 </resources>

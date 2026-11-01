@@ -708,6 +708,10 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
         return !recording;
     }
 
+    public void setFrontface(boolean frontface) {
+        isFrontface = frontface;
+    }
+
     public void showCamera(boolean fromPaused) {
         if (textureView != null) {
             return;

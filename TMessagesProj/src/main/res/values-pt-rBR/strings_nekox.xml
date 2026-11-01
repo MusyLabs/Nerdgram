@@ -18,7 +18,7 @@
     <string name="CustomApiOfficial">Telegram Android</string>
     <string name="CustomApiTGX">Telegram Android X</string>
     <string name="CustomApiInput">Entrada manual</string>
-    <string name="CheckUpdate">Verificar Atualizações</string>
+    
     <string name="SwitchVersion">Mudar Versão</string>
     <string name="NoUpdate">Nenhuma atualização encontrada</string>
     <string name="UpdateAvailable">Nova atualização disponível</string>
@@ -207,7 +207,7 @@
     <string name="UserRestrictionsSendGames">Enviar Jogos</string>
     <string name="UserRestrictionsSendInline">Enviar via Inline Bots</string>
     <string name="AcceptSecretChat">Aceitar novo chat secreto</string>
-    <string name="TabletMode">Modo Tablet</string>
+    
     <string name="TabletModeDefault">Depende do dispositivo</string>
     <string name="ReplaceText">Substituir Texto</string>
     <string name="TextOrigin">Origem</string>
@@ -265,7 +265,7 @@
     <string name="customPublicProxyIP">Definir IP do proxy público</string>
     <string name="showSeconds">Mostrar carimbo de data/hora em segundos</string>
     <string name="rememberAllBackMessages">Lembrar de todas as respostas clicadas</string>
-    <string name="DisableInstantCamera">Desativar câmera instantânea</string>
+    
     <string name="DeleteDownloadedFileExternal">O arquivo externo é ignorado.</string>
     <string name="customPublicProxyIPNotice">Em algumas áreas, especificar o IP de um CDN de proxy público (p. ex., Cloudflare) pode acelerar o acesso.</string>
     <string name="ShareMessages">Compartilhar</string>
@@ -282,4 +282,6 @@
     <string name="InteractionSettings">Interação</string>
     <string name="ConfirmSettings">Confirmação</string>
     <string name="nekoxPremiumGiftRemoved">Presentear assinatura premium não está disponível no NekoX.</string>
+    <string name="CheckUpdate">Verificar Atualizações</string>
+    <string name="DisableInstantCamera">Desativar câmera instantânea</string>
 </resources>

@@ -456,13 +456,9 @@ public class SharedConfig {
         public static ProxyInfo fromUrl(String url) {
             Uri lnk = Uri.parse(url);
             if (lnk == null) throw new IllegalArgumentException(url);
-            return new ProxyInfo(
-                    lnk.getQueryParameter("server"),
-                    Utilities.parseInt(lnk.getQueryParameter("port")),
-                    lnk.getQueryParameter("user"),
-                    lnk.getQueryParameter("pass"),
-                    lnk.getQueryParameter("secret")
-            );
+            ProxySettings settings = ProxySettings.fromUri(lnk);
+            if (settings == null) throw new IllegalArgumentException(url);
+            return new ProxyInfo(settings);
         }
     }
 

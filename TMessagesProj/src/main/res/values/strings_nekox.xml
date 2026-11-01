@@ -17,7 +17,7 @@
     <string name="CustomApiOfficial">Telegram Android</string>
     <string name="CustomApiTGX">Telegram Android X</string>
     <string name="CustomApiInput">Manual input</string>
-    <string name="CheckUpdate">Check Update</string>
+    
     <string name="SwitchVersion">Switch Version</string>
     <string name="NoUpdate">No update found</string>
     <string name="UpdateAvailable">New update available</string>
@@ -208,7 +208,7 @@
     <string name="UserRestrictionsSendGames">Send Games</string>
     <string name="UserRestrictionsSendInline">Send via Inline Bots</string>
     <string name="AcceptSecretChat">Accept new secret chat</string>
-    <string name="TabletMode">Tablet mode</string>
+    
     <string name="TabletModeDefault">Depends on device</string>
     <string name="ReplaceText">Replace Text</string>
     <string name="TextOrigin">Origin</string>
@@ -262,7 +262,7 @@
     <string name="valuesLargeAvatarInDrawer">Telegram Default\nAvatar as background\nBig avatar as background</string>
     <string name="hideSponsoredMessage">Hide sponsored messages</string>
     <string name="rememberAllBackMessages">Remember all clicked replies</string>
-    <string name="DisableInstantCamera">Disable instant camera</string>
+    
     <string name="showSeconds">Show timestamp in seconds</string>
     <string name="AppUpdateNekoX">Update Nerdgram</string>
     <string name="NekoXUpdateTranslationHint">Press to translate the change log</string>
@@ -295,5 +295,6 @@
     <string name="NoFilesInfo">This folder is empty.</string>
     <string name="SearchRecentFiles">Search Recent Files</string>
     <string name="NoFilesFoundInfo">There are no matches with **%1$s** in current directory.</string>
-    <string name="EmojiUseDefault">Use system default emoji</string>
+    
+    <string name="CheckUpdate">Check Update</string>
 </resources>

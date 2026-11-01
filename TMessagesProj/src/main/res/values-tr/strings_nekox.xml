@@ -18,7 +18,7 @@
     <string name="CustomApiOfficial">Telegram Android</string>
     <string name="CustomApiTGX">Telegram Android X</string>
     <string name="CustomApiInput">Elle giriş</string>
-    <string name="CheckUpdate">Güncellemeleri Denetle</string>
+    
     <string name="SwitchVersion">Sürümü Değiştir</string>
     <string name="NoUpdate">Güncelleme bulunamadı</string>
     <string name="UpdateAvailable">Yeni güncelleme mevcut</string>
@@ -207,7 +207,7 @@
     <string name="UserRestrictionsSendGames">Oyunları Gönder</string>
     <string name="UserRestrictionsSendInline">Satır İçi Botlar aracılığıyla gönder</string>
     <string name="AcceptSecretChat">Yeni gizli sohbeti kabul et</string>
-    <string name="TabletMode">Tablet modu</string>
+    
     <string name="TabletModeDefault">Aygıta bağlı</string>
     <string name="ReplaceText">Metni Değiştir</string>
     <string name="TextOrigin">Menşei</string>
@@ -261,7 +261,7 @@
     <string name="customPublicProxyIPNotice">Bazı bölgelerde herkese açık proxy IP adresi belirtmek (örneğin Cloudflare) erişim hızını arttırabilir.</string>
     <string name="DeleteDownloadedFileExternal">Harici dosya atlandı.</string>
     <string name="repeatConfirmText">Tekrarlamak istediğinize emin misiniz\?</string>
-    <string name="DisableInstantCamera">Hızlı kamerayı devre dışı bırak</string>
+    
     <string name="labelChannelUserDetails">Mesajı gönderen \"Kanal\" ise, bu \"Kanal\" olarak etiketlenir.</string>
     <string name="channelAlias">Kanal takma adı</string>
     <string name="setChannelAliasName">Takma Ad Ayarla</string>
@@ -282,4 +282,6 @@
     <string name="StickerSettings">Çıkartma</string>
     <string name="ConfirmSettings">Doğrulama</string>
     <string name="nekoxPremiumGiftRemoved">Premium hediyeleri NekoX\'ten kaldırıldı.</string>
+    <string name="CheckUpdate">Güncellemeleri Denetle</string>
+    <string name="DisableInstantCamera">Hızlı kamerayı devre dışı bırak</string>
 </resources>

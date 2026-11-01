@@ -15,7 +15,7 @@
     <string name="CustomApiOfficial">Telegram Android</string>
     <string name="CustomApiTGX">Telegram Android X</string>
     <string name="CustomApiInput">Manuelle Eingabe</string>
-    <string name="CheckUpdate">Update prüfen</string>
+    
     <string name="SwitchVersion">Version wechseln</string>
     <string name="NoUpdate">Kein Update gefunden</string>
     <string name="UpdateAvailable">Neues Update verfügbar</string>
@@ -193,7 +193,7 @@
     <string name="CCSC">Vereinfachtes Chinesisch</string>
     <string name="CCSP">Vereinfachtes Chinesisch (China)</string>
     <string name="AcceptSecretChat">Neuen geheimen Chat annehmen</string>
-    <string name="TabletMode">Tablet-Modus</string>
+    
     <string name="TrojanSNI">SNI (Optional)</string>
     <string name="IgnoreContentRestrictionsNotice">Wiedergabebeschränkungen für Nachrichten ignorieren.</string>
     <string name="HideDeviceInfoOn">Sie können dies später in den Einstellungen ändern.</string>
@@ -241,7 +241,7 @@
     <string name="VersionUpdateVariantNotMatch">Versionsvarianten konnten nicht automatisch zugeordnet werden.
 \nBitte manuell von GitHub herunterladen.</string>
     <string name="useCustomEmoji">Benutzerdefinierte Emojis verwenden</string>
-    <string name="DisableInstantCamera">Sofortkamera deaktivieren</string>
+    
     <string name="showSeconds">Zeitstempel in Sekunden anzeigen</string>
     <string name="DeleteDownloadedFileExternal">Externe Datei wurde übersprungen.</string>
     <string name="rememberAllBackMessages">Erinnere alle geklickten Antworten</string>
@@ -281,4 +281,6 @@
     <string name="StickerSettings">Sticker</string>
     <string name="ConfirmSettings">Bestätigung</string>
     <string name="InteractionSettings">Interaktion</string>
+    <string name="CheckUpdate">Update prüfen</string>
+    <string name="TabletMode">Tablet-Modus</string>
 </resources>

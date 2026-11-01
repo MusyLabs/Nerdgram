@@ -18,7 +18,7 @@
     <string name="CustomApiOfficial">تلگرام اندروید</string>
     <string name="CustomApiTGX">تلگرام ایکس اندروید</string>
     <string name="CustomApiInput">ورود دستی</string>
-    <string name="CheckUpdate">بررسی آپدیت</string>
+    
     <string name="SwitchVersion">تغییر نسخه</string>
     <string name="NoUpdate">هیچ به‌روزرسانی یافت نشد</string>
     <string name="UpdateAvailable">به‌روز رسانی جدید موجود است</string>
@@ -207,7 +207,7 @@
     <string name="UserRestrictionsSendGames">ارسال بازی‌ها</string>
     <string name="UserRestrictionsSendInline">ارسال از طریق ربات‌های اینلاین</string>
     <string name="AcceptSecretChat">پذیرش گفتگوی محرمانه جدید</string>
-    <string name="TabletMode">حالت تبلت</string>
+    
     <string name="TabletModeDefault">بستگی به دستگاه دارد</string>
     <string name="ReplaceText">جایگزینی متن</string>
     <string name="TextOrigin">منشاء</string>
@@ -265,7 +265,7 @@
     <string name="valuesLargeAvatarInDrawer">پیشفرض تلگرام
 \nتصویر پروفایل بعنوان پس‌زمینه
 \nتصویر بزرگ پروفایل بعنوان پس‌زمینه</string>
-    <string name="DisableInstantCamera">غیرفعال کردن دوربین فوری</string>
+    
     <string name="repeatConfirmText">برای تکرار مطمئن هستید؟</string>
     <string name="repeatConfirm">پرسیدن قبل از تکرار پیام</string>
     <string name="showSeconds">نمایش ثانیه حین نمایش زمان</string>
@@ -282,4 +282,5 @@
     <string name="ConfirmSettings">تاییدیه</string>
     <string name="InteractionSettings">فعالیت</string>
     <string name="nekoxPremiumGiftRemoved">هدیه دادن پرمیوم در نردگرام حذف شده.</string>
+    <string name="CheckUpdate">بررسی آپدیت</string>
 </resources>

@@ -13,7 +13,7 @@
     <string name="TextOrigin">Origem</string>
     <string name="ReplaceText">Substituir Texto</string>
     <string name="TabletModeDefault">Depende do aparelho</string>
-    <string name="TabletMode">Modo Tablet</string>
+    
     <string name="AcceptSecretChat">Aceitar novo chat secreto</string>
     <string name="UserRestrictionsSendInline">Enviar via Inline Bots</string>
     <string name="UserRestrictionsSendGames">Enviar Jogos</string>
@@ -196,7 +196,7 @@
     <string name="UpdateAvailable">Nova atualização disponível</string>
     <string name="NoUpdate">Nenhuma atualização encontrada</string>
     <string name="SwitchVersion">Mudar Versão</string>
-    <string name="CheckUpdate">Verificar Atualizações</string>
+    
     <string name="CustomApiInput">Entrada manual</string>
     <string name="CustomApiTGX">Telegram Android X</string>
     <string name="CustomApiOfficial">Telegram Android</string>
@@ -244,7 +244,7 @@
     <string name="SubscriptionUrls">URLs</string>
     <string name="VmessAlterId">Alterar ID</string>
     <string name="VmessUserId">ID do utilizador</string>
-    <string name="DisableInstantCamera">Desativar câmara instantânea</string>
+    
     <string name="showSeconds">Mostrar carimbo de data/hora em segundos</string>
     <string name="ProxyTypeVmess">Proxy VMess</string>
     <string name="Win32ExecutableFiles">Ficheiros executáveis do Windows</string>
@@ -279,4 +279,6 @@
     <string name="InteractionSettings">Interação</string>
     <string name="nekoxPremiumGiftRemoved">Presentear assinatura premium não está disponível no NekoX.</string>
     <string name="Name">Nome</string>
+    <string name="CheckUpdate">Verificar Atualizações</string>
+    <string name="DisableInstantCamera">Desativar câmara instantânea</string>
 </resources>

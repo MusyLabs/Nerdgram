@@ -1049,8 +1049,8 @@ public class NotificationCenter {
 
     public static void sanitize() {
         sanitizeInternal(globalInstance);
-        for (NotificationCenter notificationCenter : Instance) {
-            sanitizeInternal(notificationCenter);
+        for (int i = 0; i < Instance.size(); i++) {
+            sanitizeInternal(Instance.valueAt(i));
         }
     }
 

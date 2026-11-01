@@ -174,7 +174,7 @@
     <string name="ShowRPCError">Всплывающие уведомления обо всех ошибках RPC</string>
     <string name="ShowRPCErrorException">Исключения: %s</string>
     <string name="SoonRemovedOption">Это экспериментальный параметр скоро будет удалён и включён по умолчанию. Если у вас есть проблемы с этим параметром, пожалуйста **сообщите нам**.</string>
-    <string name="TabletMode">Режим планшета</string>
+    
     <string name="TabletModeAuto">Автоматически</string>
     <string name="DeleteAllFromSelfDone">Все ваши сообщения удалены</string>
     <string name="UnknownNekoSettingsOption">Такого параметра Neko нет.</string>
@@ -377,4 +377,5 @@
     <string name="useOSMDroidMap">Используйте карту OSMDroid</string>
     <string name="mapDriftingFixForGoogleMaps">Исправить дрейф Карт Google в Китае</string>
     <string name="enhancedFileLoader">Увеличить скорость загрузки</string>
+    <string name="TabletMode">Режим планшета</string>
 </resources>

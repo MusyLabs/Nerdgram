@@ -148,7 +148,7 @@
     <string name="ShowRPCError">Mostra tutti gli errori RPC con notifica toast</string>
     <string name="ShowRPCErrorException">Eccezioni: %s</string>
     <string name="SoonRemovedOption">Questa opzione sperimentale sarà presto rimossa e abilitata di default, se hai problemi con questa opzione, per favore **segnalacelo**.</string>
-    <string name="TabletMode">Modalità tablet</string>
+    
     <string name="TabletModeAuto">Auto</string>
     <string name="DeleteAllFromSelfDone">Tutti i tuoi messaggi sono stati cancellati</string>
     <string name="UnknownNekoSettingsOption">Non esiste questa opzione nelle impostazioni Neko.</string>
@@ -303,4 +303,5 @@
     <string name="mapDriftingFixForGoogleMaps">Risolvi Google Maps alla deriva in Cina</string>
     <string name="enhancedFileLoader">Migliora la velocità di download</string>
     <string name="useOSMDroidMap">Usa la mappa OSMDroid</string>
+    <string name="DisableInstantCamera">Disabilita fotocamera istantanea</string>
 </resources>

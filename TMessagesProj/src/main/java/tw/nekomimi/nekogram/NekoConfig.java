@@ -3,6 +3,9 @@ package tw.nekomimi.nekogram;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.SharedPreferences;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.BuildVars;
@@ -10,6 +13,7 @@ import org.telegram.messenger.BuildVars;
 import java.io.ByteArrayInputStream;
 import java.io.ObjectInputStream;
 import java.util.ArrayList;
+import java.util.Collections;
 import android.util.Base64;
 
 import java.util.HashMap;
@@ -17,9 +21,12 @@ import java.util.HashSet;
 import java.util.Set;
 
 import tw.nekomimi.nekogram.config.ConfigItem;
+import tw.nekomimi.nekogram.helpers.AnalyticsHelper;
 import tw.nekomimi.nekogram.helpers.CloudSettingsHelper;
+import tw.nekomimi.nekogram.helpers.LensHelper;
 import ir.pouyatx.nerdgram.NkmrConfig;
 import ir.pouyatx.nerdgram.NaConfig;
+import tw.nekomimi.nekogram.translator.TranslatorApps;
 
 import static tw.nekomimi.nekogram.config.ConfigItem.*;
 
@@ -320,7 +327,6 @@ public class NekoConfig {
 
         CloudSettingsHelper.getInstance().doAutoSync();
     };
-    private static boolean configLoaded;
 
     static {
         loadConfig(false);
@@ -1070,6 +1076,11 @@ public class NekoConfig {
     public static void setForceHttpStreaming(boolean value) {
         forceHttpStreaming = value;
         preferences.edit().putBoolean("forceHttpStreaming", value).apply();
+    }
+
+    public static void setExternalTranslationProvider(String value) {
+        externalTranslationProvider = value;
+        preferences.edit().putString("externalTranslationProvider", value).apply();
     }
 
     public static void toggleFormatTimeWithSeconds() {

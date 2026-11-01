@@ -148,4 +148,7 @@
     <string name="enhancedFileLoader">Zwiększ prędkość pobierania</string>
     <string name="mapDriftingFixForGoogleMaps">Napraw działanie Map Google w Chinach</string>
     <string name="useOSMDroidMap">Użyj mapy OSMDroid</string>
+    <string name="CheckUpdate">Sprawdź aktualizację</string>
+    <string name="DisableInstantCamera">Wyłącz natychmiastową kamerę</string>
+    <string name="TabletMode">Tryb tabletu</string>
 </resources>

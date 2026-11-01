@@ -391,6 +391,7 @@ import tw.nekomimi.nekogram.SpyStore;
 import tw.nekomimi.nekogram.NekoXConfig;
 import tw.nekomimi.nekogram.helpers.AyuFilter;
 import tw.nekomimi.nekogram.helpers.remote.EmojiHelper;
+import tw.nekomimi.nekogram.streaming.MediaStreamingProvider;
 import tw.nekomimi.nekogram.helpers.remote.PagePreviewRulesHelper;
 import tw.nekomimi.nekogram.parts.MessageTransKt;
 import tw.nekomimi.nekogram.settings.NekoSettingsActivity;
@@ -1330,6 +1331,7 @@ public class ChatActivity extends BaseFragment implements
     public final static int OPTION_REPLY = 8;
     public final static int OPTION_ADD_TO_STICKERS_OR_MASKS = 9;
     public final static int OPTION_SAVE_TO_DOWNLOADS_OR_MUSIC = 10;
+    public final static int OPTION_OPEN_IN = 83;
     public final static int OPTION_ADD_TO_GIFS = 11;
     public final static int OPTION_EDIT = 12;
     public final static int OPTION_PIN = 13;
@@ -35895,6 +35897,12 @@ public class ChatActivity extends BaseFragment implements
                     .setOnPreDismissListener(di -> dimBehindView(false))
                     .setDimBehind(false);
                 preserveDim = true;
+                break;
+            }
+            case OPTION_OPEN_IN: {
+                if (!AndroidUtilities.openForView(selectedObject, getParentActivity(), themeDelegate, true)) {
+                    MediaStreamingProvider.openForStreaming(getParentActivity(), currentAccount, selectedObject.getDocument(), selectedObject);
+                }
                 break;
             }
             case OPTION_COPY_PHOTO:{

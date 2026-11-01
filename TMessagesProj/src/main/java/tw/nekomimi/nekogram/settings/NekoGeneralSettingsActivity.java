@@ -614,18 +614,7 @@ private final AbstractConfigCell defaultHlsVideoQualityRow = cellGroup.appendCel
                     break;
                 }
             }
-        } else if (id == externalStreamingProtocolRow) {
-            ArrayList<String> arrayList = new ArrayList<>();
-            arrayList.add(LocaleController.getString(R.string.ExternalStreamingProtocolContentProvider));
-            arrayList.add(LocaleController.getString(R.string.ExternalStreamingProtocolHttp));
-            showPopup(arrayList, NekoConfig.forceHttpStreaming ? 1 : 0, item, view, i -> {
-                NekoConfig.setForceHttpStreaming(i == 1);
-                listView.adapter.notifyItemChanged(position, PARTIAL);
-            });
-
         }));
-
-
     }
 
     @Override

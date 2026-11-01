@@ -18,7 +18,7 @@
     <string name="CustomApiOfficial">Telegram Android</string>
     <string name="CustomApiTGX">Telegram Android X</string>
     <string name="CustomApiInput">Ручний ввід</string>
-    <string name="CheckUpdate">Перевірити наявність оновлень</string>
+    
     <string name="SwitchVersion">Переключити версію</string>
     <string name="NoUpdate">Оновлення не знайдені</string>
     <string name="UpdateAvailable">Доступні нові оновлення</string>
@@ -207,7 +207,7 @@
     <string name="UserRestrictionsSendGames">Надсилати ігри</string>
     <string name="UserRestrictionsSendInline">Надсилати через інлайн-ботів</string>
     <string name="AcceptSecretChat">Прийняти новий секретний чат</string>
-    <string name="TabletMode">Режим планшета</string>
+    
     <string name="TabletModeDefault">Залежить від пристрою</string>
     <string name="ReplaceText">Замінити текст</string>
     <string name="TextOrigin">Оригінал</string>
@@ -241,7 +241,7 @@
     <string name="AutoDownload">Автозавантаження</string>
     <string name="showSeconds">Секунди в часових мітках</string>
     <string name="customPublicProxyIP">Вказати IP загальнодоступного проксі</string>
-    <string name="DisableInstantCamera">Вимкнути миттєву камеру</string>
+    
     <string name="unreadBadgeOnBackButton">Кількість непрочитаних на кнопці Назад</string>
     <string name="useCustomEmoji">Власні емодзі</string>
     <string name="DeleteDownloadedFileSucceed">Видалено</string>
@@ -282,4 +282,5 @@
     <string name="ConfirmSettings">Підтвердження</string>
     <string name="InteractionSettings">Взаємодія</string>
     <string name="nekoxPremiumGiftRemoved">Premium в подарунок видаляється в NekoX.</string>
+    <string name="TabletMode">Режим планшета</string>
 </resources>

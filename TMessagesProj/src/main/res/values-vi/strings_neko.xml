@@ -104,7 +104,7 @@
     <string name="MapDriftingFix">Sửa lỗi bản đồ bị lệch của Trung Quốc đại lục</string>
     <string name="VoiceEnhancements">Cải tiến giọng nói</string>
     <string name="VoiceEnhancementsAbout">Khử tiếng ồn và bình thường hóa giọng nói</string>
-    <string name="DisableInstantCamera">Vô hiệu máy ảnh tức thì</string>
+    
     <string name="OpenAllLinksInInstantView">Cố gắng mở tất cả các liên kết trong xem tức thì</string>
     <string name="DonateThankYou">Cảm ơn! ♥️</string>
     <string name="DonateEvilGoogle">Google sẽ nhận 30% khoản đóng góp của bạn.</string>
@@ -114,7 +114,7 @@
     <string name="JumpToBeginning">Di chuyển đến đầu trang</string>
     <string name="ProviderDeepLTranslate">DeepL Dịch</string>
     <string name="Halloween">Halloween</string>
-    <string name="CheckUpdate"> Kiểm tra cập nhật</string>
+    
     <string name="LastUpdateFormatted">Đã kiểm tra thành công lần cuối %1$s.</string>
     <string name="LastUpdateDateFormatted">Kiểm tra thành công lần cuối vào %1$s.</string>
     <string name="LastUpdateRecently">Vừa kiểm tra thành công lần cuối.</string>
@@ -201,7 +201,7 @@
     <string name="ShowRPCError">Toast tất cả các lỗi RPC</string>
     <string name="ShowRPCErrorException">Ngoại lệ: %s</string>
     <string name="SoonRemovedOption">Tùy chọn thử nghiệm này sẽ sớm được loại bỏ và được bật theo mặc định, nếu bạn gặp sự cố với tùy chọn này, vui lòng **báo cáo cho chúng tôi**.</string>
-    <string name="TabletMode">Chế độ máy tính bảng</string>
+    
     <string name="TabletModeAuto">Tự động</string>
     <string name="DeleteAllFromSelfDone">Đã xoá toàn bộ tin nhắn</string>
     <string name="UnknownNekoSettingsOption">Không có tùy chọn Cài đặt Neko như vậy.</string>
@@ -397,4 +397,5 @@
     <string name="ChatBlurAlphaValue">Mức độ làm mờ cuộc trò chuyện</string>
     <string name="forceBlurInChat">Buộc làm mờ cuộc trò chuyện</string>
     <string name="disablePremiumStickerAnimation">Tắt hoạt ảnh nhãn dán cao cấp</string>
+    <string name="TabletMode">Chế độ máy tính bảng</string>
 </resources>

@@ -94,7 +94,7 @@
     <string name="MapDriftingFix">Kartdrivende løsning for Kina</string>
     <string name="VoiceEnhancements">Stemmeforbedringer</string>
     <string name="VoiceEnhancementsAbout">Støydemping og Stemmenormalisering</string>
-    <string name="DisableInstantCamera">Deaktiver øyeblikkelig kamera</string>
+    
     <string name="OpenAllLinksInInstantView">Prøv å åpne alle koblinger i InstantView</string>
     <string name="DonateThankYou">Tusen takk!</string>
     <string name="DonateEvilGoogle">Google tar 30 prosent av donasjonen din.</string>
@@ -104,7 +104,7 @@
     <string name="JumpToBeginning">Gå til begynnelsen</string>
     <string name="ProviderDeepLTranslate">DeepL oversett</string>
     <string name="Halloween">Halloween</string>
-    <string name="CheckUpdate">Se etter oppdatering</string>
+    
     <string name="LastUpdateFormatted">Sist sjekket %1$s.</string>
     <string name="LastUpdateDateFormatted">Sist sjekket %1$s.</string>
     <string name="LastUpdateRecently">Sist kontrollert akkurat nå.</string>

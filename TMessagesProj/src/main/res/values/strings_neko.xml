@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="Nekogram" translatable="false">Nekogram</string>
+    
     <string name="NekogramBeta" translatable="false">Nekogram Beta</string>
     <string name="NekoSettings">N-Config</string>
     <string name="PreferIPv6">Prefer connecting through IPv6</string>
@@ -225,12 +225,12 @@
     <string name="CreateCode">Create Code</string>
     <string name="CreateCodeLanguage">Language</string>
     <string name="IgnoreContentRestriction">Ignore content restriction</string>
-    <string name="PreviewSendPhoto">Send Photo</string>
-    <string name="PreviewSendVideo">Send Video</string>
-    <string name="PreviewSendFile">Send File</string>
+    
+    
+    
     <string name="FixLinkPreview">Fix link preview</string>
     <string name="FixLinkPreviewDesc">Send links of other social media with link preview fixed automatically.</string>
-    <string name="ShowTimeHint">Show time hint</string>
+    
     <string name="ShowTimeHintDesc">Show detailed sent date by tapping on time.</string>
     <string name="Cryptocurrency">Cryptocurrency</string>
     <string name="TranscribeProviderShort">Provider</string>
@@ -301,4 +301,14 @@
     <string name="RestrictedResendDownloading">Downloading media\u2026</string>
     <string name="ApproximateAccountCreationDate">Approximate account creation date</string>
     <string name="GhostModeDesc">Read messages and view stories without notifying others</string>
+    <string name="AppIconNeon">Neon</string>
+    <string name="CopyPhoto">Copy Photo</string>
+    <string name="DeepLFormalityDefault">Default</string>
+    <string name="DisableInstantCamera">Disable instant camera</string>
+    <string name="PreviewSendFile">Send File</string>
+    <string name="PreviewSendPhoto">Send Photo</string>
+    <string name="PreviewSendVideo">Send Video</string>
+    <string name="ShowRPCError">Toast all RPC errors</string>
+    <string name="TabletMode">Tablet mode</string>
+    <string name="NoTranslatorAppInstalled">You don\'t have applications that can handle translate intent, please install one to continue</string>
 </resources>

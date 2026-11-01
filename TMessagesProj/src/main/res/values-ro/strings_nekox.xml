@@ -13,7 +13,7 @@
     <string name="CustomApiOfficial">Telegram Android</string>
     <string name="CustomApiTGX">Telegram Android X</string>
     <string name="CustomApiInput">Introducere manuală</string>
-    <string name="CheckUpdate">Verifică actualizarea</string>
+    
     <string name="SwitchVersion">Schimbați versiunea</string>
     <string name="NoUpdate">Nu a fost găsită nicio actualizare</string>
     <string name="UpdateAvailable">Nouă actualizare disponibilă</string>
@@ -156,6 +156,7 @@
     <string name="UserRestrictionsSendGames">Trimiteți jocuri</string>
     <string name="UserRestrictionsSendInline">Trimiteți prin boturi Inline</string>
     <string name="AcceptSecretChat">Acceptați noul chat secret</string>
-    <string name="TabletMode">Modul tabletă</string>
+    
     <string name="TabletModeDefault">Depinde de dispozitiv</string>
+    <string name="CheckUpdate">Verifică actualizarea</string>
 </resources>

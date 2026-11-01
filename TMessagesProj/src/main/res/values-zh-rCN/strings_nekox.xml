@@ -18,7 +18,7 @@
     <string name="CustomApiOfficial">Telegram Android</string>
     <string name="CustomApiTGX">Telegram Android X</string>
     <string name="CustomApiInput">手动输入</string>
-    <string name="CheckUpdate">检查更新</string>
+    
     <string name="SwitchVersion">切换版本</string>
     <string name="NoUpdate">没有发现更新</string>
     <string name="UpdateAvailable">有可用的更新</string>
@@ -207,7 +207,7 @@
     <string name="UserRestrictionsSendGames">发送游戏</string>
     <string name="UserRestrictionsSendInline">通过内联机器人发送</string>
     <string name="AcceptSecretChat">接受新的加密对话</string>
-    <string name="TabletMode">平板模式</string>
+    
     <string name="TabletModeDefault">基于设备</string>
     <string name="ReplaceText">替换文本</string>
     <string name="TextOrigin">原文</string>
@@ -265,7 +265,7 @@
 \n使用头像作为背景
 \n使用大只头像作为背景</string>
     <string name="hideSponsoredMessage">隐藏赞助消息</string>
-    <string name="DisableInstantCamera">禁用相机即时预览</string>
+    
     <string name="showSeconds">以秒为单位显示时间戳</string>
     <string name="rememberAllBackMessages">记住已点击的回复</string>
     <string name="ShareMessages">分享</string>
@@ -289,4 +289,5 @@
     <string name="doubleTapSendReaction">发送默认回应</string>
     <string name="doubleTapDisable">禁用</string>
     <string name="disableReactionsWhenSelecting">选择消息时隐藏回应菜单</string>
+    <string name="DisableInstantCamera">禁用相机即时预览</string>
 </resources>

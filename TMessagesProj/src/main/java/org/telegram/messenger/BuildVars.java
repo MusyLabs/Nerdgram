@@ -49,7 +49,7 @@ public class BuildVars {
             BUILD_VERSION = info.versionCode;
             BUILD_VERSION_STRING = info.versionName;
         } catch (PackageManager.NameNotFoundException e) {
-            BUILD_VERSION = BuildConfig.VERSION_CODE;
+            BUILD_VERSION = (int) BuildConfig.VERSION_CODE;
             BUILD_VERSION_STRING = BuildConfig.VERSION_NAME;
         }
 

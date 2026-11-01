@@ -113,7 +113,7 @@
     <string name="MapDriftingFix">Çin Anakarası için harita sürüklenme düzeltmesi</string>
     <string name="VoiceEnhancements">Ses geliştirmeleri</string>
     <string name="VoiceEnhancementsAbout">Gürültü Engelleme ve Ses Normalleştirme</string>
-    <string name="DisableInstantCamera">Anında kamerayı devre dışı bırakın </string>
+    
     <string name="OpenAllLinksInInstantView">Anlık Görünümde tüm bağlantıları açmayı dene</string>
     <string name="DonateThankYou">Teşekkürler!</string>
     <string name="DonateEvilGoogle">Google sizin bağışınızın yüzde 30\'unu alacaktır.</string>
@@ -123,7 +123,7 @@
     <string name="JumpToBeginning">Başlangıçta atlayın</string>
     <string name="ProviderDeepLTranslate">DeepL Çeviri*</string>
     <string name="Halloween">Cadılar bayramı</string>
-    <string name="CheckUpdate">Güncellemeleri denetleyiniz</string>
+    
     <string name="LastUpdateFormatted">Son başarılı denetleme! %1$s.</string>
     <string name="LastUpdateDateFormatted">Son başarılı denetleme %1$s.</string>
     <string name="LastUpdateRecently">Az önce başarıyla denetlendi.</string>
@@ -187,8 +187,8 @@
     <string name="TranslatorTypeNeko">Mesajda</string>
     <string name="TranslatorTypeTG">Açılır pencere</string>
     <string name="TranslatorTypeExternal">Harici uygulama</string>
-    <string name="CopyPhoto">Fotoğrafı Kopyala</string>
-    <string name="PhotoCopied">Fotoğraf panoya kopyalandı</string>
+    
+    
     <string name="SaveToDownloadCount_zero">%1$d dosya indirilenlere kaydediliyor</string>
     <string name="SaveToDownloadCount_one">%1$d dosya indirilenlere kaydediliyor</string>
     <string name="SaveToDownloadCount_two">%1$d dosya indirilenlere kaydediliyor</string>
@@ -199,7 +199,7 @@
     <string name="AppLinkNotVerifiedTitle">Uygulama bağlantıları doğrulanmamış</string>
     <string name="AutoTranslate">Otomatik çeviri</string>
     <string name="AutoTranslateAbout">Başka bir dilde olan mesajları otomatik olarak çevirin.</string>
-    <string name="DoubleTapAction">Çift dokunma eylemi</string>
+    
     <string name="EditUndo">Geri al</string>
     <string name="EditRedo">Yinele</string>
     <string name="EditEnableMarkdown">Biçimlendirmeyi Etkinleştir</string>
@@ -207,10 +207,10 @@
     <string name="CopyCallback">Geri Arama Verilerini Kopyala</string>
     <string name="CopyInlineQuery">Satır İçi Sorguyu Kopyala</string>
     <string name="CopyID">ID\'yi Kopyala</string>
-    <string name="ShowRPCError">Tüm RPC hatalarını kaldır</string>
+    
     <string name="ShowRPCErrorException">İstisnalar: %s</string>
     <string name="SoonRemovedOption">Bu deneysel seçenek yakında kaldırılacak ve varsayılan olarak etkinleştirilecektir, bu seçenekle ilgili sorun yaşıyorsanız, lütfen **bize bildirin**.</string>
-    <string name="TabletMode">Tablet modu</string>
+    
     <string name="TabletModeAuto">Otomatik</string>
     <string name="DeleteAllFromSelfDone">Tüm mesajlarınız silindi</string>
     <string name="UnknownNekoSettingsOption">Böyle bir Neko Ayarlar seçeneği yok.</string>
@@ -387,4 +387,6 @@
     <string name="enhancedFileLoader">İndirme hızını arttır</string>
     <string name="mapDriftingFixForGoogleMaps">Google Haritalar kaydırmasını Çin için düzelt</string>
     <string name="useOSMDroidMap">OSMDroid harita kullan</string>
+    <string name="CopyPhoto">Fotoğrafı Kopyala</string>
+    <string name="TabletMode">Tablet modu</string>
 </resources>

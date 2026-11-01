@@ -376,14 +376,18 @@ public class NekoEmojiSettingsActivity extends BaseNekoSettingsActivity implemen
             progressDialog.showDelayed(300);
         }
         Utilities.globalQueue.postRunnable(() -> {
+            int count = 0;
             for (var file : files) {
 
                 try {
-                    EmojiHelper.getInstance().installEmoji(file);
+                    if (EmojiHelper.getInstance().installEmoji(file) != null) {
+                        count++;
+                    }
                 } catch (Exception e) {
                     FileLog.e("Emoji Font install failed", e);
                 }
             }
+            int finalCount = count;
             AndroidUtilities.runOnUIThread(() -> {
                 if (progressDialog != null) {
                     progressDialog.dismiss();

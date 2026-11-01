@@ -1,10 +1,7 @@
 package org.telegram.messenger;
 
-import org.telegram.messenger.regular.BuildConfig;
-
+// Nerdgram: onGetApplicationId override removed — upstream 13.1.1's ApplicationLoader
+// has no such method; ApplicationLoader.getApplicationId() already returns
+// BuildConfig.APPLICATION_ID (ir.pouyatx.nerdgram) directly.
 public class ApplicationLoaderImpl extends ApplicationLoader {
-    @Override
-    protected String onGetApplicationId() {
-        return BuildConfig.APPLICATION_ID;
-    }
 }

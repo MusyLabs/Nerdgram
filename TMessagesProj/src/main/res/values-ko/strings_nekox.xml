@@ -18,7 +18,7 @@
     <string name="CustomApiOfficial">텔레그램 안드로이드</string>
     <string name="CustomApiTGX">텔레그램 안드로이드 X</string>
     <string name="CustomApiInput">수동 입력</string>
-    <string name="CheckUpdate">업데이트 확인</string>
+    
     <string name="SwitchVersion">스위치 버전</string>
     <string name="NoUpdate">업데이트 없음</string>
     <string name="UpdateAvailable">사용 가능한 업데이트 있음</string>
@@ -207,7 +207,7 @@
     <string name="UserRestrictionsSendGames">게임 보내기</string>
     <string name="UserRestrictionsSendInline">인라인 봇을 통해 보내기</string>
     <string name="AcceptSecretChat">새로운 비밀 채팅 수락</string>
-    <string name="TabletMode">태블릿 모드</string>
+    
     <string name="TabletModeDefault">기기에 따라 다름</string>
     <string name="ReplaceText">텍스트 교체</string>
     <string name="TextOrigin">유래</string>

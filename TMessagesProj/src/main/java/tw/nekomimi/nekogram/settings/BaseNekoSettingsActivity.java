@@ -337,7 +337,7 @@ public abstract class BaseNekoSettingsActivity extends BaseFragment {
 
         @Override
         public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
-            var partial = PARTIAL.equals(holder.getPayload());
+            var partial = false;
             var top = position > 0;
             var bottom = position < getItemCount() - 1;
             var type = holder.getItemViewType();
@@ -417,11 +417,6 @@ public abstract class BaseNekoSettingsActivity extends BaseFragment {
 
             return new RecyclerListView.Holder(view);
         }
-    }
-
-    @Override
-    public Theme.ResourcesProvider getResourceProvider() {
-        return resourcesProvider;
     }
 
     @Override

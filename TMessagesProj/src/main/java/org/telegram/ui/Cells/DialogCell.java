@@ -2671,11 +2671,16 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
             }
             if (drawMention && drawCount2) {
                 badgesWidth += mentionWidth + dp(BADGE_GAP);
+            }
             if (drawReactionMention) {
                 badgesWidth += dp(25);
+            }
             if (drawPollVotesMention) {
+                badgesWidth += dp(25);
+            }
             if (openBot) {
                 badgesWidth += (int) openButtonRect.width() + dp(4);
+            }
             gramTransferLeft = LocaleController.isRTL ? dp(BADGE_MARGIN) + badgesWidth
                 : getMeasuredWidth() - dp(BADGE_MARGIN + 28) - badgesWidth;
             messageWidth -= dp(32);
@@ -2684,6 +2689,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                 typingLeft += dp(32);
                 buttonLeft += dp(32);
                 messageNameLeft += dp(32);
+            }
         }
 
         if (handleCurrentPreviewData() != null && !useForceThreeLines) {
@@ -2693,6 +2699,8 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
             if (!SharedConfig.useThreeLinesLayout || hasTags()) {
                 messageLeft += showUserIconsW;
                 messageWidth -= showUserIconsW;
+            }
+        }
 
         if (checkMessage) {
             if (messageString == null) {
@@ -4769,6 +4777,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                     ? Theme.key_chats_unreadCounterMuted : Theme.key_chats_unreadCounter, resourcesProvider);
                 if (gramTransferColor != color) {
                     gramTransferDrawable.getDrawable(0).setColorFilter(new PorterDuffColorFilter(gramTransferColor = color, PorterDuff.Mode.SRC_IN));
+                }
                 final int top = countTop + (dp(BADGE_SIZE) - dp(28)) / 2;
                 gramTransferDrawable.setBounds(gramTransferLeft, top, gramTransferLeft + dp(28), top + dp(28));
                 gramTransferDrawable.setAlpha((int) ((1.0f - reorderIconProgress) * 255));
@@ -4794,6 +4803,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                     }
 
                     cLeft = messageLeft - showUserIconsW;
+                }
                 cTop += dp(1.7f);
 
                 params.originalAvatarRect = new RectF(cLeft, cTop, cLeft + dp(18), cTop + dp(18));
@@ -4808,11 +4818,16 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                         top = -dp(14) * updateHelper.typingProgres;
                     } else {
                         top = dp(14) * updateHelper.typingProgres;
+                    }
                     canvas.translate(0, top);
+                }
 
                 StoriesUtilities.drawAvatarWithStory(currentDialogId, canvas, avatarGroupSenderImage, params);
 
+                if (animateAvatar) {
                     canvas.restore();
+                }
+            }
 
             if (thumbsCount > 0 && updateHelper.typingProgres != 1f) {
                 float alpha = 1f;

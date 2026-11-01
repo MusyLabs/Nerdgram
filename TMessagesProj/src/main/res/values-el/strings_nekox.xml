@@ -20,7 +20,7 @@
     <string name="DisableLinkPreviewByDefaultNotice">Απενεργοποιήστε από προεπιλογή το αίτημα προεπισκόπησης συνδέσμου κατά την εισαγωγή, ώστε να μην μπορεί ο διακομιστής να γνωρίζει ότι ο σύνδεσμος κοινοποιείται μέσω του Telegram.</string>
     <string name="CustomApiNo">Χωρίς χρήση προσαρμοσμένου API</string>
     <string name="CustomApiTGX">Telegram Android X</string>
-    <string name="CheckUpdate">Έλεγχος ενημέρωσης</string>
+    
     <string name="UpdateAvailable">Διαθέσιμη νέα ενημέρωση</string>
     <string name="Install">Εγκατάσταση</string>
     <string name="NekoXUpdatesChannel">Κανάλι ενημερώσεων NekoX</string>
@@ -202,10 +202,10 @@
     <string name="QRLoginNotice">Αυτός ο κωδικός / σύνδεσμος QR επιτρέπει σε κάποιον να συνδεθεί στον λογαριασμό σας στο Telegram. Είναι δική σας επέμβαση;</string>
     <string name="CCNo">Χωρίς</string>
     <string name="CCTC">Παραδοσιακά Κινέζικα</string>
-    <string name="TabletMode">Λειτουργία tablet</string>
+    
     <string name="PinSticker">Καρφίτσωμα</string>
     <string name="WsPayload">Payload</string>
-    <string name="DisableInstantCamera">Απενεργ/ση άμεσης κάμερας</string>
+    
     <string name="showSeconds">Εμφάνιση χρονικής σήμανσης σε δευτ.</string>
     <string name="NekoXUpdateTranslationHint">Πατήστε για να μεταφράσετε το changelog</string>
     <string name="AutoCheckUpdatePreview">Προεπισκόπηση (Ασταθής)</string>
@@ -280,4 +280,6 @@
     <string name="AutoCheckUpdateStable">Σταθερή</string>
     <string name="AutoCheckUpdateRc">Υποψήφια έκδοση</string>
     <string name="nekoXPaymentRemovedToast">Η λειτουργία πληρωμής έχει αφαιρεθεί.</string>
+    <string name="CheckUpdate">Έλεγχος ενημέρωσης</string>
+    <string name="DisableInstantCamera">Απενεργ/ση άμεσης κάμερας</string>
 </resources>

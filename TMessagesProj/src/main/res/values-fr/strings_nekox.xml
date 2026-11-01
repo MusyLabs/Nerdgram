@@ -12,7 +12,7 @@
     <string name="CustomApiOfficial">Telegram Android</string>
     <string name="CustomApiTGX">Telegram Android X</string>
     <string name="CustomApiInput">Saisie manuelle</string>
-    <string name="CheckUpdate">Vérifier la mise à jour</string>
+    
     <string name="SwitchVersion">Changer de version</string>
     <string name="NoUpdate">Aucune mise à jour trouvée</string>
     <string name="UpdateAvailable">Nouvelle mise à jour disponible</string>
@@ -188,7 +188,7 @@
     <string name="CCJP">Nouveaux Kanjis japonais (Shinjitai)</string>
     <string name="UserRestrictionsSendGames">Envoyer des jeux</string>
     <string name="AcceptSecretChat">Accepter un nouveau chat secret</string>
-    <string name="TabletMode">Mode Tablette</string>
+    
     <string name="TabletModeDefault">Dépend de l\'appareil</string>
     <string name="ReplaceText">Remplacer le texte</string>
     <string name="TextOrigin">Origine</string>
@@ -259,7 +259,7 @@
 \nAvatar comme arrière-plan
 \nGrand avatar comme arrière-plan</string>
     <string name="ImportSettingsAlert">Êtes-vous sûr de vouloir écraser les paramètres \? Importer des paramètres d\'une source inconnue peut entraîner le changement du code PIN et par conséquent le verrouillage de l\'application.</string>
-    <string name="DisableInstantCamera">Désactiver la caméra instantanée</string>
+    
     <string name="VersionUpdateNotNow">Pas maintenant</string>
     <string name="showSeconds">Afficher l\'horodatage en secondes</string>
     <string name="useCustomEmojiInvalid">Archive zip d\'émoticônes invalide.</string>
@@ -274,4 +274,6 @@
     <string name="AutoCheckUpdatePreview">Aperçu (instable)</string>
     <string name="AppUpdateNekoX">Mettre à jour Nerdgram</string>
     <string name="setChannelAliasName">Définir un alias</string>
+    <string name="CheckUpdate">Vérifier la mise à jour</string>
+    <string name="TabletMode">Mode Tablette</string>
 </resources>

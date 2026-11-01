@@ -137,7 +137,7 @@
     <string name="AppLinkNotVerifiedTitle">Links do aplicativo não verificados</string>
     <string name="AutoTranslate">Tradução automática</string>
     <string name="AutoTranslateAbout">Traduzir automaticamente as mensagens que estão em outro idioma.</string>
-    <string name="DoubleTapAction">Ação de toque duplo</string>
+    
     <string name="EditUndo">Desfazer</string>
     <string name="EditRedo">Refazer</string>
     <string name="EditEnableMarkdown">Habilitar Markdown</string>
@@ -145,10 +145,10 @@
     <string name="CopyCallback">Copiar dados de Callback</string>
     <string name="CopyInlineQuery">Copiar query inline</string>
     <string name="CopyID">Copiar ID</string>
-    <string name="ShowRPCError">Mostrar todos os erros RPC (Toast)</string>
+    
     <string name="ShowRPCErrorException">Exceções: %s</string>
     <string name="SoonRemovedOption">Esta opção experimental vai ser removida e ativa por padrão em breve, se você está tendo problemas com a mesma, por favor **reporte para nós**.</string>
-    <string name="TabletMode">Modo Tablet</string>
+    
     <string name="TabletModeAuto">Automático</string>
     <string name="DeleteAllFromSelfDone">Todas as suas mensagens serão apagadas</string>
     <string name="UnknownNekoSettingsOption">Essa opção não existe nas configurações Neko.</string>
@@ -181,7 +181,7 @@
     <string name="Markdown">Markdown</string>
     <string name="MarkdownEnableByDefault">Habilitar por padrão</string>
     <string name="MarkdownParser">Interpretador</string>
-    <string name="MarkdownParseLinks">Parse links</string>
+    
     <string name="MarkdownAbout">Edite texto em mensagens usando o markdown: ^1**negrito**^1, ^2__itálico__^2, ^3~~tachado~~^3, ^4`monoespaçada`^4, ^5||spoiler||^5, ^6texto^7url^8.</string>
     <string name="MarkdownAbout2">Edite texto em mensagens usando markdown: ^1**negrito**^1, ^2__itálico__^2, ^3~~tachado~~^3, ^4`monoespaçado`^4, ^5||spoiler||^5.</string>
     <string name="AppIconOldSchool">Old School</string>
@@ -190,7 +190,7 @@
     <string name="AppIconMusheen">Musheen</string>
     <string name="AppIconSpace">Espaço</string>
     <string name="AppIconCloud">Nuvem</string>
-    <string name="AppIconNeon">Neon</string>
+    
     <string name="AppIconMaterial">Material</string>
     <string name="RecentChats">Conversas recentes</string>
     <string name="ClearRecentChats">Limpar conversas recentes</string>
@@ -237,7 +237,7 @@
     <string name="OpenOfficialApp">Abra o aplicativo oficial</string>
     <string name="NavigationAnimation">Animação de navegação</string>
     <string name="NavigationAnimationBezier">Clássico</string>
-    <string name="NavigationAnimationSpring">Natural</string>
+    
     <string name="CloudConfig">Configurações da Nuvem</string>
     <string name="CloudConfigDesc">Salve as suas configurações Neko na nuvem do Telegram.</string>
     <string name="CloudConfigSyncDate">Sincronizado por último em: %s, nuvem: %s</string>
@@ -256,12 +256,12 @@
     <string name="CreateCode">Criar Código</string>
     <string name="CreateCodeLanguage">Idioma</string>
     <string name="IgnoreContentRestriction">Ignorar restrição de conteú</string>
-    <string name="PreviewSendPhoto">Enviar Foto</string>
-    <string name="PreviewSendVideo">Enviar Vídeo</string>
-    <string name="PreviewSendFile">Enviar Arquivo</string>
+    
+    
+    
     <string name="FixLinkPreview">Corrigir pré-visualização de link</string>
     <string name="FixLinkPreviewDesc">Envia links de outras mídias sociais com a pré-visualização de links corrigida automaticamente.</string>
-    <string name="ShowTimeHint">Mostrar tempo detalhado</string>
+    
     <string name="ShowTimeHintDesc">Mostrar detalhes da data de envio ao tocar no horário.</string>
     <string name="Cryptocurrency">Criptomoeda</string>
     <string name="TranscribeProviderShort">Provedor</string>
@@ -327,4 +327,9 @@
     <string name="enhancedFileLoader">Melhorar a velocidade de download</string>
     <string name="useOSMDroidMap">Usar Mapa OSMDroid</string>
     <string name="mapDriftingFixForGoogleMaps">Corrigir Google Maps derrapando na China</string>
+    <string name="CopyPhoto">Copiar foto</string>
+    <string name="DeepLFormalityDefault">Padrão</string>
+    <string name="PreviewSendFile">Enviar Arquivo</string>
+    <string name="PreviewSendPhoto">Enviar Foto</string>
+    <string name="TabletMode">Modo Tablet</string>
 </resources>

@@ -18,7 +18,7 @@
     <string name="CustomApiOfficial">Telegram Android</string>
     <string name="CustomApiTGX">Telegram Android X</string>
     <string name="CustomApiInput">Nhập thủ công</string>
-    <string name="CheckUpdate">Kiểm tra cập nhật</string>
+    
     <string name="SwitchVersion">Chuyển đổi phiên bản</string>
     <string name="NoUpdate">Không tìm thấy bản cập nhật</string>
     <string name="UpdateAvailable">Có bản cập nhật mới</string>
@@ -207,7 +207,7 @@
     <string name="UserRestrictionsSendGames">Gửi trò chơi</string>
     <string name="UserRestrictionsSendInline">Gửi qua Bot</string>
     <string name="AcceptSecretChat">Chấp nhận cuộc trò chuyện bí mật mới</string>
-    <string name="TabletMode">Chế độ máy tính bảng</string>
+    
     <string name="TabletModeDefault">Phụ thuộc vào thiết bị</string>
     <string name="ReplaceText">Thay thế văn bản</string>
     <string name="TextOrigin">Gốc</string>
@@ -267,7 +267,7 @@
 \nĐặt ảnh đại diện lớn làm nền</string>
     <string name="rememberAllBackMessages">Ghi nhớ tất cả câu trả lời đã chọn</string>
     <string name="showSeconds">Hiện dấu thời gian bằng giây</string>
-    <string name="DisableInstantCamera">Tắt kích hoạt máy ảnh nhanh</string>
+    
     <string name="ShareMessages">Chia sẻ</string>
     <string name="AutoCheckUpdatePreview">Xem trước (Không ổn định)</string>
     <string name="NekoXUpdateTranslationHint">Nhấn để dịch nhật ký thay đổi</string>
@@ -281,4 +281,6 @@
     <string name="ConfirmSettings">Xác nhận</string>
     <string name="labelChannelUser">Người dùng nhãn kênh</string>
     <string name="InteractionSettings">Tương tác</string>
+    <string name="CheckUpdate">Kiểm tra cập nhật</string>
+    <string name="DisableInstantCamera">Tắt kích hoạt máy ảnh nhanh</string>
 </resources>

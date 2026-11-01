@@ -78,7 +78,6 @@ import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
 import org.telegram.messenger.SharedConfig;
-import org.telegram.messenger.support.fingerprint.FingerprintManagerCompat;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.blur3.BlurredBackgroundDrawableViewFactory;
 import org.telegram.ui.Components.blur3.drawable.color.BlurredBackgroundProviderBuilder;
@@ -1445,8 +1444,7 @@ public class PasscodeView extends FrameLayout implements NotificationCenter.Noti
         Activity parentActivity = AndroidUtilities.findActivity(getContext());
         if (Build.VERSION.SDK_INT >= 23 && parentActivity != null && SharedConfig.useFingerprintLock) {
             try {
-                FingerprintManagerCompat fingerprintManager = FingerprintManagerCompat.from(ApplicationLoader.applicationContext);
-                return fingerprintManager.isHardwareDetected() && fingerprintManager.hasEnrolledFingerprints() && FingerprintController.isKeyReady() && !FingerprintController.checkDeviceFingerprintsChanged();
+                return BiometricManager.from(getContext()).canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG) == BiometricManager.BIOMETRIC_SUCCESS && FingerprintController.isKeyReady() && !FingerprintController.checkDeviceFingerprintsChanged();
             } catch (Throwable e) {
                 FileLog.e(e);
             }
@@ -1455,24 +1453,8 @@ public class PasscodeView extends FrameLayout implements NotificationCenter.Noti
     }
 
     private void checkFingerprintButton() {
-        boolean hasFingerprint = false;
-        Activity parentActivity = AndroidUtilities.findActivity(getContext());
-        if (Build.VERSION.SDK_INT >= 23 && parentActivity != null && SharedConfig.useFingerprintLock) {
-            try {
-                FingerprintManagerCompat fingerprintManager = FingerprintManagerCompat.from(ApplicationLoader.applicationContext);
-                if (fingerprintManager.isHardwareDetected() && fingerprintManager.hasEnrolledFingerprints() && FingerprintController.isKeyReady() && !FingerprintController.checkDeviceFingerprintsChanged()) {
-                    hasFingerprint = true;
-                    fingerprintView.setVisibility(VISIBLE);
-                } else {
-                    fingerprintView.setVisibility(GONE);
-                }
-            } catch (Throwable e) {
-                FileLog.e(e);
-                fingerprintView.setVisibility(GONE);
-            }
-        } else {
-            fingerprintView.setVisibility(GONE);
-        }
+        boolean hasFingerprint = hasFingerprint();
+        fingerprintView.setVisibility(hasFingerprint ? VISIBLE : GONE);
         if (SharedConfig.passcodeType == SharedConfig.PASSCODE_TYPE_PASSWORD) {
             fingerprintImage.setVisibility(fingerprintView.getVisibility());
         }
@@ -1599,7 +1581,7 @@ public class PasscodeView extends FrameLayout implements NotificationCenter.Noti
                             } catch (Exception ignore) {}
                         }, 350);
                     }
-                    AnimatorSet animatorSet = new AnimatorSet();
+                    AnimatorSet animatorSet = showAnimator = new AnimatorSet();
                     ArrayList<Animator> animators = new ArrayList<>();
                     int w = isAppLock() ? AndroidUtilities.displaySize.x : getMeasuredWidth();
                     int h = isAppLock() ? AndroidUtilities.displaySize.y + (Build.VERSION.SDK_INT >= 21 ? AndroidUtilities.statusBarHeight : 0) : getMeasuredHeight();

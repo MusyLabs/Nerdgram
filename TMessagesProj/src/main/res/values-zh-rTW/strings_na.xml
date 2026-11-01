@@ -16,7 +16,7 @@
     <string name="TextRedo">重做</string>
     <string name="NoiseSuppressAndVoiceEnhance">噪音抑制和語音增強</string>
     <string name="RepeatAsCopy">無引用復讀</string>
-    <string name="DoubleTapAction">雙擊操作</string>
+    
     <string name="DoubleTapActionIncoming">收到的訊息</string>
     <string name="DoubleTapActionOutgoing">傳送的訊息</string>
     <string name="SendReactions">表情回應</string>
@@ -28,13 +28,13 @@
     <string name="CreateMonoLanguage">等寬語言</string>
     <string name="CodeSyntaxHighlightDetails">感謝 Prismjs and Nekogram</string>
     <string name="UseSystemUnlock">鎖定碼解鎖使用系統介面</string>
-    <string name="CopyPhoto">複製圖片</string>
-    <string name="PhotoCopied">圖片已複製到剪貼簿</string>
+    
+    
     <string name="ToTheBeginning">回到頂部</string>
     <string name="DateOfForwardedMsg">顯示轉發訊息日期</string>
     <string name="ShowForwardCount">顯示轉發次數</string>
     <string name="ShowMessageID">顯示訊息 ID</string>
-    <string name="ShowRPCError">顯示 RPC 錯誤</string>
+    
     <string name="ShowServicesTime">顯示服務訊息時間</string>
     <string name="ShowPremiumStickersAnimation">顯示 Premium 貼圖動畫</string>
     <string name="ShowPremiumStarInChat">在訊息上顯示 Premium 使用者標識</string>
@@ -44,7 +44,7 @@
     <string name="AppIconGoogle">Google</string>
     <string name="AppIconColorful">繽紛</string>
     <string name="AppIconDarkGreen">深翠</string>
-    <string name="AppIconNeon">霓虹</string>
+    
     <string name="AppIconNiello">黑金</string>
     <string name="AppIconBlue">藍色</string>
     <string name="AppIconDarkBlue">幾何藍色</string>
@@ -147,9 +147,9 @@
     <string name="DisablePreviewVideoSoundShortcut">禁用預覽視頻音量快捷鍵</string>
     <string name="DisablePreviewVideoSoundShortcutNotice">禁用音量鍵快捷開啟預覽視頻的聲音</string>
     <string name="DisableAutoWebLogin">禁用官方網頁自動登錄</string>
-    <string name="PreviewSendPhoto">傳送照片</string>
-    <string name="PreviewSendVideo">傳送視頻</string>
-    <string name="PreviewSendFile">傳送文件</string>
+    
+    
+    
     <string name="UnblockDeleted">解禁已刪除賬號</string>
     <string name="UnblockDeletedWarn">您確定要解除屏蔽**所有已刪除賬號**嗎？</string>
     <string name="RegexFilters">消息過濾</string>
@@ -161,7 +161,7 @@
     <string name="RegexFiltersAddDescription">您可以使用網站 <![CDATA[<a href="https://regex101.com">regex101.com</a>]]> 來測試您的正則表達式。
     您也可以使用純文本，但請不要忘記使用轉義符號。</string>
     <string name="RegexFiltersAddError">正則表達式語法錯誤</string>
-    <string name="ShowTimeHint">點擊消息時間顯示詳細信息</string>
+    
     <string name="SearchHashtagDefaultPageChannel">Channel Click Hashtag Default Search Page</string>
     <string name="SearchHashtagDefaultPageChat">Chat Click Hashtag Default Search Page</string>
     <string name="OpenUrlOutBotWebViewRegex">Url regex to jump out of bot webview</string>
@@ -221,7 +221,7 @@
     <string name="HideInstantCamera">Hide instant camera</string>
     <string name="UseSystemAiService">Use System Ai Service</string>
     <string name="UseSystemAiServiceDesc">Only support HyperOS and ColorOS</string>
-    <string name="NavigationAnimationSpring">Navigation spring animation</string>
+    
     <string name="ForceEdgeToEdge">Force edge to edge</string>
     <string name="ForceEdgeToEdgeDesc">May result in page layout irregularities, content overlapping, and failure of click actions.</string>
     <string name="UseSystemPhotoPicker">系統照片選擇器相容模式</string>
@@ -235,10 +235,10 @@
     <string name="FixUrlAutoInlineBot">Auto use URL querying inline bot</string>
     <string name="ProviderDeepLxTranslate">DeepLx Translate</string>
     <string name="DeepLxCustomApi">Custom DeepLX API</string>
-    <string name="DeepLFormality">DeepL Formality</string>
-    <string name="DeepLFormalityDefault">Default</string>
-    <string name="DeepLFormalityMore">More Formal</string>
-    <string name="DeepLFormalityLess">Less Formal</string>
+    
+    
+    
+    
     <string name="ProviderDeepLFreeTranslate">DeepL Free Translate</string>
     <string name="DeepLApiKey">DeepL API Key</string>
     <string name="DeepLApiKeyNotice">Authentication key for the official DeepL Pro API</string>
@@ -249,7 +249,7 @@
     <string name="SummarizeTextButtonDisable">Disable</string>
     <string name="SummarizeTextButtonAlways">Always</string>
     <string name="NewMarkdownParser">Use New Markdown Parser</string>
-    <string name="MarkdownParseLinks">Parse Markdown Links</string>
+    
     <string name="DisablePredictiveBackAnimation">Disable predictive back animation</string>
     <string name="ProviderLLMTranslate">大型語言模型翻譯</string>
     <string name="LLMTranslatorSettings">大型語言模型翻譯設定</string>
@@ -382,4 +382,16 @@
     <string name="SwitchStyleTelegram">Telegram</string>
     <string name="SwitchStyleModern">現代</string>
     <string name="DisableChatListSwipeGesture">Disable chat list swipe gesture</string>
+    <string name="AppIconNeon">霓虹</string>
+    <string name="CopyPhoto">複製圖片</string>
+    <string name="DeepLFormality">DeepL Formality</string>
+    <string name="DeepLFormalityDefault">Default</string>
+    <string name="DeepLFormalityLess">Less Formal</string>
+    <string name="DeepLFormalityMore">More Formal</string>
+    <string name="MarkdownParseLinks">Parse Markdown Links</string>
+    <string name="NavigationAnimationSpring">Navigation spring animation</string>
+    <string name="PhotoCopied">圖片已複製到剪貼簿</string>
+    <string name="PreviewSendVideo">傳送視頻</string>
+    <string name="ShowRPCError">顯示 RPC 錯誤</string>
+    <string name="ShowTimeHint">點擊消息時間顯示詳細信息</string>
 </resources>

@@ -94,6 +94,7 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
     private int currentConnectionState;
 
     private boolean useProxySettings;
+    private boolean useProxyForCalls;
 
     private int rowCount;
     @Keep
@@ -109,6 +110,8 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
     private int rotationTimeoutRow;
     private int rotationTimeoutInfoRow;
     private int deleteAllRow;
+    private int callsRow;
+    private int callsDetailRow;
 
     private ItemTouchHelper itemTouchHelper;
     private NumberTextView selectedCountTextView;
@@ -173,11 +176,11 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
             }
             shareImageView.setOnClickListener(v -> {
                 StringBuilder params = new StringBuilder();
-                String address = currentInfo.address;
-                String password = currentInfo.password;
-                String user = currentInfo.username;
-                String port = "" + currentInfo.port;
-                String secret = currentInfo.secret;
+                String address = currentInfo.settings.getAddress();
+                String password = currentInfo.settings.getPassword();
+                String user = currentInfo.settings.getUser();
+                String port = "" + currentInfo.settings.getPort();
+                String secret = currentInfo.settings.getSecret();
                 String url;
                 try {
                     if (!TextUtils.isEmpty(address)) {
@@ -189,7 +192,7 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
                         }
                         params.append("port=").append(URLEncoder.encode(port, "UTF-8"));
                     }
-                    if (!TextUtils.isEmpty(currentInfo.secret)) {
+                    if (!TextUtils.isEmpty(currentInfo.settings.getSecret())) {
                         url = "https://t.me/proxy?";
                         if (params.length() != 0) {
                             params.append("&");
@@ -428,6 +431,7 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
 
         final SharedPreferences preferences = MessagesController.getGlobalMainSettings();
         useProxySettings = preferences.getBoolean("proxy_enabled", false) && !SharedConfig.proxyList.isEmpty();
+        useProxyForCalls = preferences.getBoolean("proxy_enabled_calls", false);
 
         updateRows(true);
 
@@ -578,6 +582,13 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
                         cell.updateStatus();
                     }
                 }
+            } else if (position == callsRow) {
+                useProxyForCalls = !useProxyForCalls;
+                TextCheckCell textCheckCell = (TextCheckCell) view;
+                textCheckCell.setChecked(useProxyForCalls);
+                SharedPreferences.Editor editor = MessagesController.getGlobalMainSettings().edit();
+                editor.putBoolean("proxy_enabled_calls", useProxyForCalls);
+                editor.commit();
             } else if (position == rotationRow) {
                 SharedConfig.proxyRotationEnabled = !SharedConfig.proxyRotationEnabled;
                 TextCheckCell textCheckCell = (TextCheckCell) view;
@@ -806,7 +817,7 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
         }
         proxyAddRow = rowCount++;
         proxyShadowRow = rowCount++;
-        if (SharedConfig.currentProxy == null || SharedConfig.currentProxy.secret.isEmpty()) {
+        if (SharedConfig.currentProxy == null || SharedConfig.currentProxy.settings.getSecret().isEmpty()) {
             boolean change = callsRow == -1;
             callsRow = rowCount++;
             callsDetailRow = rowCount++;
@@ -1030,6 +1041,8 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
                     TextCheckCell checkCell = (TextCheckCell) holder.itemView;
                     if (position == useProxyRow) {
                         checkCell.setTextAndCheck(getString(R.string.UseProxySettings), useProxySettings, rotationRow != -1);
+                    } else if (position == callsRow) {
+                        checkCell.setTextAndCheck(getString(R.string.UseProxyForCalls), useProxyForCalls, false);
                     } else if (position == rotationRow) {
                         checkCell.setTextAndCheck(getString(R.string.UseProxyRotation), SharedConfig.proxyRotationEnabled, true);
                     }
@@ -1037,7 +1050,9 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
                 }
                 case VIEW_TYPE_INFO: {
                     TextInfoPrivacyCell cell = (TextInfoPrivacyCell) holder.itemView;
-                    if (position == rotationTimeoutInfoRow) {
+                    if (position == callsDetailRow) {
+                        cell.setText(getString(R.string.UseProxyForCallsInfo));
+                    } else if (position == rotationTimeoutInfoRow) {
                         cell.setText(getString(R.string.ProxyRotationTimeoutInfo));
                     }
                     break;

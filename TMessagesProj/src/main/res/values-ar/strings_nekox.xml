@@ -18,7 +18,7 @@
     <string name="CustomApiOfficial">تيليجرام أندرويد</string>
     <string name="CustomApiTGX">تيليجرام أندرويد X</string>
     <string name="CustomApiInput">الإدخال اليدوي</string>
-    <string name="CheckUpdate">تحقق من التحديث</string>
+    
     <string name="SwitchVersion">تبديل الإصدار</string>
     <string name="NoUpdate">لا يوجد تحديث</string>
     <string name="UpdateAvailable">تحديث جديد متوفر</string>
@@ -207,7 +207,7 @@
     <string name="UserRestrictionsSendGames">أرسل الألعاب</string>
     <string name="UserRestrictionsSendInline">أرسل عبر Inline Bots</string>
     <string name="AcceptSecretChat">قبول الدردشة السرية الجديدة</string>
-    <string name="TabletMode">وضع الكمبيوتر اللوحي</string>
+    
     <string name="TabletModeDefault">يعتمد على الجهاز</string>
     <string name="ReplaceText">استبدال النص</string>
     <string name="TextOrigin">الأصل</string>
@@ -266,7 +266,7 @@
     <string name="update_download_soucre">حدد مصدر التنزيل</string>
     <string name="DeleteDownloadedFileSucceed">محذوف</string>
     <string name="rememberAllBackMessages">تذكر جميع الردود التي تم النقر عليها</string>
-    <string name="DisableInstantCamera">تعطيل الكاميرا الفورية</string>
+    
     <string name="showSeconds">إظهار الطابع الزمني بالثواني</string>
     <string name="ShareMessages">مشاركة</string>
     <string name="AppUpdateNekoX">تحديث Nerdgram</string>
@@ -281,4 +281,6 @@
     <string name="StickerSettings">ملصق</string>
     <string name="ConfirmSettings">تأكيد</string>
     <string name="InteractionSettings">التفاعل</string>
+    <string name="CheckUpdate">تحقق من التحديث</string>
+    <string name="DisableInstantCamera">تعطيل الكاميرا الفورية</string>
 </resources>

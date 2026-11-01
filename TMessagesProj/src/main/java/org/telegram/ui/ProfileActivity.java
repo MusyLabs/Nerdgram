@@ -5908,16 +5908,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     // AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
                     // builder.setItems(new CharSequence[]{LocaleController.getString("Copy", R.string.Copy)}, (dialogInterface, i) -> {
                     //     if (i == 0) {
-                    try {
-                        AndroidUtilities.addToClipboard(((SimpleTextView) v).getText());
-                        Toast.makeText(getParentActivity(), LocaleController.getString("TextCopied", R.string.TextCopied), Toast.LENGTH_SHORT).show();
-                    } catch (Exception e) {
-                        FileLog.e(e);
-                    }
-                    //     }
-                    // });
-                    // showDialog(builder.create());
-                    return false;
             }
             nameTextView[a].setFocusable(a == 0);
             nameTextView[a].setEllipsizeByGradient(true);

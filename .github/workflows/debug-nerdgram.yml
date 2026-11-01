@@ -45,7 +45,7 @@ jobs:
           else
             cat > TMessagesProj_App/google-services.json <<'EOF'
           {
-            "project_info": {"project_id": "nerdgram-dummy", "storage_bucket": "nerdgram-dummy.appspot.com"},
+            "project_info": {"project_id": "nerdgram-dummy", "project_number": "000000000000", "storage_bucket": "nerdgram-dummy.appspot.com"},
             "client": [{"client_info": {"mobilesdk_app_id": "1:000000000000:android:0000000000000000", "android_client_info": {"package_name": "ir.pouyatx.nerdgram"}}, "api_key": [{"current_key": "dummy"}], "services": {"appinvite_service": {"other_platform_oauth_client": []}}}]
           }
           EOF
@@ -56,12 +56,14 @@ jobs:
         # which NPEs task creation (processReleaseNavigationResources).
         # The placeholder is not referenced in any manifest, so a dummy value
         # is harmless. Signing still comes from LOCAL_PROPERTIES env first.
+        # storeFile=... is required: the release buildType only applies the
+        # 'sign' signingConfig when the local.properties FILE has storeFile.
         run: |
-          printf 'mapsApiKey=dummy\n' > local.properties
+          printf 'mapsApiKey=dummy\nstoreFile=../TMessagesProj/release.keystore\n' > local.properties
       - name: Release Build (signed with Nerdgram release key)
         run: |
           export LOCAL_PROPERTIES="${{ secrets.NERDGRAM_LOCAL_PROPERTIES }}"
-          ./gradlew TMessagesProj_App:assembleRelease --build-cache --no-configuration-cache --stacktrace
+          ./gradlew TMessagesProj_App:assembleRelease --build-cache --no-configuration-cache --stacktrace -x uploadSentryProguardMappingsRelease -x uploadSentryNativeSymbolsForRelease -x sentryBundleSourcesRelease -x sentryUploadSourceBundleRelease
       - name: Select main-flavor arm64 APK
         run: |
           ls TMessagesProj_App/build/outputs/apk/release/

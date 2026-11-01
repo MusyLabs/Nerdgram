@@ -18,7 +18,7 @@
     <string name="CustomApiOfficial">Telegram Android</string>
     <string name="CustomApiTGX">Telegram Android X</string>
     <string name="CustomApiInput">Ręczne wprowadzanie</string>
-    <string name="CheckUpdate">Sprawdź aktualizację</string>
+    
     <string name="SwitchVersion">Przełącz wersję</string>
     <string name="NoUpdate">Nie znaleziono aktualizacji</string>
     <string name="UpdateAvailable">Dostępna jest nowa wersja</string>
@@ -207,7 +207,7 @@
     <string name="UserRestrictionsSendGames">Wyślij gry</string>
     <string name="UserRestrictionsSendInline">Wyślij za pomocą botów liniowych</string>
     <string name="AcceptSecretChat">Zaakceptuj nowy sekretny czat</string>
-    <string name="TabletMode">Tryb tabletu</string>
+    
     <string name="TabletModeDefault">Zależy od urządzenia</string>
     <string name="AutoCheckUpdateRc">Kandydat do wydania</string>
     <string name="AutoCheckUpdateStable">Stabilna</string>
@@ -249,7 +249,7 @@
     <string name="ReplaceText">Zastąp tekst</string>
     <string name="showSeconds">Pokaż znacznik czasu w sekundach</string>
     <string name="rememberAllBackMessages">Zapamiętaj wszystkie kliknięte odpowiedzi</string>
-    <string name="DisableInstantCamera">Wyłącz natychmiastową kamerę</string>
+    
     <string name="DeleteDownloadedFileExternal">Plik zewnętrzny jest pomijany.</string>
     <string name="useCustomEmojiInvalid">Nieprawidłowe archiwum emoji.</string>
     <string name="repeatConfirmText">Czy na pewno powtórzyć\?</string>

@@ -18,7 +18,7 @@
     <string name="CustomApiOfficial">Telegram Android</string>
     <string name="CustomApiTGX">Telegram Android X</string>
     <string name="CustomApiInput">Manuální zadávání</string>
-    <string name="CheckUpdate">Zkontrolovat aktualizace</string>
+    
     <string name="SwitchVersion">Změna verze</string>
     <string name="NoUpdate">Žádná aktualizace nebyla nalezena</string>
     <string name="UpdateAvailable">Nová aktualizace je k dispozici</string>
@@ -106,7 +106,7 @@
     <string name="QRLoginNotice">Tento QR kód / odkaz dovoluje někomu přihlásit se do vašeho Telegram účtu. Je to vaše vlastní operace\?</string>
     <string name="StorageReset">Vyčistit Uložiště</string>
     <string name="ReplaceText">Nahradit Text</string>
-    <string name="TabletMode">Tabletový režim</string>
+    
     <string name="UsePersiancalendarInfo">Zobrazit datum s Solar Hijri kalendářem</string>
     <string name="ImportSettingsAlert">Jste si jisti že chcete přepsat nastavení\? Vložení nastavení z neznámého zdroje může způsobit že pin bude přepsán a způsobí že aplikace bude uzamknuta.</string>
     <string name="nekoXPaymentRemovedToast">Platební funkce byla odstraněna.</string>
@@ -120,7 +120,7 @@
     <string name="valuesLargeAvatarInDrawer">Telegram Výchozí
 \nAvatar jako pozadí
 \nVelký avatar jako pozadí</string>
-    <string name="DisableInstantCamera">Vypnout instantní kameru</string>
+    
     <string name="VersionUpdateNoUpdate">Žádná Aktualizace.</string>
     <string name="AutoCheckUpdateStable">Stabilní</string>
     <string name="customPublicProxyIP">Nastavit IP veřejné proxy</string>
@@ -219,4 +219,7 @@
     <string name="ImportedProxies">Vložené proxy servery:</string>
     <string name="SSRProtocolParams">Parametry Protokolu</string>
     <string name="InvalidProxyFile">Neplatný soubor proxy listu:</string>
+    <string name="CheckUpdate">Zkontrolovat aktualizace</string>
+    <string name="DisableInstantCamera">Vypnout instantní kameru</string>
+    <string name="TabletMode">Tabletový režim</string>
 </resources>

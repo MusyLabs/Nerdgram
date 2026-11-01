@@ -108,7 +108,7 @@
     <string name="DarkenAvatarBackground">プロフィール画像を暗くする</string>
     <string name="ProviderDeepLTranslate">DeepL翻訳</string>
     <string name="Halloween">ハロウィン</string>
-    <string name="CheckUpdate">アップデートを確認</string>
+    
     <string name="LastUpdateFormatted">最後にアップデートを確認したのは %1$s です。</string>
     <string name="LastUpdateDateFormatted">最後にアップデートを確認したのは %1$s です。</string>
     <string name="LastUpdateRecently">たった今アップデートを確認しました。</string>
@@ -191,7 +191,7 @@
     <string name="ShowRPCError">すべてのRPCエラーをトースト</string>
     <string name="ShowRPCErrorException">例外: %s</string>
     <string name="SoonRemovedOption">この試験的なオプションはまもなく削除され、デフォルトで有効になります。このオプションに問題がある場合は、**私たちに報告してください。**</string>
-    <string name="TabletMode">タブレットモード</string>
+    
     <string name="TabletModeAuto">自動</string>
     <string name="DeleteAllFromSelfDone">あなたが送信したすべてのメッセージが削除されました</string>
     <string name="UnknownNekoSettingsOption">このようなNekogramの設定オプションはありません。</string>
@@ -346,4 +346,6 @@
     <!-- Accessibility -->
     <string name="AccessibilitySettings">ユーザー補助の設定</string>
     <string name="ProviderYouDao">YouDao 翻訳</string>
+    <string name="CheckUpdate">アップデートを確認</string>
+    <string name="TabletMode">タブレットモード</string>
 </resources>

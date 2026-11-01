@@ -132,7 +132,7 @@
     <string name="UseCustomApiNotice">Logg inn med det egendefinerte API-et, noe som kan hjelpe hvis du ikke kan registrere deg eller logge inn.
 \n
 \nMerk: fcm vil ikke virke hvis du bruker utgivelsesversjonen.</string>
-    <string name="CheckUpdate">Se etter nye versjoner</string>
+    
     <string name="UpdateAvailable">Ny versjon tilgjengelig</string>
     <string name="UpdateDownloaded">En ny versjon har blitt lastet ned</string>
     <string name="CustomBackendNotice">Denne funksjonen tilbys kun for ekspertbrukere. Hvis du ikke vet hva valgene representerer kan du se bort fra dem.</string>
@@ -218,7 +218,7 @@
     <string name="DeleteDownloadedFileExternal">Hoppet over ekstern fil.</string>
     <string name="DeleteAllInChatAlert">Dette **sletter alle meldinger** i denne sludringen for **alle** deltagere.</string>
     <string name="repeatConfirm">Spør før gjentagelse</string>
-    <string name="DisableInstantCamera">Skru av umiddelbart kamera</string>
+    
     <string name="useCustomEmojiInvalid">Ikke en gyldig emoji-ZIP-fil.</string>
     <string name="ProxyAutoSwitch">Automatisk bytte av mellomtjener</string>
     <string name="ArchiveFiles">Arkiver filer</string>
@@ -279,4 +279,6 @@
     <string name="InteractionSettings">Interaksjon</string>
     <string name="nekoxPremiumGiftRemoved">Premium gave er fjernet i NekoX.</string>
     <string name="PrivacyNoticeAddByPhone">Du har ikke skrudd av \"Tillat å finne meg med mitt telefonnummer\", som lar statskontrollerte hackere finne din sanne identitet. Vennligst skru det av!!</string>
+    <string name="CheckUpdate">Se etter nye versjoner</string>
+    <string name="DisableInstantCamera">Skru av umiddelbart kamera</string>
 </resources>
