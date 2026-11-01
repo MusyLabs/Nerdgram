@@ -50,6 +50,14 @@ jobs:
           }
           EOF
           fi
+      - name: Dummy local.properties for manifest placeholder
+        # AGP stringifies every manifest placeholder; MAPS_API_KEY comes from
+        # localProperties.get("mapsApiKey") and is null in CI without this file,
+        # which NPEs task creation (processReleaseNavigationResources).
+        # The placeholder is not referenced in any manifest, so a dummy value
+        # is harmless. Signing still comes from LOCAL_PROPERTIES env first.
+        run: |
+          printf 'mapsApiKey=dummy\n' > local.properties
       - name: Release Build (signed with Nerdgram release key)
         run: |
           export LOCAL_PROPERTIES="${{ secrets.NERDGRAM_LOCAL_PROPERTIES }}"
