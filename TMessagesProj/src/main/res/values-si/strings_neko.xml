@@ -75,16 +75,8 @@
     <string name="DisableInstantCamera">ක්ෂණික කැමරාව අක්රිය කරන්න</string>
     <string name="OpenAllLinksInInstantView">instantview හි සියලුම සබැඳි විවෘත කිරීමට උත්සාහ කරන්න</string>
     <!-- Accessibility -->
-</resources>
     <string name="StickerSizeDialogMessageSmallOne">කුඩා එකක්</string>
     <string name="StickerSizeDialogMessageBigOne">ලොකු එකක්</string>
     <string name="StickerSizeDialogName">ඩුආං</string>
-    <string name="Experiment">පර්යේෂණාත්මක</string>
-    <string name="StickerSizeDialogMessageReplyTo">මියාව්</string>
-    <string name="Christmas">නත්තල්</string>
-    <string name="Valentine">ආදරවන්තයන්ගේ දිනය</string>
-    <string name="Nya">මියාව්!</string>
-    <string name="HidePhone">මගේ දුරකථන අංකය සඟවන්න</string>
     <string name="Hide">සඟවන්න</string>
-    <string name="NekoSettings">N-Config</string>
 </resources>
