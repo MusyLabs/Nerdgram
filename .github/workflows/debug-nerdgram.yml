@@ -53,7 +53,7 @@ jobs:
       - name: Release Build (signed with Nerdgram release key)
         run: |
           export LOCAL_PROPERTIES="${{ secrets.NERDGRAM_LOCAL_PROPERTIES }}"
-          ./gradlew TMessagesProj_App:assembleRelease --build-cache --no-configuration-cache
+          ./gradlew TMessagesProj_App:assembleRelease --build-cache --no-configuration-cache --stacktrace
       - name: Select main-flavor arm64 APK
         run: |
           ls TMessagesProj_App/build/outputs/apk/release/
