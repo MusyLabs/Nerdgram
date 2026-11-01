@@ -41,6 +41,11 @@ configurations.configureEach {
     exclude group: 'androidx.recyclerview', module: 'recyclerview'
     exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'
     exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'
+    // Nerdgram 13.1.1 fix: protobuf-java (4.28.2) and protobuf-javalite (3.22.3)
+    // carry the same classes and fail checkReleaseDuplicateClasses.
+    // Keep the full variant: it is a superset of the lite variant, so code
+    // compiled against either variant runs against it.
+    exclude group: 'com.google.protobuf', module: 'protobuf-javalite'
 }
 
 dependencies {
