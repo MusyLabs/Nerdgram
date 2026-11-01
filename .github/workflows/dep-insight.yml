@@ -1,0 +1,24 @@
+name: Dependency Insight (temporary)
+on:
+  workflow_dispatch:
+jobs:
+  insight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: 'recursive'
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools build-tools;37.0.0 ndk;27.3.13750724 platforms;android-37.0 cmake;3.22.1'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Protobuf dependency insight
+        run: |
+          ./gradlew :TMessagesProj_App:dependencyInsight --configuration releaseRuntimeClasspath --dependency protobuf-java --no-configuration-cache 2>&1 | tail -100
+          echo "===== javalite ====="
+          ./gradlew :TMessagesProj_App:dependencyInsight --configuration releaseRuntimeClasspath --dependency protobuf-javalite --no-configuration-cache 2>&1 | tail -100
