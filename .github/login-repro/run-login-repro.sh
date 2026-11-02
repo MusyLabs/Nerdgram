@@ -23,6 +23,11 @@ tap_text() {
   if python3 .github/login-repro/ui-tap.py /tmp/dump.xml "$1"; then
     return 0
   fi
+  sleep 5
+  dump_to /tmp/dump.xml
+  if python3 .github/login-repro/ui-tap.py /tmp/dump.xml "$1"; then
+    return 0
+  fi
   cap "fail-$2"
   return 1
 }
@@ -76,8 +81,28 @@ adb shell monkey -p ir.pouyatx.nerdgram -c android.intent.category.LAUNCHER 1
 sleep 15
 cap 01-launched
 
-# 2. Intro -> Start Messaging
-if ! tap_text "Start Messaging" 02-start; then echo "ERROR: Start Messaging not found"; exit 1; fi
+# 2. Wait for intro (up to 180s), dismissing system ANR dialogs ("Process
+# system isn't responding" can cover the screen on a loaded emulator) and
+# relaunching the app if it never came to foreground.
+i=0
+STARTED=0
+while [ $i -lt 36 ]; do
+  dump_to /tmp/dump.xml
+  if grep -q "isn't responding" /tmp/dump.xml; then
+    python3 .github/login-repro/ui-tap.py /tmp/dump.xml "Wait" || true
+    sleep 5
+  elif grep -q "Start Messaging" /tmp/dump.xml; then
+    if python3 .github/login-repro/ui-tap.py /tmp/dump.xml "Start Messaging"; then STARTED=1; break; fi
+    sleep 5
+  else
+    if [ $((i % 6)) -eq 0 ]; then
+      adb shell monkey -p ir.pouyatx.nerdgram -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1 || true
+    fi
+    sleep 5
+  fi
+  i=$((i+1))
+done
+if [ "$STARTED" != "1" ]; then cap 02-start-fail; echo "ERROR: Start Messaging not found after 180s"; exit 1; fi
 sleep 3
 cap 02-start-messaging
 
