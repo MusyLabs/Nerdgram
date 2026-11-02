@@ -35,7 +35,7 @@ jobs:
           arch: x86_64
           target: google_apis
           emulator-boot-timeout: 900
-          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -memory 4096
+          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: |
             sh .github/login-repro/run-login-repro.sh
         env:
