@@ -1,0 +1,55 @@
+name: Nerdgram Login Repro (TEST account only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      country_code:
+        description: "Test-account country code, digits only (e.g. 98). Never committed to git."
+        required: true
+        type: string
+      national_number:
+        description: "Test-account national number, digits only, WITHOUT trunk 0. Never committed to git."
+        required: true
+        type: string
+      country_name:
+        description: "Country name as shown in Telegram's country picker (e.g. Iran)."
+        required: true
+        type: string
+
+jobs:
+  repro:
+    name: Emulator Login + Bug Repro
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout dev (APK parts + repro script)
+        uses: actions/checkout@v4
+        with:
+          ref: dev
+      - name: Run emulator login + repro
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          emulator-boot-timeout: 900
+          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: |
+            sh .github/login-repro/run-login-repro.sh
+        env:
+          PHONE_COUNTRY_CODE: ${{ inputs.country_code }}
+          PHONE_NATIONAL_NUMBER: ${{ inputs.national_number }}
+          PHONE_COUNTRY_NAME: ${{ inputs.country_name }}
+      - name: Upload repro evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: login-repro-evidence
+          if-no-files-found: warn
+          path: |
+            logcat.txt
+            caps/
+            manifest.txt
+            login-steps/
