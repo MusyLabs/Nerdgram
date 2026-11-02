@@ -77,6 +77,8 @@ echo "Reassembled APK size: $SIZE (expected 51529983)"
 if [ "$SIZE" != "51529983" ]; then echo "ERROR: size mismatch"; exit 1; fi
 adb install -r /tmp/app.apk
 adb logcat -c
+adb logcat -v threadtime > logcat.txt 2>/dev/null &
+LOGCAT_PID=$!
 adb shell monkey -p ir.pouyatx.nerdgram -c android.intent.category.LAUNCHER 1
 sleep 15
 cap 01-launched
@@ -88,14 +90,17 @@ i=0
 STARTED=0
 while [ $i -lt 36 ]; do
   dump_to /tmp/dump.xml
-  if grep -q "isn't responding" /tmp/dump.xml; then
+  echo "loop $i app pid: $(adb shell pidof ir.pouyatx.nerdgram 2>/dev/null || echo none)"
+  if grep -q "keeps stopping" /tmp/dump.xml; then
+    cap 02-crashed; echo "ERROR: app crashed on launch (keeps stopping dialog)"; kill $LOGCAT_PID 2>/dev/null || true; exit 1
+  elif grep -q "isn't responding" /tmp/dump.xml; then
     python3 .github/login-repro/ui-tap.py /tmp/dump.xml "Wait" || true
     sleep 5
   elif grep -q "Start Messaging" /tmp/dump.xml; then
     if python3 .github/login-repro/ui-tap.py /tmp/dump.xml "Start Messaging"; then STARTED=1; break; fi
     sleep 5
   else
-    if [ $((i % 6)) -eq 0 ]; then
+    if [ $((i % 3)) -eq 0 ]; then
       adb shell monkey -p ir.pouyatx.nerdgram -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1 || true
     fi
     sleep 5
@@ -173,8 +178,6 @@ cap 09-logged-in
 
 # 8. Capture phase: 15 min of logcat + screencaps/dumps
 echo "repro_start_epoch=$(date +%s)" >> manifest.txt
-adb logcat -v threadtime > logcat.txt 2>/dev/null &
-LOGCAT_PID=$!
 END=$(( $(date +%s) + 900 ))
 OPENED=0
 N=0
