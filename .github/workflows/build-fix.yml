@@ -23,7 +23,7 @@ jobs:
         run: |
           export PATH="${ANDROID_HOME}/cmdline-tools/16.0/bin:${ANDROID_HOME}/cmdline-tools/latest/bin:$PATH"
           echo "y" | sdkmanager --install "build-tools;37.0.0" "ndk;27.2.12479018" "ndk;27.3.13750724" "cmake;3.22.1" --sdk_root="${ANDROID_SDK_ROOT}"
-          echo "y" | sdkmanager --install "platforms;android-37" --sdk_root="${ANDROID_SDK_ROOT}"
+          for ch in 0 3 2 1; do echo "trying channel $ch for platforms;android-37"; if echo "y" | sdkmanager --channel=$ch --install "platforms;android-37" --sdk_root="${ANDROID_SDK_ROOT}"; then echo "platform-37 installed from channel $ch"; break; fi; done; ls "${ANDROID_SDK_ROOT}/platforms/"
       - name: Configure signing
         run: |
           echo "${{ secrets.NERDGRAM_KEYSTORE_B64 }}" | base64 -d > TMessagesProj/release.keystore
