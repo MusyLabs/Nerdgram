@@ -16,8 +16,11 @@ jobs:
           java-version: '25'
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
       - name: Install SDK packages
         run: |
+          export PATH="${ANDROID_HOME}/cmdline-tools/16.0/bin:${ANDROID_HOME}/cmdline-tools/latest/bin:$PATH"
           echo "y" | sdkmanager --install "platforms;android-37" "build-tools;37.0.0" "ndk;27.2.12479018" "ndk;27.3.13750724" "cmake;3.22.1" --sdk_root="${ANDROID_SDK_ROOT}"
       - name: Configure signing
         run: |
