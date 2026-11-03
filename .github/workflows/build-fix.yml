@@ -29,6 +29,20 @@ jobs:
           echo "${{ secrets.NERDGRAM_KEYSTORE_B64 }}" | base64 -d > TMessagesProj/release.keystore
           printf 'storeFile=../TMessagesProj/release.keystore\nmapsApiKey=dummy\nsdk.dir=%s\n' "${ANDROID_HOME}" > local.properties
           ls -l TMessagesProj/release.keystore local.properties
+      - name: Prepare build memory (swap)
+        run: |
+          free -h || true
+          if sudo -n true 2>/dev/null; then
+            if ! swapon --show 2>/dev/null | grep -q .; then
+              sudo fallocate -l 8G /swapfile || sudo dd if=/dev/zero of=/swapfile bs=1M count=8192
+              sudo chmod 600 /swapfile
+              sudo mkswap /swapfile
+              sudo swapon /swapfile
+            fi
+          else
+            echo "no passwordless sudo; continuing without swap"
+          fi
+          free -h || true
       - name: Build release
         env:
           LOCAL_PROPERTIES: ${{ secrets.NERDGRAM_LOCAL_PROPERTIES }}
