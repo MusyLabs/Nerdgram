@@ -1,245 +1,231 @@
-# Nagram
+<div align="center">
 
-Nagram is a third-party Telegram client based on [NekoX](https://web.archive.org/web/20240306062834/https://github.com/NekoX-Dev/NekoX) with some modifications.
+<!-- Logo placeholder: add docs/assets/logo.png and reference it here -->
+<!-- <img src="docs/assets/logo.png" alt="Nerdgram logo" width="128"> -->
 
-- Official Site: <https://nextalone.xyz>
-- Telegram Update Channel: <https://t.me/nagram_channel>
-- Releases: <https://github.com/NextAlone/Nagram/releases>
-- Issues here: <https://t.me/na_gram_reports/18>
+# Nerdgram
 
-## Branding
+**A fast, privacy-conscious, third-party Telegram client for Android — built on Nagram / Nekogram.**
 
-Nagram's source code is licensed under GPLv3. The Nagram name and project
-identity belong to [@NextAlone](https://github.com/NextAlone); the Nagram
-application icon artwork is copyright © MaitungTM. These are separate brand
-assets. Modified, forked, and third-party distributions must use distinct
-branding and replace the Nagram brand assets. See [BRANDING.md](BRANDING.md)
-for the complete policy.
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Android-green.svg)](#download)
+[![Based on](https://img.shields.io/badge/Based%20on-Nagram%20%2F%20Nekogram-orange.svg)](#credits)
 
-## Additional feature over Nagram
+</div>
 
-1. Nice icon (copyright © MaitungTM)
-2. Combine message
-3. Editable text style 
-4. Forced copy
-5. Invert reply
-6. Quick reply in longClick menu (thanks to @blxueya)
-7. Undo and Redo
-8. Scrollable chat preview (thanks to TeleTux)
-9. Noise suppress and voice enhance (thanks to )
+---
 
-----
+## About
 
-## NekoX Changes
+Nerdgram is an independent, open-source Telegram client for Android. It is a
+fork of [Nagram](https://github.com/NextAlone/Nagram), which itself builds on
+NekoX and [Nekogram](https://gitlab.com/Nekogram/Nekogram), and ultimately on
+the official [Telegram for Android](https://github.com/DrKLO/Telegram) source
+code.
 
-- Most of Nekogram's features
-- Unlimited login accounts
-- **Proxy**
-    - Built-in VMess, Shadowsocks, SSR, Trojan-GFW proxies support (No longer maintained)
-    - Built-in public proxy (WebSocket relay via Cloudflare CDN), [documentation and for PC](https://github.com/arm64v8a/NekoXProxy)
-    - Proxy subscription support
-    - Ipv6 MTProxy support
-    - Able to parse all proxy subscription format: SIP008, ssr, v2rayN, vmess1, shit ios app formats, clash config and more
-    - Proxies import and export, remarks, speed measurement, sorting, delete unusable nodes, etc
-    - Scan the QR code (any link, can add a proxy)
-    - The ( vmess / vmess1 / ss / ssr / trojan ) proxy link in the message can be clicked
-    - Allow auto-disabling proxy when VPN is enabled
-    - Proxy automatic switcher
-    - Don't alert "Proxy unavailable" for non-current account
-- **Stickers**
-    - Custom [Emoji packs](https://web.archive.org/web/20221126140435/https://github.com/NekoX-Dev/NekoX/wiki/emoji)
-    - Add stickers without sticker pack
-    - Sticker set list backup / restore / share
-- **Internationalization**
-    - OpenCC Chinese Convert
-    - Full InstantView translation support
-    - Translation support for selected text on input and in messages
-    - Google Cloud Translate / Yandex.Translate support
-    - Force English emoji keywords to be loaded
-    - Persian calendar support
-- **Additional Options**
-    - Option to disable vibration
-    - Dialog sorting is optional "Unread and can be prioritized for reminding" etc
-    - Option to skip "regret within five seconds"
-    - Option to not send comment first when forwarding
-    - Option to use nekox chat input menu: replace record button with a menu which contains an switch to control link preview (enabled by default)
-    - Option to disable link preview by default: to prevent the server from knowing that the link is shared through Telegram.
-    - Option to ignore Android-only content restrictions (except for the Play Store version).
-    - Custom cache directory (supports external storage)
-    - Custom server (official, test DC)
-    - Option to block others from starting a secret chat with you
-    - Option to disable trending
-- **Additional Actions**
-    - Allow clicking on links in self profile
-    - Delete all messages in group
-    - Unblock all users support
-    - Login via QR code
-    - Scan and confirm the login QR code directly
-    - Allow clearing app data
-    - Proxies, groups, channels, sticker packs are able to be shared as QR codes
-    - Add "@Name" when long-pressing @user option
-    - Allow creating a group without inviting anyone
-    - Allow upgrading a group to a supergroup
-    - Mark dialogs as read using tab menu
-    - Enabled set auto delete timer option for private chats and private groups
-    - Support saving multiple selected messages to Saved Messages
-    - Support unpinning multiple selected messages
-    - View stats option for messages
-- **Optimization**
-    - Keep the original file name when downloading files
-    - View the data center you belong to when you don't have an avatar
-    - Enhanced notification service, optional version without Google Services
-    - Improved session dialog
-    - Improved link long click menu
-    - Improved hide messages from blocked users feature
-    - Don't process cleanup draft events after opening chat
-- **Others**
-    - OpenKeychain client (sign / verify / decrypt / import)
-    - Text replacer
-- **UI**
-    - Telegram X style menu for unpinning messages
-    - Built-in Material Design themes / Telegram X style icons
-- And more :)
+The goal of Nerdgram is a clean, power-user-friendly client: the rich feature
+set of the Nekogram family, a distinct monochrome identity, better typography
+for Persian/Arabic-script text, and a handful of practical quality-of-life
+improvements — without ads, analytics, or tracking added on top.
 
-## API and Protocol documentation
+> **Disclaimer:** Nerdgram is an unofficial, third-party client. It is not
+> affiliated with, endorsed by, or connected to Telegram Messenger Inc. in any
+> way. "Telegram" is a trademark of its respective owner.
 
-Telegram API manuals: <https://core.telegram.org/api>
+## Screenshots
 
-MTProto protocol manuals: <https://core.telegram.org/mtproto>
+<!-- Screenshots placeholder: add images under docs/screenshots/ and embed them here -->
+<!-- | Chat list | Chat | Settings | -->
+<!-- |---|---|---| -->
+<!-- | ![Chat list](docs/screenshots/chat-list.png) | ![Chat](docs/screenshots/chat.png) | ![Settings](docs/screenshots/settings.png) | -->
 
-## Compilation Guide
+Screenshots coming soon.
 
-**NOTE: For Windows users, please consider using a Linux VM (such as WSL2) or dual booting.**
+## Features
 
-Environment:
+### Nerdgram additions
 
-- Linux distribution based on Debian or Arch Linux, or macOS
+- **Restricted-media resend** — AyuGram-style handling that lets you save and
+  re-send media from chats where forwarding/saving is restricted, fetching a
+  fresh copy of the media before re-sending so photos and videos save
+  correctly.
+- **Vazirmatn typography** — bundled Vazirmatn font for clean, readable
+  Persian/Arabic-script text throughout the UI.
+- **Screenshot control** — an option to disable `FLAG_SECURE`, with screenshot
+  notifications suppressed, so you decide what happens on your own device.
+- **No sponsored messages by default** — sponsored/ad messages in channels are
+  hidden out of the box.
+- **Local Premium visibility fixes** — Premium-related UI elements render
+  correctly on the client side.
+- **Account-age display** — see how old an account is at a glance.
+- **Distinct branding** — monochrome launcher icon and Nerdgram wordmarks,
+  clearly separate from upstream branding (see [BRANDING.md](BRANDING.md)).
+- **Power-user defaults** — sensible advanced options enabled by default, so
+  the client is useful immediately after install.
 
-- Native tools: `gcc` `go` `make` `cmake` `ninja` `yasm`
-  
+### Inherited from Nagram / NekoX / Nekogram
+
+Nerdgram keeps the extensive feature set of its upstreams, including:
+
+- **Unlimited accounts** — sign in with as many Telegram accounts as you need.
+- **Advanced proxy support** — MTProxy (including IPv6), Shadowsocks, VMess,
+  Trojan and more, with subscription import, speed tests, sorting and
+  automatic switching.
+- **Message tools** — combine messages, forced copy, invert reply, quick
+  reply from the long-press menu, undo/redo, and editable text styles.
+- **Stickers & emoji** — custom emoji packs, adding stickers without a pack,
+  and sticker-set backup/restore/share.
+- **Translation** — built-in message and Instant View translation, including
+  Google Cloud Translate / Yandex.Translate providers, plus OpenCC Chinese
+  conversion.
+- **Extra options** — custom cache directory, link-preview controls,
+  notification options without Google Services, QR-code login, and much more.
+- **Material themes** and Telegram X–style icons and menus.
+
+For the full upstream feature list, see the
+[Nagram repository](https://github.com/NextAlone/Nagram) and the archived
+[NekoX README](README.NekoX.md) included in this repository.
+
+## Download
+
+Pre-built APKs are published on the
+[GitHub Releases](https://github.com/MusyLabs/Nerdgram/releases) page of this
+repository. Download the APK for your device architecture (most modern phones
+use `arm64-v8a`), then install it — you may need to allow installation from
+your browser or file manager in Android settings.
+
+If no release is available yet, you can build Nerdgram from source using the
+instructions below.
+
+## Build from source
+
+> **Note for Windows users:** please use a Linux VM (such as WSL2) or dual-boot.
+> The native build toolchain expects a Unix-like environment.
+
+### Requirements
+
+- A Debian/Arch-based Linux distribution, or macOS
+- Native tools: `gcc`, `go`, `make`, `cmake`, `ninja`, `yasm`
+
   ```shell
-  # for Debian based distribution
+  # Debian-based
   sudo apt install gcc golang make cmake ninja-build yasm
-  # for Arch Linux based distribution
-  sudo pacman -S base-devel go ninja cmake yasm
-  # for macOS
-  xcode-select --install # install developer tools (will open confirm dialog)
-  brew install go cmake ninja yasm # install other tools by homebrew
-  ```
-- Android SDK: `build-tools;33.0.0` `platforms;android-33` `ndk;27.2.12479018` `cmake;3.18.1` `cmake;3.22.1` (the default location is **$HOME/Android/SDK**, otherwise you need to specify **$ANDROID_HOME** for it)
 
-  It is recommended to use [Android Studio](https://developer.android.com/studio) to install, but you can also use `sdkmanager` command on distributions based on Debian:
+  # Arch-based
+  sudo pacman -S base-devel go ninja cmake yasm
+
+  # macOS
+  xcode-select --install
+  brew install go cmake ninja yasm
+  ```
+
+- JDK 17
+- Android SDK with `platforms;android-36`, `build-tools;36.0.0`,
+  `ndk;27.2.12479018`, and CMake — installable via
+  [Android Studio](https://developer.android.com/studio) or `sdkmanager`:
 
   ```shell
-  sudo apt install sdkmanager
-  sdkmanager --sdk_root $HOME/Android/SDK --install "build-tools;33.0.0" "platforms;android-33" "ndk;27.2.12479018" "cmake;3.18.1" "cmake;3.22.1"
+  sdkmanager --sdk_root $HOME/Android/SDK --install \
+    "build-tools;36.0.0" "platforms;android-36" "ndk;27.2.12479018" \
+    "cmake;3.18.1" "cmake;3.22.1"
   ```
 
-Build: 
+### Steps
 
-1. Checkout submodules
+1. Clone the repository and its submodules:
 
    ```shell
+   git clone --recursive https://github.com/MusyLabs/Nerdgram.git
+   cd Nerdgram
+   # or, in an existing clone:
    git submodule update --init --recursive
    ```
 
-2. Disable signature check by removing the following lines in **TMessagesProj/jni/jni.c**:
-   ```c
-    if (verifySign(env) != JNI_OK) {
-        return JNI_ERR;
-    }
-   ```
+2. Build the native dependencies:
 
-3. Build native dependencies:
    ```shell
    ./run init libs
-   ```
-
-4. Build external libraries and native code: 
-   ```shell
    ./run libs native
    ```
 
-5. Fill out `TELEGRAM_APP_ID` and `TELEGRAM_APP_HASH` in **local.properties** (from [Telegram Developer](https://my.telegram.org/auth))
+3. Create `local.properties` with your own Telegram API credentials
+   (from [my.telegram.org](https://my.telegram.org/auth)) and signing details:
 
-6. Replace **TMessagesProj/google-services.json** if you want FCM to work.
+   ```properties
+   sdk.dir=/path/to/Android/SDK
+   TELEGRAM_APP_ID=123456
+   TELEGRAM_APP_HASH=your_api_hash
+   ```
 
-7. Replace **release.keystore** with yours and fill out `ALIAS_NAME`, `KEYSTORE_PASS` and `ALIAS_PASS` in **local.properties**.
+   Replace `TMessagesProj/release.keystore` with your own keystore and set
+   `ALIAS_NAME`, `KEYSTORE_PASS`, and `ALIAS_PASS` accordingly. If you want
+   Firebase Cloud Messaging to work, replace `google-services.json` with your
+   own.
 
-8. Build with Gradle:
+4. Build with Gradle:
 
    ```shell
-   ./gradlew assemble<Release/Debug>
+   ./gradlew assembleRelease   # or assembleDebug
    ```
 
-----
+   The resulting APKs are written under `TMessagesProj/build/outputs/apk/`
+   (or the corresponding app module's output directory).
 
-## Compilation with GitHub Action
+Continuous-integration builds are defined in
+[`.github/workflows/`](.github/workflows/); signing material is supplied to CI
+exclusively through repository secrets and is never committed to the tree.
 
-1. Create your own `release.keystore` to replace `TMessagesProj/release.keystore`.
+## Privacy
 
-2. Prepare LOCAL_PROPERTIES
+- **No added analytics or tracking.** Nerdgram does not add any analytics,
+  telemetry, or tracking of its own on top of the upstream code.
+- **Your data stays yours.** Chats, media, and settings are stored locally on
+  your device, exactly as in the upstream client. Nerdgram operates no
+  servers that receive your messages.
+- **Direct MTProto connection.** Like every Telegram client, Nerdgram talks
+  directly to Telegram's servers using the
+  [MTProto protocol](https://core.telegram.org/mtproto). Your messages are
+  subject to [Telegram's Privacy Policy](https://telegram.org/privacy).
+- **Open source.** The complete source code is available under the GPL-3.0, so
+  anyone can audit exactly what the app does.
 
-- KEYSTORE_PASS: from your keystore
-- ALIAS_NAME: from your keystore
-- ALIAS_PASS: from your keystore
-- TELEGRAM_APP_ID: from [Telegram Developer](https://my.telegram.org/auth)
-- TELEGRAM_APP_HASH: from [Telegram Developer](https://my.telegram.org/auth)
+As with any third-party client, only install builds from sources you trust, or
+build the app yourself from this repository.
 
-```env
-KEYSTORE_PASS=123456
-ALIAS_NAME=key0
-ALIAS_PASS=123456
-TELEGRAM_APP_ID=123456
-TELEGRAM_APP_HASH=abcdefg
-```
+## Credits
 
-Then, use base64 to encode the above.
+Nerdgram stands on the shoulders of:
 
-3. Add Repo Action Secrets
-
-- LOCAL_PROPERTIES: from step 2
-- HELPER_BOT_TOKEN: from telegram [@Botfather](https://t.me/Botfather), such as `1111:abcd`
-- HELPER_BOT_TARGET: from telegram chat id, such as `777000`
-
-4. Disable signature check by removing the following lines in **TMessagesProj/jni/jni.c**:
-   ```c
-    if (verifySign(env) != JNI_OK) {
-        return JNI_ERR;
-    }
-   ```
-
-5. Run Release Build
-
-## FAQ
-
-#### What is the differences between Nagram, NekoX and Nekogram?
-
-Developed by different developers, read the feature list above to understand the differences.
-
-#### I've encountered a bug!
-
-First, make sure you have the latest version installed (check the channel).
-
-Then, if the issue appears in the official Telegram client too, please submit it to the officials, (be careful not to show custom clients in the description and screenshots).
-
-Then, submit it to our [bot](https://t.me/OrIssuesBot).
-
-If you experience a *crash*, you also need to click on the version number at the bottom of the settings and select "Enable Log" and send it to us.
-
-## Localization
-
-Nagram is forked from Telegram, thus most locales follows the translations of Telegram for Android, checkout <https://translations.telegram.org/en/android/>.
-
-Is Nagram not in your language, or the translation is incorrect or incomplete? Get involved in the translations on our [Weblate](https://xtaolabs.crowdin.com/nagram).
-
-[![Crowdin](https://badges.crowdin.net/e/156df3a631d257cc6b57301566d545fb/localized.svg)](https://xtaolabs.crowdin.com/nagram)
-
-## Thanks
-
+- [Telegram for Android](https://github.com/DrKLO/Telegram) — the original
+  open-source client
+- [Nekogram](https://gitlab.com/Nekogram/Nekogram) — the feature-rich fork
+  that started this lineage
 - [NekoX](https://web.archive.org/web/20240306062834/https://github.com/NekoX-Dev/NekoX)
-- [Nekogram](https://gitlab.com/Nekogram/Nekogram)
-- [Pigeongram](https://gitlab.com/JasonKhew96/Nekogram)
-- [Nullgram](https://github.com/qwq233/Nullgram)
-- [TeleTux](https://github.com/TeleTux/TeleTux)
-- [OwlGram](https://github.com/OwlGramDev/OwlGram)
+- [Nagram](https://github.com/NextAlone/Nagram) by
+  [@NextAlone](https://github.com/NextAlone) — the direct upstream of
+  Nerdgram
+- [Pigeongram](https://gitlab.com/JasonKhew96/Nekogram),
+  [Nullgram](https://github.com/qwq233/Nullgram),
+  [TeleTux](https://github.com/TeleTux/TeleTux), and
+  [OwlGram](https://github.com/OwlGramDev/OwlGram) for features and ideas
+  incorporated along the way
+
+Branding note: the Nagram name and its application-icon artwork are brand
+assets of their respective owners and are **not** used as Nerdgram's identity;
+see [BRANDING.md](BRANDING.md) for the full policy. Nerdgram uses its own name
+and icon.
+
+## License
+
+Nerdgram is free software, licensed under the
+[GNU General Public License v3.0](LICENSE). You may use, study, share, and
+modify it under the terms of that license. There is no warranty, to the extent
+permitted by law.
+
+---
+
+<div align="center">
+
+Made by <b>MusyLabs</b>
+
+</div>
