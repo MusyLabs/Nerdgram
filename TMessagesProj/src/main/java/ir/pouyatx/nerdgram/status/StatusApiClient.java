@@ -1,6 +1,6 @@
 /*
  * Nerdgram — Server Status Panel
- * Minimal HTTPS/HTTP JSON client for the Nerdgram status contract.
+ * Minimal HTTPS-only JSON client for the Nerdgram status contract.
  * No new dependencies: HttpURLConnection + org.json only. minSdk 21 safe.
  *
  * TLS: uses the platform default trust anchors and hostname verification.
@@ -115,7 +115,11 @@ public final class StatusApiClient {
             if (base.isEmpty()) {
                 throw new StatusApiException("empty base url", false);
             }
-            if (!base.startsWith("http://") && !base.startsWith("https://")) {
+            if (base.toLowerCase(java.util.Locale.ROOT).startsWith("http://")) {
+                // Plain HTTP would send the Bearer token unencrypted.
+                throw new StatusApiException("HTTPS required: plain http:// addresses are refused", false);
+            }
+            if (!base.toLowerCase(java.util.Locale.ROOT).startsWith("https://")) {
                 base = "https://" + base;
             }
             URL url = new URL(base + path);
