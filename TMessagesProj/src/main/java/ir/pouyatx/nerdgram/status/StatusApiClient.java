@@ -117,7 +117,7 @@ public final class StatusApiClient {
             }
             if (base.toLowerCase(java.util.Locale.ROOT).startsWith("http://")) {
                 // Plain HTTP would send the Bearer token unencrypted.
-                throw new StatusApiException("HTTPS required: plain http:// addresses are refused", false);
+                throw new StatusApiException("HTTPS required: plain http:// addresses are refused", true); // authError=true so panel offers re-entering credentials
             }
             if (!base.toLowerCase(java.util.Locale.ROOT).startsWith("https://")) {
                 base = "https://" + base;
