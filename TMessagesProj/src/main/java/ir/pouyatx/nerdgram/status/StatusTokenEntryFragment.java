@@ -131,6 +131,11 @@ public class StatusTokenEntryFragment extends BaseFragment {
             statusText.setText("Enter the server address");
             return;
         }
+        if (url.toLowerCase(java.util.Locale.ROOT).startsWith("http://")) {
+            statusText.setTextColor(0xFFE57373);
+            statusText.setText("Use an https:// address — plain HTTP would expose your token");
+            return;
+        }
         if (TextUtils.isEmpty(token)) {
             statusText.setTextColor(0xFFE57373);
             statusText.setText("Enter the token");
