@@ -15,8 +15,8 @@ public final class StatusStorage {
     }
 
     public static String getUrl(Context context) {
-        if (context == null) return "http://147.45.78.96:8088";
-        return context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE).getString(KEY_URL, "http://147.45.78.96:8088");
+        if (context == null) return "";
+        return context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE).getString(KEY_URL, "");
     }
 
     public static String getToken(Context context) {
